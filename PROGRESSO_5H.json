@@ -6,8 +6,8 @@
   "duracao_total_horas": 5,
   "intervalo_minutos": 30,
   "total_ciclos": 10,
-  "ciclo_atual": 1,
-  "proximo_ciclo": 2,
+  "ciclo_atual": 2,
+  "proximo_ciclo": 3,
   "concluido": false,
   "ciclos": [
     {
@@ -28,9 +28,13 @@
       "numero": 2,
       "titulo": "Catálogo Técnico Completo de Sensores de Baixo Custo na Avicultura",
       "branch": "ciclo-02-catalogo-sensores",
-      "status": "pendente",
-      "pr": null,
-      "entregas": ["docs/02-catalogo-sensores.md"]
+      "status": "concluido",
+      "pr": 2,
+      "entregas": [
+        "docs/02-catalogo-sensores.md",
+        "README.md",
+        "PROGRESSO_5H.json"
+      ]
     },
     {
       "numero": 3,
@@ -112,7 +116,9 @@
       "branch": "ciclo-09-analise-critica-fmea",
       "status": "pendente",
       "pr": null,
-      "entregas": ["docs/09-analise-critica-limitacoes.md"]
+      "entregas": [
+        "docs/09-analise-critica-limitacoes.md"
+      ]
     },
     {
       "numero": 10,
