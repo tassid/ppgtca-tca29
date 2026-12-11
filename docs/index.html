@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AviSense-OestePR — Dashboard IoT Avícola (PPGTCA / TCA29)</title>
+  <style>
+    :root {
+      --bg: #0b1220;
+      --panel: #121c2e;
+      --border: #1f2e4a;
+      --text: #e6edf7;
+      --muted: #93a4c3;
+      --ok: #22c55e;
+      --warn: #f59e0b;
+      --crit: #ef4444;
+      --accent: #38bdf8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 24px;
+    }
+    header {
+      max-width: 1200px;
+      margin: 0 auto 24px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 16px;
+    }
+    h1 { font-size: 1.5rem; color: #fff; }
+    .subtitle { color: var(--muted); font-size: 0.92rem; }
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+    }
+    main { max-width: 1200px; margin: 0 auto; display: grid; gap: 20px; }
+    .grid-kpi {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+    }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+    .kpi-label { color: var(--muted); font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.04em; }
+    .kpi-value { font-size: 1.85rem; font-weight: 700; margin: 6px 0 4px; }
+    .kpi-meta { font-size: 0.82rem; color: var(--muted); }
+    .status-ok { color: var(--ok); }
+    .status-warn { color: var(--warn); }
+    .status-crit { color: var(--crit); }
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 16px;
+    }
+    h2 { font-size: 1.05rem; margin-bottom: 12px; color: #fff; }
+    ul.list { list-style: none; display: grid; gap: 8px; }
+    ul.list li {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 10px;
+      background: rgba(255,255,255,0.02);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.9rem;
+    }
+    .pill {
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+    .pill-on { background: rgba(34,197,94,0.18); color: var(--ok); }
+    .pill-off { background: rgba(147,164,195,0.15); color: var(--muted); }
+    .pill-warn { background: rgba(245,158,11,0.18); color: var(--warn); }
+    footer {
+      max-width: 1200px;
+      margin: 28px auto 0;
+      color: var(--muted);
+      font-size: 0.82rem;
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>AviSense-OestePR — Monitoramento IoT Avícola</h1>
+      <p class="subtitle">PPGTCA / UTFPR Medianeira • TCA29 (Sensores Agroambientais) • Dados simulados de exemplo (v0.1 — Ciclo 1/10)</p>
+    </div>
+    <div>
+      <span class="badge" id="clockBadge">Telemetria: simulada (5 s)</span>
+    </div>
+  </header>
+
+  <main>
+    <section class="grid-kpi">
+      <div class="card">
+        <div class="kpi-label">Temperatura (BME280)</div>
+        <div class="kpi-value" id="valTemp">24.6 °C</div>
+        <div class="kpi-meta" id="metaTemp">Meta 4ª sem.: 22–26 °C</div>
+      </div>
+      <div class="card">
+        <div class="kpi-label">Umidade Relativa (BME280)</div>
+        <div class="kpi-value" id="valHum">62.4 %</div>
+        <div class="kpi-meta">Faixa ideal: 50%–70%</div>
+      </div>
+      <div class="card">
+        <div class="kpi-label">ITU (Calculado)</div>
+        <div class="kpi-value status-ok" id="valItu">72.8</div>
+        <div class="kpi-meta" id="metaItu">Zona de conforto térmico</div>
+      </div>
+      <div class="card">
+        <div class="kpi-label">Amônia NH₃ (MQ-135 Comp.)</div>
+        <div class="kpi-value status-ok" id="valNh3">9.2 ppm</div>
+        <div class="kpi-meta">Limite alerta: ≥ 20 ppm</div>
+      </div>
+      <div class="card">
+        <div class="kpi-label">CO₂ (MH-Z19B / MQ-135)</div>
+        <div class="kpi-value status-ok" id="valCo2">1420 ppm</div>
+        <div class="kpi-meta">Ventilação mín.: ≥ 2500 ppm</div>
+      </div>
+      <div class="card">
+        <div class="kpi-label">Luminosidade (BH1750)</div>
+        <div class="kpi-value" id="valLux">18.0 lux</div>
+        <div class="kpi-meta">Fotoperíodo ativo (18h/6h)</div>
+      </div>
+    </section>
+
+    <section class="two-col">
+      <div class="card">
+        <h2>Atuadores em Malha Fechada (ESP32)</h2>
+        <ul class="list">
+          <li><span>Ventilação Mínima (Relé CH1)</span><span class="pill pill-on" id="actMinVent">LIGADO</span></li>
+          <li><span>Exaustor Principal (PWM)</span><span class="pill pill-on" id="actPwm">45% PWM</span></li>
+          <li><span>Nebulização Evaporativa (Relé CH2)</span><span class="pill pill-off" id="actNeb">DESLIGADO</span></li>
+          <li><span>Iluminação Artificial (Relé CH3)</span><span class="pill pill-on" id="actLuz">LIGADO</span></li>
+          <li><span>Aquecimento Auxiliar (Relé CH4)</span><span class="pill pill-off" id="actAquec">DESLIGADO</span></li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2>Progresso da Construção (5h — 10 Ciclos)</h2>
+        <ul class="list">
+          <li><span>Ciclo 01 — Arquitetura, Referências e Base Dashboard</span><span class="pill pill-on">CONCLUÍDO</span></li>
+          <li><span>Ciclo 02 — Catálogo Técnico de Sensores</span><span class="pill pill-warn">PRÓXIMO (+30 min)</span></li>
+          <li><span>Ciclo 03 — Circuitos Elétricos Desenhados (SVG)</span><span class="pill pill-off">PENDENTE</span></li>
+          <li><span>Ciclo 04–07 — Custos BOM, Calibração, Oeste PR e Firmware</span><span class="pill pill-off">PENDENTE</span></li>
+          <li><span>Ciclo 08–10 — Dashboard Completo, FMEA e Apresentação</span><span class="pill pill-off">PENDENTE</span></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>AviSense-OestePR • Projeto aberto para TCA29 / PPGTCA (UTFPR Câmpus Medianeira)</span>
+    <span>* Valores acima são dados sintéticos de exemplo para validação da interface IoT.</span>
+  </footer>
+
+  <script>
+    function calcITU(t, ur) {
+      return 0.8 * t + (ur / 100) * (t - 14.4) + 46.4;
+    }
+    function tick() {
+      const t = +(24.2 + (Math.random() - 0.5) * 1.4).toFixed(1);
+      const ur = +(61.5 + (Math.random() - 0.5) * 3.5).toFixed(1);
+      const itu = +calcITU(t, ur).toFixed(1);
+      const nh3 = +(9.5 + (Math.random() - 0.5) * 2.4).toFixed(1);
+      const co2 = Math.round(1450 + (Math.random() - 0.5) * 180);
+      const lux = +(18.0 + (Math.random() - 0.5) * 1.2).toFixed(1);
+
+      document.getElementById('valTemp').textContent = t + ' °C';
+      document.getElementById('valHum').textContent = ur + ' %';
+      document.getElementById('valItu').textContent = itu;
+      document.getElementById('valNh3').textContent = nh3 + ' ppm';
+      document.getElementById('valCo2').textContent = co2 + ' ppm';
+      document.getElementById('valLux').textContent = lux + ' lux';
+
+      const pwm = Math.min(100, Math.max(25, Math.round((t - 20) * 10)));
+      document.getElementById('actPwm').textContent = pwm + '% PWM';
+      document.getElementById('clockBadge').textContent = 'Última leitura simulada: ' + new Date().toLocaleTimeString('pt-BR');
+    }
+    tick();
+    setInterval(tick, 5000);
+  </script>
+</body>
+</html>
