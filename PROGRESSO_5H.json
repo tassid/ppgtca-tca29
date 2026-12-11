@@ -1,0 +1,130 @@
+{
+  "projeto": "AviSense-OestePR",
+  "repositorio": "tassid/ppgtca-tca29",
+  "disciplina": "TCA29 - Métodos Analíticos Instrumentais e Sensores Aplicados ao Monitoramento Agroambiental (PPGTCA / UTFPR Medianeira)",
+  "inicio_iso": "2026-12-11T19:26:29-03:00",
+  "duracao_total_horas": 5,
+  "intervalo_minutos": 30,
+  "total_ciclos": 10,
+  "ciclo_atual": 1,
+  "proximo_ciclo": 2,
+  "concluido": false,
+  "ciclos": [
+    {
+      "numero": 1,
+      "titulo": "Fundação, Arquitetura 5 Camadas, 11 Referências e Base do Dashboard IoT",
+      "branch": "ciclo-01-fundacao-arquitetura",
+      "status": "concluido",
+      "pr": 1,
+      "entregas": [
+        "README.md",
+        "ROADMAP_5H.md",
+        "PROGRESSO_5H.json",
+        "docs/01-arquitetura-e-escopo.md",
+        "docs/index.html"
+      ]
+    },
+    {
+      "numero": 2,
+      "titulo": "Catálogo Técnico Completo de Sensores de Baixo Custo na Avicultura",
+      "branch": "ciclo-02-catalogo-sensores",
+      "status": "pendente",
+      "pr": null,
+      "entregas": ["docs/02-catalogo-sensores.md"]
+    },
+    {
+      "numero": 3,
+      "titulo": "Esquemas Elétricos e Circuitos Desenhados em SVG (Pino a Pino + EMI)",
+      "branch": "ciclo-03-circuitos-esquemas-svg",
+      "status": "pendente",
+      "pr": null,
+      "entregas": [
+        "docs/03-circuitos-e-implementacao.md",
+        "circuitos/01-no-sensor-esp32-ambiencia.svg",
+        "circuitos/02-modulo-atuadores-rele-pwm.svg",
+        "circuitos/03-no-racao-agua-ultrassom-fluxo.svg",
+        "circuitos/04-topologia-rede-rural-lora-espnow.svg"
+      ]
+    },
+    {
+      "numero": 4,
+      "titulo": "Levantamento de Custos (BOM em 3 Tiers) e Análise de Viabilidade/Payback",
+      "branch": "ciclo-04-custos-bom-viabilidade",
+      "status": "pendente",
+      "pr": null,
+      "entregas": [
+        "docs/04-custos-bom-viabilidade.md",
+        "dados/bom_custos.csv"
+      ]
+    },
+    {
+      "numero": 5,
+      "titulo": "Metodologia de Calibração, Compensação T/UR, Scripts Python e Validação",
+      "branch": "ciclo-05-calibracao-validacao",
+      "status": "pendente",
+      "pr": null,
+      "entregas": [
+        "docs/05-metodologia-calibracao-validacao.md",
+        "calibracao/calibracao_sensores.py",
+        "calibracao/dados_bancada_exemplo.csv",
+        "calibracao/graficos/"
+      ]
+    },
+    {
+      "numero": 6,
+      "titulo": "Estudo de Implantação no Oeste do Paraná (Municípios, Clima e Cooperativas)",
+      "branch": "ciclo-06-regioes-oeste-parana",
+      "status": "pendente",
+      "pr": null,
+      "entregas": [
+        "docs/06-regioes-oeste-parana.md",
+        "docs/img/mapa-oeste-parana-avicultura.svg"
+      ]
+    },
+    {
+      "numero": 7,
+      "titulo": "Firmware ESP32 Completo + Controle Malha Fechada + Simulação Wokwi",
+      "branch": "ciclo-07-firmware-esp32-controle",
+      "status": "pendente",
+      "pr": null,
+      "entregas": [
+        "firmware/avisense_oestepr/avisense_oestepr.ino",
+        "firmware/avisense_oestepr/config_setpoints.h",
+        "firmware/wokwi/diagram.json",
+        "firmware/wokwi/README.md"
+      ]
+    },
+    {
+      "numero": 8,
+      "titulo": "Dashboard IoT Interativo Completo (Séries 24h, ITU, Atuadores, Alertas e Calibração)",
+      "branch": "ciclo-08-dashboard-iot-completo",
+      "status": "pendente",
+      "pr": null,
+      "entregas": [
+        "docs/index.html",
+        "docs/styles.css",
+        "docs/app.js"
+      ]
+    },
+    {
+      "numero": 9,
+      "titulo": "Análise Crítica, Limitações, FMEA de Campo e Plano de Manutenção",
+      "branch": "ciclo-09-analise-critica-fmea",
+      "status": "pendente",
+      "pr": null,
+      "entregas": ["docs/09-analise-critica-limitacoes.md"]
+    },
+    {
+      "numero": 10,
+      "titulo": "Consolidação Final, Roteiro da Apresentação TCA29 e Revisão Geral",
+      "branch": "ciclo-10-consolidacao-apresentacao",
+      "status": "pendente",
+      "pr": null,
+      "entregas": [
+        "docs/apresentacao-tca29.md",
+        "README.md",
+        "PROGRESSO_5H.json"
+      ]
+    }
+  ]
+}

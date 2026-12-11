@@ -1,0 +1,74 @@
+# AviSense-OestePR — Sensores de Baixo Custo e IoT para Avicultura (PPGTCA / TCA29)
+
+> **Projeto de Pesquisa Aplicada e Engenharia Instrumental**  
+> **Disciplina:** TCA29 – Métodos Analíticos Instrumentais e Sensores Aplicados ao Monitoramento Agroambiental  
+> **Programa:** PPGTCA – Programa de Pós-Graduação em Tecnologias Computacionais para o Agronegócio (UTFPR – Câmpus Medianeira)  
+> **Aplicação:** Monitoramento IoT, Calibração Instrumental e Controle Automático de Baixo Custo para Aviários no Oeste do Paraná
+
+---
+
+## 1. Visão Geral
+
+O **AviSense-OestePR** é um estudo técnico-científico completo e um protótipo de arquitetura aberta para **ambiência avícola de precisão com hardware de baixo custo**. Ele nasce da integração entre a computação aplicada, a instrumentação analítica e a realidade agroindustrial do **Oeste do Paraná** (um dos maiores polos de produção avícola do Brasil), tomando como referência principal a dissertação *Avi-Sense ViewFarm* (USP/FZEA, 2024) e outros 10 trabalhos acadêmicos brasileiros (dissertações, artigos e TCCs da UTFPR, UNESP, USP, UFSC, IFMG, UFMT e SciELO).
+
+O diferencial deste projeto frente a protótipos genéricos é unir, de forma documentada e replicável:
+1. **Sensores de baixo custo** devidamente catalogados (princípio físico, faixa, precisão, resolução ADC, custo e limitações);
+2. **Circuitos elétricos desenhados** (diagramas vetoriais SVG pino a pino, condicionamento de sinal, proteção e acionamento de atuadores);
+3. **Metodologia de calibração e compensação instrumental** (curvas de calibração, regressão linear, $R^2$, compensação de temperatura/umidade e validação em campo);
+4. **Controle automático em malha fechada** (ventilação mínima, exaustão gradual PWM, nebulização e fotoperíodo por semana de vida da ave);
+5. **Monitoramento IoT e Dashboard Web interativo** (`docs/index.html`) com telemetria em tempo real, cálculo do ITU e alertas;
+6. **Estudo de implantação no Oeste do Paraná** (municípios prioritários, clima Cfa, cooperativas e viabilidade financeira).
+
+---
+
+## 2. Arquitetura em 5 Camadas
+
+```mermaid
+flowchart LR
+    S["1. Sensoriamento (BME280, MQ-135/137, MH-Z19B, BH1750, HX711, HC-SR04, YF-S201)"] --> C["2. Processamento e Controle (ESP32: ADC/I2C, Filtro, Compensação T/UR, Histerese/PWM)"]
+    C --> A["3. Atuadores de Galpão (Relés, Ventilação Mínima, Exaustores PWM, Nebulização, Luz)"]
+    C --> N["4. Comunicação Rural (ESP-NOW / Wi-Fi / LoRa / MQTT)"]
+    N --> D["5. Nuvem, Análise e Dashboard IoT (ThingSpeak / Node-RED / Dashboard Web + Calibração Python)"]
+```
+
+---
+
+## 3. Estrutura do Repositório
+
+| Diretório / Arquivo | Descrição |
+| :--- | :--- |
+| `docs/01-arquitetura-e-escopo.md` | Escopo completo, alinhamento com o PPGTCA/TCA29, arquitetura em 5 camadas e 11 referências catalogadas |
+| `docs/index.html` | Dashboard IoT interativo de monitoramento avícola (compatível com GitHub Pages) |
+| `docs/02-catalogo-sensores.md` | *(Ciclo 2)* Catálogo técnico detalhado de sensores de baixo custo, limites e matriz comparativa |
+| `circuitos/` | *(Ciclo 3)* Esquemas elétricos desenhados em SVG + tabelas de pinagem e cuidados contra EMI |
+| `docs/04-custos-bom-viabilidade.md` | *(Ciclo 4)* BOM realista em 3 níveis, preços no Brasil e payback frente a controladores comerciais |
+| `calibracao/` | *(Ciclo 5)* Protocolos de calibração, scripts Python (regressão linear, $R^2$, compensação T/UR) e gráficos |
+| `docs/06-regioes-oeste-parana.md` | *(Ciclo 6)* Estudo geográfico, climático e agroindustrial de implantação no Oeste do PR |
+| `firmware/` | *(Ciclo 7)* Código ESP32 modular (I2C/ADC/PWM/ESP-NOW/MQTT) + `diagram.json` Wokwi |
+| `docs/09-analise-critica-limitacoes.md` | *(Ciclo 9)* Matriz FMEA de falhas em campo, limitações analíticas, manutenção e segurança IoT |
+| `docs/apresentacao-tca29.md` | *(Ciclo 10)* Roteiro completo da apresentação para a disciplina TCA29 |
+| `ROADMAP_5H.md` / `PROGRESSO_5H.json` | Controle dos 10 ciclos de execução (5h totais, 30 min por ciclo) |
+
+---
+
+## 4. Acompanhamento da Execução Contínua (5 horas — 10 Ciclos de 30 min)
+
+| Ciclo | Módulo / Entregável | Status | Pull Request |
+| :---: | :--- | :---: | :---: |
+| **01** | Fundação, Arquitetura 5 Camadas, 11 Referências e Base do Dashboard IoT | Em execução (PR #1) | #1 |
+| **02** | Catálogo Técnico Completo de Sensores de Baixo Custo na Avicultura | Pendente | — |
+| **03** | Esquemas Elétricos e Circuitos Desenhados em SVG (Pino a Pino + EMI) | Pendente | — |
+| **04** | Levantamento de Custos (BOM em 3 Tiers) e Análise de Viabilidade/Payback | Pendente | — |
+| **05** | Metodologia de Calibração, Compensação T/UR, Scripts Python e Validação | Pendente | — |
+| **06** | Estudo de Implantação no Oeste do Paraná (Municípios, Clima e Cooperativas) | Pendente | — |
+| **07** | Firmware ESP32 Completo + Controle Malha Fechada + Simulação Wokwi | Pendente | — |
+| **08** | Dashboard IoT Interativo Completo (Séries 24h, ITU, Atuadores, Alertas e Calibração) | Pendente | — |
+| **09** | Análise Crítica, Limitações, FMEA de Campo e Plano de Manutenção | Pendente | — |
+| **10** | Consolidação Final, Roteiro da Apresentação TCA29 e Revisão Geral | Pendente | — |
+
+---
+
+## 5. Como Visualizar o Dashboard IoT
+
+1. **Localmente:** abra `docs/index.html` diretamente no navegador (não requer servidor ou build externo).
+2. **Via GitHub Pages:** nas configurações do repositório (`Settings → Pages`), selecione a branch `main` e a pasta `/docs` para publicar automaticamente em `https://tassid.github.io/ppgtca-tca29/`.
