@@ -1,0 +1,311 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 820" width="1240" height="820" font-family="'Segoe UI', Arial, Helvetica, sans-serif">
+  <defs>
+    <pattern id="grid2" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#e2e8f0" stroke-width="0.7"/>
+    </pattern>
+    <g id="gndSym2">
+      <line x1="0" y1="0" x2="0" y2="10" stroke="#1e293b" stroke-width="2"/>
+      <line x1="-10" y1="10" x2="10" y2="10" stroke="#1e293b" stroke-width="2.2"/>
+      <line x1="-6" y1="15" x2="6" y2="15" stroke="#1e293b" stroke-width="2"/>
+      <line x1="-2.5" y1="20" x2="2.5" y2="20" stroke="#1e293b" stroke-width="1.8"/>
+    </g>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1240" height="820" fill="#f8fafc"/>
+  <rect width="1240" height="820" fill="url(#grid2)"/>
+
+  <!-- Header -->
+  <rect x="0" y="0" width="1240" height="68" fill="#0f172a"/>
+  <text x="24" y="30" fill="#ffffff" font-size="20" font-weight="700">ESQUEMA 02 — MÓDULO DE ATUADORES (RELÉS OPTOACOPLADOS 4 CH + MOSFET PWM + SNUBBER RC / FLYBACK)</text>
+  <text x="24" y="52" fill="#94a3b8" font-size="12.5">Projeto AviSense-OestePR | PPGTCA / TCA29 (UTFPR Medianeira) | Isolação Galvânica JD-VCC · Proteção contra Transientes Indutivos EMI</text>
+  <rect x="1055" y="16" width="165" height="36" rx="6" fill="#4338ca"/>
+  <text x="1137" y="39" fill="#ffffff" font-size="13" font-weight="700" text-anchor="middle">POTÊNCIA · FAIL-SAFE</text>
+
+  <!-- ==================== LEFT: ESP32 CONTROL OUTPUTS ==================== -->
+  <rect x="24" y="92" width="240" height="534" rx="10" fill="#1e293b" stroke="#0f172a" stroke-width="2.5"/>
+  <text x="144" y="122" fill="#ffffff" font-size="15" font-weight="700" text-anchor="middle">ESP32 CONTROLADOR</text>
+  <text x="144" y="140" fill="#94a3b8" font-size="11" text-anchor="middle">Malha Fechada (ITU + Gases)</text>
+  <rect x="44" y="154" width="200" height="44" rx="5" fill="#0f172a" stroke="#334155" stroke-width="1.2"/>
+  <text x="144" y="172" fill="#38bdf8" font-size="10.5" font-weight="700" text-anchor="middle">Fonte Lógica 5V/3,3V (F1)</text>
+  <text x="144" y="188" fill="#cbd5e1" font-size="9.5" text-anchor="middle">Separada de JD-VCC e 12V_FAN</text>
+
+  <!-- ESP32 Right Pins -->
+  <g font-size="11" font-weight="700" text-anchor="end">
+    <rect x="256" y="220" width="16" height="14" rx="2" fill="#f97316"/>
+    <text x="248" y="231" fill="#fdba74">3V3 (VCC Opto LED)</text>
+
+    <rect x="256" y="256" width="16" height="14" rx="2" fill="#3b82f6"/>
+    <text x="248" y="267" fill="#93c5fd">GPIO26 (RELÉ 1 · Vent.)</text>
+
+    <rect x="256" y="292" width="16" height="14" rx="2" fill="#06b6d4"/>
+    <text x="248" y="303" fill="#67e8f9">GPIO27 (RELÉ 2 · Nebul.)</text>
+
+    <rect x="256" y="328" width="16" height="14" rx="2" fill="#eab308"/>
+    <text x="248" y="339" fill="#fde047">GPIO14 (RELÉ 3 · Luz)</text>
+
+    <rect x="256" y="364" width="16" height="14" rx="2" fill="#ef4444"/>
+    <text x="248" y="375" fill="#fca5a5">GPIO33 (RELÉ 4 · Aquec.)</text>
+
+    <rect x="256" y="454" width="16" height="14" rx="2" fill="#10b981"/>
+    <text x="248" y="465" fill="#6ee7b7">GPIO25 (LEDC PWM 25kHz)</text>
+
+    <rect x="256" y="556" width="16" height="14" rx="2" fill="#64748b"/>
+    <text x="248" y="567" fill="#cbd5e1">GND (Referência Lógica)</text>
+  </g>
+
+  <rect x="40" y="582" width="208" height="32" rx="4" fill="#334155"/>
+  <text x="144" y="602" fill="#e2e8f0" font-size="9.5" text-anchor="middle">Pull-ups 10 kΩ evitam disparo no boot</text>
+
+  <!-- ==================== BLOCK A: 4-CHANNEL OPTO-ISOLATED RELAY MODULE (TOP CENTER) ==================== -->
+  <rect x="336" y="92" width="430" height="304" rx="8" fill="#ffffff" stroke="#4338ca" stroke-width="2"/>
+  <rect x="336" y="92" width="430" height="28" rx="8" fill="#4338ca"/>
+  <rect x="336" y="110" width="430" height="10" fill="#4338ca"/>
+  <text x="348" y="111" fill="#ffffff" font-size="13" font-weight="700">1. MÓDULO 4 RELÉS OPTOACOPLADOS (ISOLAÇÃO GALVÂNICA)</text>
+
+  <!-- Isolation Barrier Dashed Line -->
+  <line x1="518" y1="128" x2="518" y2="386" stroke="#dc2626" stroke-width="2" stroke-dasharray="6,4"/>
+  <rect x="466" y="132" width="104" height="20" rx="4" fill="#fef2f2" stroke="#dc2626" stroke-width="1"/>
+  <text x="518" y="146" fill="#991b1b" font-size="9.5" font-weight="700" text-anchor="middle">BARREIRA ÓPTICA</text>
+
+  <!-- Left Side of Relay Module (Logic Input) -->
+  <text x="350" y="168" fill="#4338ca" font-size="10.5" font-weight="700">Lado Lógica (Ativo-Baixo)</text>
+  <text x="350" y="182" fill="#475569" font-size="9.5">SEM ligar GND da lógica ao</text>
+  <text x="350" y="195" fill="#475569" font-size="9.5">GND das bobinas (JD-VCC)!</text>
+
+  <!-- Jumper Removed Callout -->
+  <rect x="536" y="132" width="218" height="44" rx="5" fill="#fff7ed" stroke="#ea580c" stroke-width="1.4"/>
+  <text x="645" y="149" fill="#9a3412" font-size="10" font-weight="700" text-anchor="middle">REMOVER JUMPER JD-VCC / VCC!</text>
+  <text x="645" y="165" fill="#c2410c" font-size="9.5" text-anchor="middle">Alimentar JD-VCC com Fonte 2 (5V 1A isol.)</text>
+
+  <!-- 4 Optocoupler Channels -->
+  <!-- Ch1 -->
+  <rect x="492" y="212" width="52" height="28" rx="4" fill="#eef2ff" stroke="#4338ca" stroke-width="1.5"/>
+  <text x="518" y="230" fill="#312e81" font-size="9.5" font-weight="700" text-anchor="middle">PC817</text>
+  <!-- Ch2 -->
+  <rect x="492" y="254" width="52" height="28" rx="4" fill="#eef2ff" stroke="#4338ca" stroke-width="1.5"/>
+  <text x="518" y="272" fill="#312e81" font-size="9.5" font-weight="700" text-anchor="middle">PC817</text>
+  <!-- Ch3 -->
+  <rect x="492" y="296" width="52" height="28" rx="4" fill="#eef2ff" stroke="#4338ca" stroke-width="1.5"/>
+  <text x="518" y="314" fill="#312e81" font-size="9.5" font-weight="700" text-anchor="middle">PC817</text>
+  <!-- Ch4 -->
+  <rect x="492" y="338" width="52" height="28" rx="4" fill="#eef2ff" stroke="#4338ca" stroke-width="1.5"/>
+  <text x="518" y="356" fill="#312e81" font-size="9.5" font-weight="700" text-anchor="middle">PC817</text>
+
+  <!-- Relay Coils + Flyback Diodes (Right side of optos) -->
+  <g font-size="10" font-weight="700">
+    <!-- K1 -->
+    <line x1="544" y1="226" x2="578" y2="226" stroke="#4338ca" stroke-width="1.8"/>
+    <rect x="578" y="210" width="174" height="32" rx="4" fill="#f8fafc" stroke="#334155" stroke-width="1.5"/>
+    <text x="588" y="224" fill="#1e293b">K1 (10A) + D1 1N4148</text>
+    <text x="588" y="237" fill="#1d4ed8" font-size="9">COM/NA → Contator Exaustor 1</text>
+
+    <!-- K2 -->
+    <line x1="544" y1="268" x2="578" y2="268" stroke="#0891b2" stroke-width="1.8"/>
+    <rect x="578" y="252" width="174" height="32" rx="4" fill="#f8fafc" stroke="#334155" stroke-width="1.5"/>
+    <text x="588" y="266" fill="#1e293b">K2 (10A) + D2 1N4148</text>
+    <text x="588" y="279" fill="#0e7490" font-size="9">COM/NA → Solenoide / Nebuliz.</text>
+
+    <!-- K3 -->
+    <line x1="544" y1="310" x2="578" y2="310" stroke="#ca8a04" stroke-width="1.8"/>
+    <rect x="578" y="294" width="174" height="32" rx="4" fill="#f8fafc" stroke="#334155" stroke-width="1.5"/>
+    <text x="588" y="308" fill="#1e293b">K3 (10A) + D3 1N4148</text>
+    <text x="588" y="321" fill="#a16207" font-size="9">COM/NA → Iluminação LED</text>
+
+    <!-- K4 -->
+    <line x1="544" y1="352" x2="578" y2="352" stroke="#dc2626" stroke-width="1.8"/>
+    <rect x="578" y="336" width="174" height="32" rx="4" fill="#f8fafc" stroke="#334155" stroke-width="1.5"/>
+    <text x="588" y="350" fill="#1e293b">K4 (10A) + D4 1N4148</text>
+    <text x="588" y="363" fill="#b91c1c" font-size="9">COM/NA → Aquec. (+ Termost.)</text>
+  </g>
+
+  <!-- Wires from ESP32 to Optocouplers -->
+  <line x1="272" y1="227" x2="492" y2="227" stroke="#f97316" stroke-width="2" stroke-dasharray="4,2"/>
+  <text x="382" y="222" fill="#c2410c" font-size="9.5" font-weight="700" text-anchor="middle">VCC_OPTO (3,3V comum anodo LEDs)</text>
+
+  <line x1="272" y1="263" x2="452" y2="263" stroke="#2563eb" stroke-width="2"/>
+  <line x1="452" y1="263" x2="452" y2="234" stroke="#2563eb" stroke-width="2"/>
+  <line x1="452" y1="234" x2="492" y2="234" stroke="#2563eb" stroke-width="2"/>
+  <text x="415" y="258" fill="#1d4ed8" font-size="9.5" font-weight="700">IN1</text>
+
+  <line x1="272" y1="299" x2="466" y2="299" stroke="#0891b2" stroke-width="2"/>
+  <line x1="466" y1="299" x2="466" y2="268" stroke="#0891b2" stroke-width="2"/>
+  <line x1="466" y1="268" x2="492" y2="268" stroke="#0891b2" stroke-width="2"/>
+  <text x="415" y="294" fill="#0e7490" font-size="9.5" font-weight="700">IN2</text>
+
+  <line x1="272" y1="335" x2="478" y2="335" stroke="#ca8a04" stroke-width="2"/>
+  <line x1="478" y1="335" x2="478" y2="310" stroke="#ca8a04" stroke-width="2"/>
+  <line x1="478" y1="310" x2="492" y2="310" stroke="#ca8a04" stroke-width="2"/>
+  <text x="415" y="330" fill="#a16207" font-size="9.5" font-weight="700">IN3</text>
+
+  <line x1="272" y1="371" x2="484" y2="371" stroke="#dc2626" stroke-width="2"/>
+  <line x1="484" y1="371" x2="484" y2="352" stroke="#dc2626" stroke-width="2"/>
+  <line x1="484" y1="352" x2="492" y2="352" stroke="#dc2626" stroke-width="2"/>
+  <text x="415" y="366" fill="#b91c1c" font-size="9.5" font-weight="700">IN4</text>
+
+  <!-- ==================== BLOCK B: AC 220V CONTACTOR & SNUBBER RC (TOP RIGHT) ==================== -->
+  <rect x="820" y="92" width="396" height="304" rx="8" fill="#ffffff" stroke="#b91c1c" stroke-width="2"/>
+  <rect x="820" y="92" width="396" height="28" rx="8" fill="#b91c1c"/>
+  <rect x="820" y="110" width="396" height="10" fill="#b91c1c"/>
+  <text x="832" y="111" fill="#ffffff" font-size="13" font-weight="700">2. PROTEÇÃO AC 220V (SNUBBER RC + CONTATOR)</text>
+
+  <!-- Relay Contact Schematic -->
+  <line x1="752" y1="226" x2="862" y2="226" stroke="#b91c1c" stroke-width="2.5" stroke-dasharray="6,3"/>
+  <text x="793" y="218" fill="#b91c1c" font-size="9.5" font-weight="700" text-anchor="middle">Contato K1</text>
+
+  <!-- AC Power Box -->
+  <rect x="838" y="138" width="94" height="58" rx="5" fill="#fef2f2" stroke="#dc2626" stroke-width="1.6"/>
+  <text x="885" y="158" fill="#991b1b" font-size="11.5" font-weight="700" text-anchor="middle">REDE AC</text>
+  <text x="885" y="174" fill="#7f1d1d" font-size="10.5" text-anchor="middle">220 V / 60 Hz</text>
+  <text x="885" y="188" fill="#7f1d1d" font-size="9" text-anchor="middle">+ Disjuntor 10A</text>
+
+  <!-- Switch Contact K1 -->
+  <line x1="885" y1="196" x2="885" y2="226" stroke="#b91c1c" stroke-width="2.5"/>
+  <line x1="862" y1="226" x2="885" y2="226" stroke="#b91c1c" stroke-width="2.5"/>
+  <circle cx="862" cy="226" r="3.5" fill="#ca8a04"/>
+  <circle cx="885" cy="226" r="4" fill="#b91c1c"/>
+  <line x1="885" y1="226" x2="942" y2="208" stroke="#b91c1c" stroke-width="2.8"/>
+  <circle cx="948" cy="226" r="4" fill="#b91c1c"/>
+  <circle cx="968" cy="226" r="3.5" fill="#ca8a04"/>
+  <text x="916" y="244" fill="#991b1b" font-size="10" font-weight="700" text-anchor="middle">Contato NA</text>
+
+  <!-- Snubber RC across contact -->
+  <rect x="844" y="258" width="144" height="60" rx="5" fill="#fef9c3" stroke="#ca8a04" stroke-width="1.5" stroke-dasharray="4,2"/>
+  <text x="916" y="274" fill="#854d0e" font-size="10" font-weight="700" text-anchor="middle">SNUBBER RC ANTI-ARCO</text>
+  <line x1="862" y1="226" x2="862" y2="294" stroke="#ca8a04" stroke-width="1.8"/>
+  <line x1="862" y1="294" x2="876" y2="294" stroke="#ca8a04" stroke-width="1.8"/>
+  <rect x="876" y="286" width="38" height="16" rx="2" fill="#ffffff" stroke="#854d0e" stroke-width="1.5"/>
+  <text x="895" y="297" fill="#713f12" font-size="8.5" font-weight="700" text-anchor="middle">100Ω</text>
+  <line x1="914" y1="294" x2="934" y2="294" stroke="#ca8a04" stroke-width="1.8"/>
+  <line x1="934" y1="284" x2="934" y2="304" stroke="#713f12" stroke-width="2.2"/>
+  <line x1="942" y1="284" x2="942" y2="304" stroke="#713f12" stroke-width="2.2"/>
+  <line x1="942" y1="294" x2="968" y2="294" stroke="#ca8a04" stroke-width="1.8"/>
+  <line x1="968" y1="294" x2="968" y2="226" stroke="#ca8a04" stroke-width="1.8"/>
+  <text x="916" y="313" fill="#713f12" font-size="8.8" text-anchor="middle">R: 100 Ω 1W + C: 100 nF X2 275VAC</text>
+
+  <!-- Contactor Coil + Load -->
+  <line x1="948" y1="226" x2="1012" y2="226" stroke="#b91c1c" stroke-width="2.5"/>
+  <rect x="1012" y="198" width="90" height="58" rx="6" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.8"/>
+  <text x="1057" y="218" fill="#1e3a8a" font-size="11" font-weight="700" text-anchor="middle">CONTATOR</text>
+  <text x="1057" y="233" fill="#1d4ed8" font-size="9.5" text-anchor="middle">Bobina A1/A2</text>
+  <text x="1057" y="247" fill="#1d4ed8" font-size="9" text-anchor="middle">WEG CWM 18A</text>
+
+  <line x1="1102" y1="226" x2="1126" y2="226" stroke="#1d4ed8" stroke-width="2.2"/>
+  <rect x="1126" y="198" width="76" height="58" rx="6" fill="#f0fdf4" stroke="#15803d" stroke-width="1.8"/>
+  <text x="1164" y="220" fill="#14532d" font-size="10.5" font-weight="700" text-anchor="middle">EXAUSTOR</text>
+  <text x="1164" y="235" fill="#15803d" font-size="9.5" text-anchor="middle">1–1,5 CV</text>
+  <text x="1164" y="248" fill="#15803d" font-size="8.5" text-anchor="middle">Trif. + Relé T.</text>
+
+  <!-- MOV Varistor note -->
+  <rect x="838" y="330" width="364" height="54" rx="5" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.2"/>
+  <text x="848" y="348" fill="#991b1b" font-size="10" font-weight="700">Regra de Segurança em Aviário Comercial:</text>
+  <text x="848" y="363" fill="#7f1d1d" font-size="9.5">• Nunca acionar motor &gt;0,5 CV direto no relé PCB 10A: usar contator + relé térmico.</text>
+  <text x="848" y="377" fill="#7f1d1d" font-size="9.5">• Adicionar Varistor MOV 275 VAC na bobina do contator para suprimir surtos EMI.</text>
+
+  <!-- ==================== BLOCK C: MOSFET PWM STAGE (BOTTOM CENTER & RIGHT) ==================== -->
+  <rect x="336" y="416" width="880" height="210" rx="8" fill="#ffffff" stroke="#059669" stroke-width="2"/>
+  <rect x="336" y="416" width="880" height="28" rx="8" fill="#059669"/>
+  <rect x="336" y="434" width="880" height="10" fill="#059669"/>
+  <text x="348" y="435" fill="#ffffff" font-size="13" font-weight="700">3. ESTÁGIO DRIVER MOSFET PWM (VENTILAÇÃO GRADUAL 12V DC BANCADA · OU SAÍDA 0–10V P/ INVERSOR VFD)</text>
+
+  <!-- PWM Signal Wire from ESP32 GPIO25 -->
+  <line x1="272" y1="461" x2="392" y2="461" stroke="#059669" stroke-width="2.4"/>
+  <text x="304" y="454" fill="#065f46" font-size="9.5" font-weight="700">PWM 25 kHz</text>
+
+  <!-- Rg 220 Ohm -->
+  <rect x="392" y="452" width="48" height="18" rx="2" fill="#ffffff" stroke="#059669" stroke-width="1.8"/>
+  <text x="416" y="464" fill="#065f46" font-size="9.5" font-weight="700" text-anchor="middle">220 Ω</text>
+  <text x="416" y="447" fill="#334155" font-size="9.5" font-weight="700" text-anchor="middle">Rg</text>
+  <line x1="440" y1="461" x2="520" y2="461" stroke="#059669" stroke-width="2.4"/>
+
+  <!-- Rpd 10k Pull-down -->
+  <circle cx="468" cy="461" r="3.5" fill="#059669"/>
+  <line x1="468" y1="461" x2="468" y2="492" stroke="#059669" stroke-width="1.8"/>
+  <rect x="459" y="492" width="18" height="44" rx="2" fill="#ffffff" stroke="#059669" stroke-width="1.6"/>
+  <text x="452" y="510" fill="#334155" font-size="9" font-weight="700" text-anchor="end">Rpd</text>
+  <text x="452" y="523" fill="#065f46" font-size="9" font-weight="700" text-anchor="end">10 kΩ</text>
+  <line x1="468" y1="536" x2="468" y2="563" stroke="#1e293b" stroke-width="2"/>
+
+  <!-- MOSFET IRLZ44N Symbol -->
+  <circle cx="566" cy="500" r="40" fill="#f0fdf4" stroke="#059669" stroke-width="1.8"/>
+  <!-- Gate line -->
+  <line x1="520" y1="461" x2="546" y2="461" stroke="#059669" stroke-width="2.2"/>
+  <line x1="546" y1="461" x2="546" y2="522" stroke="#0f172a" stroke-width="2.4"/>
+  <!-- Channel broken bar -->
+  <line x1="556" y1="472" x2="556" y2="486" stroke="#0f172a" stroke-width="2.6"/>
+  <line x1="556" y1="494" x2="556" y2="508" stroke="#0f172a" stroke-width="2.6"/>
+  <line x1="556" y1="516" x2="556" y2="530" stroke="#0f172a" stroke-width="2.6"/>
+  <!-- Drain -->
+  <line x1="556" y1="479" x2="582" y2="479" stroke="#0f172a" stroke-width="2.2"/>
+  <line x1="582" y1="479" x2="582" y2="454" stroke="#0f172a" stroke-width="2.2"/>
+  <!-- Source -->
+  <line x1="556" y1="523" x2="582" y2="523" stroke="#0f172a" stroke-width="2.2"/>
+  <line x1="556" y1="501" x2="582" y2="501" stroke="#0f172a" stroke-width="2"/>
+  <line x1="582" y1="501" x2="582" y2="563" stroke="#1e293b" stroke-width="2.4"/>
+  <!-- Arrow N-ch -->
+  <polygon points="558,501 568,496 568,506" fill="#0f172a"/>
+
+  <text x="532" y="484" fill="#065f46" font-size="10" font-weight="700">G</text>
+  <text x="590" y="468" fill="#065f46" font-size="10" font-weight="700">D</text>
+  <text x="590" y="536" fill="#065f46" font-size="10" font-weight="700">S</text>
+  <text x="566" y="553" fill="#064e3b" font-size="10" font-weight="700" text-anchor="middle">Q1 IRLZ44N</text>
+
+  <!-- Common Power GND Line for MOSFET -->
+  <line x1="272" y1="563" x2="788" y2="563" stroke="#1e293b" stroke-width="2.4"/>
+  <circle cx="468" cy="563" r="3.5" fill="#1e293b"/>
+  <circle cx="582" cy="563" r="3.5" fill="#1e293b"/>
+  <use href="#gndSym2" x="650" y="563"/>
+
+  <!-- Motor 12V + Flyback Diode 1N5822 -->
+  <!-- +12V_FAN Supply Rail -->
+  <rect x="742" y="460" width="110" height="44" rx="5" fill="#fef2f2" stroke="#dc2626" stroke-width="1.6"/>
+  <text x="797" y="479" fill="#991b1b" font-size="11" font-weight="700" text-anchor="middle">FONTE 12V DC</text>
+  <text x="797" y="494" fill="#7f1d1d" font-size="9.5" text-anchor="middle">3A (+ 470µF/25V)</text>
+  <line x1="788" y1="504" x2="788" y2="563" stroke="#1e293b" stroke-width="2.2"/>
+
+  <!-- +12V top rail to Motor and Flyback Cathode -->
+  <line x1="742" y1="470" x2="626" y2="470" stroke="#dc2626" stroke-width="2.4"/>
+  <!-- Drain wire to Motor bottom -->
+  <line x1="582" y1="454" x2="626" y2="454" stroke="#0f172a" stroke-width="2.2"/>
+  <line x1="626" y1="454" x2="626" y2="528" stroke="#0f172a" stroke-width="2.2"/>
+  <line x1="626" y1="528" x2="710" y2="528" stroke="#0f172a" stroke-width="2.2"/>
+
+  <!-- Motor Circle -->
+  <circle cx="654" cy="499" r="22" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="654" y="497" fill="#1e3a8a" font-size="12" font-weight="700" text-anchor="middle">M</text>
+  <text x="654" y="510" fill="#1d4ed8" font-size="8.5" text-anchor="middle">FAN 12V</text>
+  <line x1="654" y1="470" x2="654" y2="477" stroke="#dc2626" stroke-width="2"/>
+  <line x1="654" y1="521" x2="654" y2="528" stroke="#0f172a" stroke-width="2"/>
+  <circle cx="654" cy="470" r="3.5" fill="#dc2626"/>
+  <circle cx="654" cy="528" r="3.5" fill="#0f172a"/>
+
+  <!-- Flyback Diode D5 (1N5822 Schottky) antiparallel -->
+  <line x1="710" y1="470" x2="710" y2="490" stroke="#dc2626" stroke-width="1.8"/>
+  <polygon points="701,508 719,508 710,490" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.6"/>
+  <line x1="700" y1="490" x2="720" y2="490" stroke="#b91c1c" stroke-width="2.2"/>
+  <line x1="710" y1="508" x2="710" y2="528" stroke="#0f172a" stroke-width="1.8"/>
+  <circle cx="710" cy="470" r="3.5" fill="#dc2626"/>
+  <text x="724" y="495" fill="#b91c1c" font-size="9" font-weight="700">D5</text>
+  <text x="724" y="507" fill="#991b1b" font-size="8.5">1N5822</text>
+  <text x="724" y="518" fill="#991b1b" font-size="8.5">Flyback</text>
+
+  <!-- Industrial VFD 0-10V Upgrade Callout -->
+  <rect x="876" y="458" width="322" height="152" rx="6" fill="#ecfdf5" stroke="#10b981" stroke-width="1.5"/>
+  <text x="888" y="478" fill="#065f46" font-size="11.5" font-weight="700">Adaptação para Galpão Comercial (VFD)</text>
+  <text x="888" y="497" fill="#064e3b" font-size="10">Em exaustores trifásicos de 1–1,5 CV (220/380 V):</text>
+  <text x="888" y="514" fill="#064e3b" font-size="10">1. Trocar MOSFET por módulo <tspan font-weight="700">PWM → 0–10 V</tspan></text>
+  <text x="888" y="530" fill="#064e3b" font-size="10">   (filtro RC + amp. op. LM358 isolado);</text>
+  <text x="888" y="547" fill="#064e3b" font-size="10">2. Conectar saída 0–10 V na entrada analógica</text>
+  <text x="888" y="563" fill="#064e3b" font-size="10">   AI1 do <tspan font-weight="700">Inversor de Frequência</tspan> (ex.: CFW300);</text>
+  <text x="888" y="580" fill="#064e3b" font-size="10">3. Controlar rotação de 30% a 100% conforme</text>
+  <text x="888" y="596" fill="#064e3b" font-size="10">   erro ΔT e ITU — economia de até 40% em kWh.</text>
+
+  <!-- ==================== FOOTER NOTES ==================== -->
+  <rect x="24" y="646" width="1192" height="154" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.6"/>
+  <text x="40" y="670" fill="#0f172a" font-size="13" font-weight="700">CONSIDERAÇÕES CRÍTICAS DE IMUNIDADE A RUÍDO (EMI), SEGURANÇA ELÉTRICA E FAIL-SAFE</text>
+  <text x="40" y="694" fill="#1e293b" font-size="11"><tspan font-weight="700">1. Isolação Galvânica Real:</tspan> Remover o jumper JD-VCC/VCC do módulo relé e usar uma segunda fonte 5V para as bobinas elimina 90% dos travamentos (watchdog reset / tela congelada) causados pelo desligamento de cargas indutivas.</text>
+  <text x="40" y="716" fill="#1e293b" font-size="11"><tspan font-weight="700">2. Separação Física no Quadro (NBR 5410):</tspan> Manter canaleta separada (distância ≥15 cm) entre cabos de potência AC 220V/380V e cabos de sensores/lógica 3,3V; cruzar apenas a 90° quando inevitável.</text>
+  <text x="40" y="738" fill="#1e293b" font-size="11"><tspan font-weight="700">3. Frequência PWM de 25 kHz (LEDC):</tspan> Acima do limiar auditivo humano e aviário (~10–12 kHz nas aves), evitando estresse acústico no plantel e reduzindo perdas no MOSFET (IRLZ44N tem Vgs(th) compatível com lógica 3,3V).</text>
+  <text x="40" y="760" fill="#1e293b" font-size="11"><tspan font-weight="700">4. Intertravamento de Segurança (Fail-Safe):</tspan> No canal de aquecimento (K4), instalar termostato eletromecânico independente em série ajustado a +38 °C como corte físico de emergência caso o microcontrolador trave. Manter chave seletora Manual/Automático no painel.</text>
+  <text x="40" y="782" fill="#991b1b" font-size="11" font-weight="700">⚠ AVISO DE SEGURANÇA: Qualquer montagem envolvendo rede elétrica 127/220/380 V AC deve ser executada e inspecionada por profissional habilitado com disjuntor DR e aterramento.</text>
+</svg>

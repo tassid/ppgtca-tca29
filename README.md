@@ -39,8 +39,9 @@ flowchart LR
 | :--- | :--- |
 | [`docs/01-arquitetura-e-escopo.md`](docs/01-arquitetura-e-escopo.md) | Escopo completo, alinhamento com o PPGTCA/TCA29, arquitetura em 5 camadas e 11 referências catalogadas |
 | [`docs/02-catalogo-sensores.md`](docs/02-catalogo-sensores.md) | Catálogo técnico detalhado de 10 famílias de sensores de baixo custo, princípios físicos, limites, posicionamento no galpão e matriz comparativa |
+| [`docs/03-circuitos-e-implementacao.md`](docs/03-circuitos-e-implementacao.md) | Guia de engenharia elétrica pino a pino, condicionamento $5\text{ V}\to 3{,}3\text{ V}$, proteção EMI/Snubber/Flyback, isolamento `JD-VCC` e roteiro de montagem |
+| [`circuitos/`](circuitos/) | **4 esquemas elétricos vetoriais em SVG:** nó de ambiência, módulo de atuadores (relés + MOSFET PWM/VFD), nó silo/água/balança e topologia rural `ESP-NOW`/`LoRa 915 MHz` |
 | [`docs/index.html`](docs/index.html) | Dashboard IoT interativo de monitoramento avícola (compatível com GitHub Pages) |
-| `circuitos/` | *(Ciclo 3)* Esquemas elétricos desenhados em SVG + tabelas de pinagem e cuidados contra EMI |
 | `docs/04-custos-bom-viabilidade.md` | *(Ciclo 4)* BOM realista em 3 níveis, preços no Brasil e payback frente a controladores comerciais |
 | `calibracao/` | *(Ciclo 5)* Protocolos de calibração, scripts Python (regressão linear, $R^2$, compensação T/UR) e gráficos |
 | `docs/06-regioes-oeste-parana.md` | *(Ciclo 6)* Estudo geográfico, climático e agroindustrial de implantação no Oeste do PR |
@@ -57,7 +58,7 @@ flowchart LR
 | :---: | :--- | :---: | :---: |
 | **01** | Fundação, Arquitetura 5 Camadas, 11 Referências e Base do Dashboard IoT | Concluído | [#1](https://github.com/tassid/ppgtca-tca29/pull/1) |
 | **02** | Catálogo Técnico Completo de Sensores de Baixo Custo na Avicultura | Concluído | [#2](https://github.com/tassid/ppgtca-tca29/pull/2) |
-| **03** | Esquemas Elétricos e Circuitos Desenhados em SVG (Pino a Pino + EMI) | Pendente | — |
+| **03** | Esquemas Elétricos e Circuitos Desenhados em SVG (Pino a Pino + EMI) | Concluído | [#3](https://github.com/tassid/ppgtca-tca29/pull/3) |
 | **04** | Levantamento de Custos (BOM em 3 Tiers) e Análise de Viabilidade/Payback | Pendente | — |
 | **05** | Metodologia de Calibração, Compensação T/UR, Scripts Python e Validação | Pendente | — |
 | **06** | Estudo de Implantação no Oeste do Paraná (Municípios, Clima e Cooperativas) | Pendente | — |
