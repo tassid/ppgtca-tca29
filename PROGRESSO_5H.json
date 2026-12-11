@@ -6,8 +6,8 @@
   "duracao_total_horas": 5,
   "intervalo_minutos": 30,
   "total_ciclos": 10,
-  "ciclo_atual": 2,
-  "proximo_ciclo": 3,
+  "ciclo_atual": 3,
+  "proximo_ciclo": 4,
   "concluido": false,
   "ciclos": [
     {
@@ -40,14 +40,16 @@
       "numero": 3,
       "titulo": "Esquemas Elétricos e Circuitos Desenhados em SVG (Pino a Pino + EMI)",
       "branch": "ciclo-03-circuitos-esquemas-svg",
-      "status": "pendente",
-      "pr": null,
+      "status": "concluido",
+      "pr": 3,
       "entregas": [
         "docs/03-circuitos-e-implementacao.md",
         "circuitos/01-no-sensor-esp32-ambiencia.svg",
         "circuitos/02-modulo-atuadores-rele-pwm.svg",
         "circuitos/03-no-racao-agua-ultrassom-fluxo.svg",
-        "circuitos/04-topologia-rede-rural-lora-espnow.svg"
+        "circuitos/04-topologia-rede-rural-lora-espnow.svg",
+        "README.md",
+        "PROGRESSO_5H.json"
       ]
     },
     {
