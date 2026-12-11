@@ -37,9 +37,9 @@ flowchart LR
 
 | Diretório / Arquivo | Descrição |
 | :--- | :--- |
-| `docs/01-arquitetura-e-escopo.md` | Escopo completo, alinhamento com o PPGTCA/TCA29, arquitetura em 5 camadas e 11 referências catalogadas |
-| `docs/index.html` | Dashboard IoT interativo de monitoramento avícola (compatível com GitHub Pages) |
-| `docs/02-catalogo-sensores.md` | *(Ciclo 2)* Catálogo técnico detalhado de sensores de baixo custo, limites e matriz comparativa |
+| [`docs/01-arquitetura-e-escopo.md`](docs/01-arquitetura-e-escopo.md) | Escopo completo, alinhamento com o PPGTCA/TCA29, arquitetura em 5 camadas e 11 referências catalogadas |
+| [`docs/02-catalogo-sensores.md`](docs/02-catalogo-sensores.md) | Catálogo técnico detalhado de 10 famílias de sensores de baixo custo, princípios físicos, limites, posicionamento no galpão e matriz comparativa |
+| [`docs/index.html`](docs/index.html) | Dashboard IoT interativo de monitoramento avícola (compatível com GitHub Pages) |
 | `circuitos/` | *(Ciclo 3)* Esquemas elétricos desenhados em SVG + tabelas de pinagem e cuidados contra EMI |
 | `docs/04-custos-bom-viabilidade.md` | *(Ciclo 4)* BOM realista em 3 níveis, preços no Brasil e payback frente a controladores comerciais |
 | `calibracao/` | *(Ciclo 5)* Protocolos de calibração, scripts Python (regressão linear, $R^2$, compensação T/UR) e gráficos |
@@ -47,7 +47,7 @@ flowchart LR
 | `firmware/` | *(Ciclo 7)* Código ESP32 modular (I2C/ADC/PWM/ESP-NOW/MQTT) + `diagram.json` Wokwi |
 | `docs/09-analise-critica-limitacoes.md` | *(Ciclo 9)* Matriz FMEA de falhas em campo, limitações analíticas, manutenção e segurança IoT |
 | `docs/apresentacao-tca29.md` | *(Ciclo 10)* Roteiro completo da apresentação para a disciplina TCA29 |
-| `ROADMAP_5H.md` / `PROGRESSO_5H.json` | Controle dos 10 ciclos de execução (5h totais, 30 min por ciclo) |
+| [`ROADMAP_5H.md`](ROADMAP_5H.md) / [`PROGRESSO_5H.json`](PROGRESSO_5H.json) | Controle dos 10 ciclos de execução (5h totais, 30 min por ciclo) |
 
 ---
 
@@ -55,8 +55,8 @@ flowchart LR
 
 | Ciclo | Módulo / Entregável | Status | Pull Request |
 | :---: | :--- | :---: | :---: |
-| **01** | Fundação, Arquitetura 5 Camadas, 11 Referências e Base do Dashboard IoT | Em execução (PR #1) | #1 |
-| **02** | Catálogo Técnico Completo de Sensores de Baixo Custo na Avicultura | Pendente | — |
+| **01** | Fundação, Arquitetura 5 Camadas, 11 Referências e Base do Dashboard IoT | Concluído | [#1](https://github.com/tassid/ppgtca-tca29/pull/1) |
+| **02** | Catálogo Técnico Completo de Sensores de Baixo Custo na Avicultura | Concluído | [#2](https://github.com/tassid/ppgtca-tca29/pull/2) |
 | **03** | Esquemas Elétricos e Circuitos Desenhados em SVG (Pino a Pino + EMI) | Pendente | — |
 | **04** | Levantamento de Custos (BOM em 3 Tiers) e Análise de Viabilidade/Payback | Pendente | — |
 | **05** | Metodologia de Calibração, Compensação T/UR, Scripts Python e Validação | Pendente | — |
