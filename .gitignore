@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# PlatformIO / Arduino / ESP-IDF
+.pio/
+build/
+*.bin
+*.elf
+
+# OS / Editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Local secrets / credentials
+.env
+secrets.h
