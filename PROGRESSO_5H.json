@@ -6,8 +6,8 @@
   "duracao_total_horas": 5,
   "intervalo_minutos": 30,
   "total_ciclos": 10,
-  "ciclo_atual": 3,
-  "proximo_ciclo": 4,
+  "ciclo_atual": 4,
+  "proximo_ciclo": 5,
   "concluido": false,
   "ciclos": [
     {
@@ -56,11 +56,13 @@
       "numero": 4,
       "titulo": "Levantamento de Custos (BOM em 3 Tiers) e Análise de Viabilidade/Payback",
       "branch": "ciclo-04-custos-bom-viabilidade",
-      "status": "pendente",
-      "pr": null,
+      "status": "concluido",
+      "pr": 4,
       "entregas": [
         "docs/04-custos-bom-viabilidade.md",
-        "dados/bom_custos.csv"
+        "dados/bom_custos.csv",
+        "README.md",
+        "PROGRESSO_5H.json"
       ]
     },
     {
