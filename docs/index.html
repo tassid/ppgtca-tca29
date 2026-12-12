@@ -4,207 +4,541 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>AviSense-OestePR — Dashboard IoT Avícola (PPGTCA / TCA29)</title>
-  <style>
-    :root {
-      --bg: #0b1220;
-      --panel: #121c2e;
-      --border: #1f2e4a;
-      --text: #e6edf7;
-      --muted: #93a4c3;
-      --ok: #22c55e;
-      --warn: #f59e0b;
-      --crit: #ef4444;
-      --accent: #38bdf8;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.5;
-      padding: 24px;
-    }
-    header {
-      max-width: 1200px;
-      margin: 0 auto 24px;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 16px;
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 16px;
-    }
-    h1 { font-size: 1.5rem; color: #fff; }
-    .subtitle { color: var(--muted); font-size: 0.92rem; }
-    .badge {
-      display: inline-block;
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 0.8rem;
-      font-weight: 600;
-      background: rgba(56, 189, 248, 0.15);
-      color: var(--accent);
-      border: 1px solid rgba(56, 189, 248, 0.35);
-    }
-    main { max-width: 1200px; margin: 0 auto; display: grid; gap: 20px; }
-    .grid-kpi {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 14px;
-    }
-    .card {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 16px;
-    }
-    .kpi-label { color: var(--muted); font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.04em; }
-    .kpi-value { font-size: 1.85rem; font-weight: 700; margin: 6px 0 4px; }
-    .kpi-meta { font-size: 0.82rem; color: var(--muted); }
-    .status-ok { color: var(--ok); }
-    .status-warn { color: var(--warn); }
-    .status-crit { color: var(--crit); }
-    .two-col {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-      gap: 16px;
-    }
-    h2 { font-size: 1.05rem; margin-bottom: 12px; color: #fff; }
-    ul.list { list-style: none; display: grid; gap: 8px; }
-    ul.list li {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 8px 10px;
-      background: rgba(255,255,255,0.02);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      font-size: 0.9rem;
-    }
-    .pill {
-      padding: 2px 8px;
-      border-radius: 6px;
-      font-size: 0.78rem;
-      font-weight: 600;
-    }
-    .pill-on { background: rgba(34,197,94,0.18); color: var(--ok); }
-    .pill-off { background: rgba(147,164,195,0.15); color: var(--muted); }
-    .pill-warn { background: rgba(245,158,11,0.18); color: var(--warn); }
-    footer {
-      max-width: 1200px;
-      margin: 28px auto 0;
-      color: var(--muted);
-      font-size: 0.82rem;
-      border-top: 1px solid var(--border);
-      padding-top: 12px;
-      display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-  </style>
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <header>
-    <div>
-      <h1>AviSense-OestePR — Monitoramento IoT Avícola</h1>
-      <p class="subtitle">PPGTCA / UTFPR Medianeira • TCA29 (Sensores Agroambientais) • Dados simulados de exemplo (v0.1 — Ciclo 1/10)</p>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-mark">AS</div>
+        <div>
+          <h1>AviSense-OestePR — Dashboard IoT de Ambiência Avícola</h1>
+          <div class="subtitle">PPGTCA / UTFPR Câmpus Medianeira • Disciplina TCA29 • Arquitetura de Baixo Custo para o Oeste do Paraná</div>
+        </div>
+      </div>
+      <div class="topbar-meta">
+        <span class="badge badge-ok" id="globalStateBadge"><span class="dot-pulse"></span> CONFORTO</span>
+        <span class="badge badge-accent" id="simClockBadge">Hora simulada: 14:00 • 4ª Semana</span>
+        <span class="badge badge-muted">v1.0 • Ciclo 08/15</span>
+      </div>
     </div>
-    <div>
-      <span class="badge" id="clockBadge">Telemetria: simulada (5 s)</span>
-    </div>
+
+    <nav class="nav-tabs-wrap" role="tablist" aria-label="Módulos do Dashboard AviSense-OestePR">
+      <button class="tab-btn active" role="tab" aria-selected="true" data-tab="telemetria">Telemetria &amp; Controle 24h</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="circuitos">Circuitos SVG &amp; Pinagem</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="calibracao">Calibração &amp; Compensação</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="custos">Custos BOM &amp; Payback</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="oestepr">Oeste do Paraná (Cfa)</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="progresso">Progresso (15 Ciclos)</button>
+    </nav>
   </header>
 
-  <main>
-    <section class="grid-kpi">
+  <main class="container">
+    <div class="sim-banner">
+      <span><strong>Ambiente de Demonstração (Dados Sintéticos Simulados):</strong> telemetria horária e curvas de calibração modeladas a partir dos parâmetros do firmware <code>config_setpoints.h</code> (Ciclo 07), bancada sintética (Ciclo 05) e dados oficiais IBGE/SEAB/Embrapa CIAS (Ciclos 04 e 06).</span>
+      <a href="https://github.com/tassid/ppgtca-tca29" target="_blank" rel="noopener noreferrer">Repositório GitHub →</a>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- ABA 1: TELEMETRIA 24H, KPIs, ITU, ATUADORES E INJETOR DE FALHAS     -->
+    <!-- =================================================================== -->
+    <section class="tab-panel active" id="tab-telemetria">
       <div class="card">
-        <div class="kpi-label">Temperatura (BME280)</div>
-        <div class="kpi-value" id="valTemp">24.6 °C</div>
-        <div class="kpi-meta" id="metaTemp">Meta 4ª sem.: 22–26 °C</div>
+        <div class="card-header">
+          <div>
+            <h2>Painel de Cenário &amp; Simulador de Perturbações (Oeste do Paraná)</h2>
+            <p class="card-sub">Altere a idade do lote (1ª–6ª semana), estação climática Köppen Cfa, horário ou injete eventos críticos para observar a malha fechada do ESP32.</p>
+          </div>
+          <div class="btn-row">
+            <button class="btn btn-primary btn-sm" id="btnPlayPause">▶ Reproduzir 24h</button>
+            <button class="btn btn-sm" id="btnResetSim">↺ Resetar Normal</button>
+          </div>
+        </div>
+
+        <div class="controls-grid">
+          <div class="field">
+            <label for="selSemana">Semana de Vida do Lote</label>
+            <select id="selSemana">
+              <option value="1">1ª Semana (Dias 1–7 • Alvo 32,0 °C)</option>
+              <option value="2">2ª Semana (Dias 8–14 • Alvo 29,0 °C)</option>
+              <option value="3">3ª Semana (Dias 15–21 • Alvo 26,5 °C)</option>
+              <option value="4" selected>4ª Semana (Dias 22–28 • Alvo 24,0 °C)</option>
+              <option value="5">5ª Semana (Dias 29–35 • Alvo 22,0 °C)</option>
+              <option value="6">6ª Semana (Dias 36–42 • Alvo 20,5 °C)</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="selEstacao">Cenário Climático Oeste PR (Cfa)</label>
+            <select id="selEstacao">
+              <option value="verao" selected>Verão Quente/Úmido (Santa Helena / Palotina • 258–338 m)</option>
+              <option value="ameno">Outono/Primavera (Medianeira • 402 m)</option>
+              <option value="inverno">Inverno Frio / mPa (Cascavel / Céu Azul • 620–781 m)</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="selPerturbacao">Evento / Falha Injetada</label>
+            <select id="selPerturbacao">
+              <option value="normal" selected>Operação Nominal (Sem Perturbação)</option>
+              <option value="onda_calor">Onda de Calor Úmida (+7,5 °C • UR ≥ 81% — Trava Nebulização)</option>
+              <option value="pico_gases">Acúmulo de Gases Inverno (+16 ppm NH₃ • +1350 ppm CO₂)</option>
+              <option value="falha_bme">Falha Sensor BME280 (3 leituras inválidas → FAIL-SAFE)</option>
+              <option value="queda_energia">Queda de Rede Rural (Nobreak 600 VA + Sirene + LoRa)</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="rngHora">Hora do Dia: <span id="lblHora" class="text-accent">14:00</span></label>
+            <input type="range" id="rngHora" min="0" max="23" step="1" value="14" />
+          </div>
+        </div>
       </div>
-      <div class="card">
-        <div class="kpi-label">Umidade Relativa (BME280)</div>
-        <div class="kpi-value" id="valHum">62.4 %</div>
-        <div class="kpi-meta">Faixa ideal: 50%–70%</div>
+
+      <!-- Grid de KPIs de todos os sensores -->
+      <div class="grid-kpi" id="kpiGrid"></div>
+
+      <!-- Gráficos Nativos 24h (SVG Interativo sem CDN) -->
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2>Série Temporal 24h — Temperatura, Umidade e ITU</h2>
+              <p class="card-sub">Banda verde indica termoneutralidade da semana selecionada (<code>T_min</code> a <code>T_max</code>). Passe o mouse para inspecionar cada hora.</p>
+            </div>
+            <span class="badge badge-muted" id="badgeSetTemp">Meta: 22,5–26,0 °C</span>
+          </div>
+          <div class="chart-box" id="chartThermalBox">
+            <svg id="chartThermal" class="chart-svg" viewBox="0 0 620 270" role="img" aria-label="Gráfico 24 horas de Temperatura, Umidade Relativa e ITU"></svg>
+            <div class="chart-tooltip" id="tipThermal"></div>
+          </div>
+          <div class="chart-legend">
+            <span class="legend-item"><span class="legend-swatch" style="background:#38bdf8"></span> Temperatura (°C)</span>
+            <span class="legend-item"><span class="legend-band" style="background:rgba(34,197,94,0.25);border:1px solid #22c55e"></span> Zona Termoneutra</span>
+            <span class="legend-item"><span class="legend-swatch" style="background:#a78bfa"></span> Umidade (%)</span>
+            <span class="legend-item"><span class="legend-swatch" style="background:#f59e0b"></span> ITU (Thom, 1959)</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2>Série Temporal 24h — Gases (NH₃ / CO₂) e Exaustão PWM</h2>
+              <p class="card-sub">Resposta da exaustão modulada (<code>LEDC 25 kHz</code> / VFD 0–10 V) diante da carga térmica e qualidade do ar.</p>
+            </div>
+            <span class="badge badge-muted" id="badgeSetGas">Alerta: 20 ppm NH₃ / 2500 ppm CO₂</span>
+          </div>
+          <div class="chart-box" id="chartGasBox">
+            <svg id="chartGas" class="chart-svg" viewBox="0 0 620 270" role="img" aria-label="Gráfico 24 horas de Amônia, CO2 e PWM do Exaustor"></svg>
+            <div class="chart-tooltip" id="tipGas"></div>
+          </div>
+          <div class="chart-legend">
+            <span class="legend-item"><span class="legend-swatch" style="background:#ef4444"></span> Amônia NH₃ (ppm)</span>
+            <span class="legend-item"><span class="legend-swatch" style="background:#14b8a6"></span> CO₂ ÷ 100 (×100 ppm)</span>
+            <span class="legend-item"><span class="legend-swatch" style="background:#38bdf8"></span> Exaustor PWM (%)</span>
+            <span class="legend-item"><span class="legend-swatch" style="background:#f59e0b"></span> Limiar NH₃ Alerta</span>
+          </div>
+        </div>
       </div>
-      <div class="card">
-        <div class="kpi-label">ITU (Calculado)</div>
-        <div class="kpi-value status-ok" id="valItu">72.8</div>
-        <div class="kpi-meta" id="metaItu">Zona de conforto térmico</div>
-      </div>
-      <div class="card">
-        <div class="kpi-label">Amônia NH₃ (MQ-135 Comp.)</div>
-        <div class="kpi-value status-ok" id="valNh3">9.2 ppm</div>
-        <div class="kpi-meta">Limite alerta: ≥ 20 ppm</div>
-      </div>
-      <div class="card">
-        <div class="kpi-label">CO₂ (MH-Z19B / MQ-135)</div>
-        <div class="kpi-value status-ok" id="valCo2">1420 ppm</div>
-        <div class="kpi-meta">Ventilação mín.: ≥ 2500 ppm</div>
-      </div>
-      <div class="card">
-        <div class="kpi-label">Luminosidade (BH1750)</div>
-        <div class="kpi-value" id="valLux">18.0 lux</div>
-        <div class="kpi-meta">Fotoperíodo ativo (18h/6h)</div>
+
+      <!-- Painel de Atuadores + Log + Payload JSON MQTT -->
+      <div class="grid-main-split">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2>Controle Automático em Malha Fechada (ESP32 — Ciclo 07)</h2>
+              <p class="card-sub">Regras fiéis a <code>avisense_oestepr.ino</code>: histerese, bloqueio de nebulização (UR ≥ 80% ou Semanas 1–2), corte térmico e <em>fail-safe</em>.</p>
+            </div>
+            <span class="badge badge-accent" id="badgeSetpointSummary">Fotoperíodo: 18h/dia • Vent. mín.: 120s/300s</span>
+          </div>
+          <ul class="actuator-list" id="actuatorList"></ul>
+        </div>
+
+        <div style="display:grid; gap:16px;">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2>Log de Eventos &amp; Alertas do Controlador</h2>
+                <p class="card-sub">Registro automático de transições de estado e proteções ativas.</p>
+              </div>
+              <span class="badge badge-muted" id="logCountBadge">0 eventos</span>
+            </div>
+            <ul class="log-list" id="eventLogList"></ul>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2>Payload JSON MQTT (Contrato do Firmware)</h2>
+                <p class="card-sub">Tópico: <code>avisense/oestepr/galpao01/no03/telemetria</code></p>
+              </div>
+              <button class="btn btn-sm" id="btnCopyJson">Copiar JSON</button>
+            </div>
+            <pre class="json-box mono" id="mqttPayloadPre"></pre>
+          </div>
+        </div>
       </div>
     </section>
 
-    <section class="two-col">
+    <!-- =================================================================== -->
+    <!-- ABA 2: CIRCUITOS ELÉTRICOS SVG & PINAGEM (CICLO 03)                 -->
+    <!-- =================================================================== -->
+    <section class="tab-panel" id="tab-circuitos">
       <div class="card">
-        <h2>Atuadores em Malha Fechada (ESP32)</h2>
-        <ul class="list">
-          <li><span>Ventilação Mínima (Relé CH1)</span><span class="pill pill-on" id="actMinVent">LIGADO</span></li>
-          <li><span>Exaustor Principal (PWM)</span><span class="pill pill-on" id="actPwm">45% PWM</span></li>
-          <li><span>Nebulização Evaporativa (Relé CH2)</span><span class="pill pill-off" id="actNeb">DESLIGADO</span></li>
-          <li><span>Iluminação Artificial (Relé CH3)</span><span class="pill pill-on" id="actLuz">LIGADO</span></li>
-          <li><span>Aquecimento Auxiliar (Relé CH4)</span><span class="pill pill-off" id="actAquec">DESLIGADO</span></li>
-        </ul>
+        <div class="card-header">
+          <div>
+            <h2>Esquemas Elétricos Vetoriais (SVG) — Engenharia Pino a Pino</h2>
+            <p class="card-sub">Clique em qualquer diagrama para abrir em tela cheia. Inclui condicionamento 5 V → 3,3 V, isolamento <code>JD-VCC</code>, Snubbers RC/MOV e topologia LoRa 915 MHz.</p>
+          </div>
+          <a class="btn btn-sm" href="https://github.com/tassid/ppgtca-tca29/blob/main/docs/03-circuitos-e-implementacao.md" target="_blank" rel="noopener noreferrer">Ler Guia Completo (Doc 03) ↗</a>
+        </div>
+        <div class="gallery-grid" id="circuitsGallery"></div>
       </div>
 
       <div class="card">
-        <h2>Progresso da Construção (5h — 10 Ciclos)</h2>
-        <ul class="list">
-          <li><span>Ciclo 01 — Arquitetura, Referências e Base Dashboard</span><span class="pill pill-on">CONCLUÍDO</span></li>
-          <li><span>Ciclo 02 — Catálogo Técnico de Sensores</span><span class="pill pill-warn">PRÓXIMO (+30 min)</span></li>
-          <li><span>Ciclo 03 — Circuitos Elétricos Desenhados (SVG)</span><span class="pill pill-off">PENDENTE</span></li>
-          <li><span>Ciclo 04–07 — Custos BOM, Calibração, Oeste PR e Firmware</span><span class="pill pill-off">PENDENTE</span></li>
-          <li><span>Ciclo 08–10 — Dashboard Completo, FMEA e Apresentação</span><span class="pill pill-off">PENDENTE</span></li>
-        </ul>
+        <div class="card-header">
+          <div>
+            <h2>Mapa Consolidado de Pinagem do ESP32 DevKit v1</h2>
+            <p class="card-sub">Padronizado entre os esquemas do Ciclo 03 e o firmware <code>config_setpoints.h</code> (Ciclo 07). ADC2 evitado por conflito com Wi-Fi/ESP-NOW.</p>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>GPIO</th>
+                <th>Função / Barramento</th>
+                <th>Periférico Conectado</th>
+                <th>Condicionamento / Proteção Elétrica</th>
+              </tr>
+            </thead>
+            <tbody id="pinoutTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- ABA 3: CALIBRAÇÃO, COMPENSAÇÃO T/UR E VALIDAÇÃO (CICLO 05)          -->
+    <!-- =================================================================== -->
+    <section class="tab-panel" id="tab-calibracao">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2>Resultados de Calibração e Compensação Metrológica (Bancada Sintética — Ciclo 05)</h2>
+            <p class="card-sub">Valores exatos do relatório <code>calibracao/relatorio_calibracao_exemplo.json</code> (dataset sintético de exemplo para validação do pipeline Python).</p>
+          </div>
+          <a class="btn btn-sm" href="https://github.com/tassid/ppgtca-tca29/blob/main/docs/05-metodologia-calibracao-validacao.md" target="_blank" rel="noopener noreferrer">Metodologia Completa (Doc 05) ↗</a>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Sensor / Grandeza</th>
+                <th class="num">R² Antes</th>
+                <th class="num">RMSE Antes</th>
+                <th class="num">R² Depois</th>
+                <th class="num">RMSE Depois</th>
+                <th class="num">Redução Erro</th>
+                <th>Equação Embarcada no Firmware</th>
+              </tr>
+            </thead>
+            <tbody id="calTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2>Calculadora Interativa — Compensação T/UR do MQ-135 (NH₃)</h2>
+              <p class="card-sub">Demonstra por que usar o MQ-135 sem compensação térmica e higrométrica gera falso alarme ou subestimação crítica no Oeste PR.</p>
+            </div>
+          </div>
+          <div class="controls-grid" style="margin-bottom:14px;">
+            <div class="field">
+              <label for="calTemp">Temperatura (°C): <span id="lblCalTemp" class="text-accent">32,0 °C</span></label>
+              <input type="range" id="calTemp" min="10" max="40" step="0.5" value="32" />
+            </div>
+            <div class="field">
+              <label for="calUr">Umidade Relativa (%): <span id="lblCalUr" class="text-accent">78 %</span></label>
+              <input type="range" id="calUr" min="35" max="95" step="1" value="78" />
+            </div>
+            <div class="field">
+              <label for="calRsR0">Razão Rs / R0: <span id="lblCalRsR0" class="text-accent">1,05</span></label>
+              <input type="range" id="calRsR0" min="0.55" max="2.20" step="0.05" value="1.05" />
+            </div>
+          </div>
+          <div class="grid-3" id="mqCalcResults"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2>Calculadora Interativa — Compensação Térmica do Silo (HC-SR04)</h2>
+              <p class="card-sub">Silos metálicos ao sol no Oeste do PR atingem 45–55 °C internos, alterando <code>v_som(T) = 331,3 + 0,606·T</code>.</p>
+            </div>
+          </div>
+          <div class="controls-grid" style="margin-bottom:14px;">
+            <div class="field">
+              <label for="calSiloTemp">Temperatura Interna do Silo (°C): <span id="lblSiloTemp" class="text-accent">44,0 °C</span></label>
+              <input type="range" id="calSiloTemp" min="5" max="55" step="1" value="44" />
+            </div>
+            <div class="field">
+              <label for="calSiloDist">Distância Real até a Ração (cm): <span id="lblSiloDist" class="text-accent">220 cm</span></label>
+              <input type="range" id="calSiloDist" min="40" max="310" step="5" value="220" />
+            </div>
+          </div>
+          <div class="grid-3" id="siloCalcResults"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2>Gráficos de Calibração Gerados pelo Pipeline Python (SVG)</h2>
+            <p class="card-sub">Gerados por <code>calibracao/calibracao_sensores.py</code> sem bibliotecas externas. Clique para ampliar.</p>
+          </div>
+        </div>
+        <div class="gallery-grid" id="calibrationGallery"></div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- ABA 4: CUSTOS (BOM 3 TIERS) & VIABILIDADE ECONÔMICA (CICLO 04)      -->
+    <!-- =================================================================== -->
+    <section class="tab-panel" id="tab-custos">
+      <div class="grid-4" id="bomTierCards"></div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2>Anatomia do CAPEX — Nível 3 Galpão 100 m (R$ 3.198,00)</h2>
+              <p class="card-sub">63,0% do custo concentra-se em confiabilidade de campo (NBR 5410, IP65, EMI, Nobreak e LoRa); 37,0% em sensores/MCUs.</p>
+            </div>
+          </div>
+          <div id="capexBars"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2>Simulador de Payback &amp; VPL (Base Embrapa CIAS — Paraná)</h2>
+              <p class="card-sub">Galpão 19.500 aves, 6,28 lotes/ano, OPEX R$ 439,15/ano, TMA 12% a.a. (cenários simulados de sensibilidade do Ciclo 04).</p>
+            </div>
+          </div>
+          <div class="controls-grid" style="margin-bottom:14px;">
+            <div class="field">
+              <label for="selCenarioEcon">Cenário Base (Doc 04)</label>
+              <select id="selCenarioEcon">
+                <option value="c1">C1 — Conservador (Produtor: -0,40 p.p. mort. + R$ 0,02 IEP)</option>
+                <option value="c2" selected>C2 — Moderado (Produtor: -0,70 p.p. mort. + R$ 0,04 IEP)</option>
+                <option value="c3">C3 — Cadeia Integrada (Cooperativa: -0,50 p.p. + 0,02 CA)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="numAvesLote">Aves Alojadas / Lote</label>
+              <input type="number" id="numAvesLote" min="5000" max="45000" step="500" value="19500" />
+            </div>
+          </div>
+          <div class="grid-2" id="econResultsGrid"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2>Comparativo com Controladores Comerciais &amp; Principais Itens da BOM</h2>
+            <p class="card-sub">Planilha completa com 51 itens em <code>dados/bom_custos.csv</code>. Filtre abaixo por nível de implantação.</p>
+          </div>
+          <div class="btn-row">
+            <select id="selBomFilter" style="width:auto;">
+              <option value="todos">Todos os 3 Níveis (Resumo)</option>
+              <option value="Nivel 1">Nível 1 — Didático TCA29 (R$ 271)</option>
+              <option value="Nivel 2">Nível 2 — Piloto Campo (R$ 575)</option>
+              <option value="Nivel 3">Nível 3 — Galpão 100 m (R$ 3.198)</option>
+            </select>
+            <a class="btn btn-sm" href="https://github.com/tassid/ppgtca-tca29/blob/main/dados/bom_custos.csv" target="_blank" rel="noopener noreferrer">Abrir CSV Completo ↗</a>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Nível</th>
+                <th>Módulo / Bloco</th>
+                <th>Componentes Principais</th>
+                <th class="num">Mín. (R$)</th>
+                <th class="num">Médio (R$)</th>
+                <th class="num">Máx. (R$)</th>
+              </tr>
+            </thead>
+            <tbody id="bomTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- ABA 5: IMPLANTAÇÃO NO OESTE DO PARANÁ (CICLO 06)                    -->
+    <!-- =================================================================== -->
+    <section class="tab-panel" id="tab-oestepr">
+      <div class="grid-4">
+        <div class="kpi-card state-ok">
+          <div class="kpi-top"><span class="kpi-label">Brasil (ABPA 2025)</span><span class="kpi-sensor">Oficial</span></div>
+          <div class="kpi-value">15,29 mi t</div>
+          <div class="kpi-meta">5,32 mi t exportadas em 2025</div>
+        </div>
+        <div class="kpi-card state-ok">
+          <div class="kpi-top"><span class="kpi-label">Paraná (ABPA/SEAB)</span><span class="kpi-sensor">&gt;30% BR</span></div>
+          <div class="kpi-value">~5,0 mi t</div>
+          <div class="kpi-meta">~34,4% abates • &gt;41% exportações BR</div>
+        </div>
+        <div class="kpi-card state-ok">
+          <div class="kpi-top"><span class="kpi-label">VBP Frango PR (DERAL)</span><span class="kpi-sensor">2º Produto</span></div>
+          <div class="kpi-value">R$ 31,8 bi</div>
+          <div class="kpi-meta">Oeste PR concentra ~34% em 50 mun.</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-top"><span class="kpi-label">Desnível Oeste PR</span><span class="kpi-sensor">Köppen Cfa</span></div>
+          <div class="kpi-value">258–781 m</div>
+          <div class="kpi-meta">Santa Helena (calor) → Cascavel (geadas)</div>
+        </div>
+      </div>
+
+      <div class="grid-main-split">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2>Mapa Estratégico Georreferenciado — Oeste do Paraná</h2>
+              <p class="card-sub">Coordenadas reais IBGE/SRTM, 3 microrregiões, eixos BR-277/BR-163 e 3 ondas piloto irradiadas da UTFPR Medianeira.</p>
+            </div>
+            <button class="btn btn-sm" id="btnZoomMap">Ampliar Mapa</button>
+          </div>
+          <div class="svg-stage">
+            <img id="imgMapaOestePr" src="img/mapa-oeste-parana-avicultura.svg" alt="Mapa Estratégico da Avicultura no Oeste do Paraná — AviSense-OestePR" />
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2>Ecossistema Cooperativo &amp; Clima Cfa</h2>
+              <p class="card-sub">Principais integradoras e desafios ambientais da mesorregião.</p>
+            </div>
+          </div>
+          <ul class="actuator-list">
+            <li class="actuator-item">
+              <div class="actuator-row"><span class="actuator-name">Lar Cooperativa (Sede: Medianeira)</span><span class="pill pill-on">&gt;1 mi aves/dia</span></div>
+              <div class="actuator-detail">UIAs em Matelândia, Cascavel e M. C. Rondon (intercooperação Copagril). Parceira natural de Onda 1 junto à UTFPR.</div>
+            </li>
+            <li class="actuator-item">
+              <div class="actuator-row"><span class="actuator-name">C.Vale (Sede: Palotina)</span><span class="pill pill-accent">600–650 mil/dia</span></div>
+              <div class="actuator-detail">Forte atuação em Palotina, Assis Chateaubriand e Toledo. Cota baixa (~338 m) exige controle fino de estresse térmico.</div>
+            </li>
+            <li class="actuator-item">
+              <div class="actuator-row"><span class="actuator-name">Copacol (Sede: Cafelândia)</span><span class="pill pill-accent">360–400 mil/dia</span></div>
+              <div class="actuator-detail">Referência em bonificação por IEP no eixo Cafelândia–Nova Aurora–Assis Chateaubriand.</div>
+            </li>
+            <li class="actuator-item">
+              <div class="actuator-row"><span class="actuator-name">Frimesa / Coopavel / Copagril / BRF</span><span class="pill pill-warn">Rede Integrada</span></div>
+              <div class="actuator-detail">Frimesa (central em Medianeira), Coopavel (Show Rural em Cascavel), Copagril (M. C. Rondon) e BRF (polo Toledo).</div>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2>Matriz Multicritério dos 11 Municípios Prioritários (3 Ondas)</h2>
+            <p class="card-sub">Índice técnico formulado neste estudo (C1 Proximidade 25%, C2 Escala 25%, C3 Cooperativas 20%, C4 Clima 15%, C5 Retrofit 15%).</p>
+          </div>
+          <div class="btn-row">
+            <select id="selOndaFilter" style="width:auto;">
+              <option value="todas">Todas as Ondas (11 municípios)</option>
+              <option value="Onda 1">Onda 1 — Corredor BR-277 (Meses 1–4)</option>
+              <option value="Onda 2">Onda 2 — Contraste Cfa &amp; Polo (Meses 5–8)</option>
+              <option value="Onda 3">Onda 3 — Expansão Norte-Oeste (Meses 9–12)</option>
+            </select>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th class="center">#</th>
+                <th>Município</th>
+                <th>Microrregião</th>
+                <th class="num">Alt. (m)</th>
+                <th class="num">Dist. UTFPR</th>
+                <th>Integradoras Principais</th>
+                <th class="num">Score (1–5)</th>
+                <th class="center">Onda</th>
+              </tr>
+            </thead>
+            <tbody id="municipiosTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- ABA 6: PROGRESSO DA EXECUÇÃO CONTÍNUA (15 CICLOS / 7H30)            -->
+    <!-- =================================================================== -->
+    <section class="tab-panel" id="tab-progresso">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2>Linha do Tempo de Construção — 15 Ciclos (7h30 • Fase 1 + Fase 2)</h2>
+            <p class="card-sub">Cada ciclo entrega um módulo completo em branch dedicada com Pull Request documentado e mergeado na <code>main</code>.</p>
+          </div>
+          <span class="badge badge-ok">8 / 15 Concluídos (53,3%)</span>
+        </div>
+        <div class="progress-track" style="height:12px; margin-bottom:16px;">
+          <div class="progress-fill" style="width:53.3%;"></div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th class="center">Ciclo</th>
+                <th>Fase</th>
+                <th>Módulo / Entregável Principal</th>
+                <th class="center">Status</th>
+                <th class="center">Pull Request / Link</th>
+              </tr>
+            </thead>
+            <tbody id="roadmapTableBody"></tbody>
+          </table>
+        </div>
       </div>
     </section>
   </main>
 
   <footer>
-    <span>AviSense-OestePR • Projeto aberto para TCA29 / PPGTCA (UTFPR Câmpus Medianeira)</span>
-    <span>* Valores acima são dados sintéticos de exemplo para validação da interface IoT.</span>
+    <span><strong>AviSense-OestePR</strong> • PPGTCA / TCA29 (UTFPR Câmpus Medianeira) • Código e documentação abertos</span>
+    <span>Dashboard 100% nativo (HTML5/CSS3/JS + SVG, zero CDN externa) • Dados de telemetria e bancada marcados como sintéticos de exemplo.</span>
   </footer>
 
-  <script>
-    function calcITU(t, ur) {
-      return 0.8 * t + (ur / 100) * (t - 14.4) + 46.4;
-    }
-    function tick() {
-      const t = +(24.2 + (Math.random() - 0.5) * 1.4).toFixed(1);
-      const ur = +(61.5 + (Math.random() - 0.5) * 3.5).toFixed(1);
-      const itu = +calcITU(t, ur).toFixed(1);
-      const nh3 = +(9.5 + (Math.random() - 0.5) * 2.4).toFixed(1);
-      const co2 = Math.round(1450 + (Math.random() - 0.5) * 180);
-      const lux = +(18.0 + (Math.random() - 0.5) * 1.2).toFixed(1);
+  <!-- Modal Lightbox para visualização ampliada de SVGs -->
+  <div class="modal" id="svgModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-content">
+      <div class="modal-header">
+        <strong id="modalTitle">Visualização Ampliada</strong>
+        <div class="btn-row">
+          <a class="btn btn-sm" id="modalExternalLink" href="#" target="_blank" rel="noopener noreferrer">Abrir no GitHub ↗</a>
+          <button class="btn btn-sm" id="btnCloseModal">Fechar ✕</button>
+        </div>
+      </div>
+      <div class="modal-body">
+        <img id="modalImg" src="" alt="Diagrama ampliado" />
+      </div>
+    </div>
+  </div>
 
-      document.getElementById('valTemp').textContent = t + ' °C';
-      document.getElementById('valHum').textContent = ur + ' %';
-      document.getElementById('valItu').textContent = itu;
-      document.getElementById('valNh3').textContent = nh3 + ' ppm';
-      document.getElementById('valCo2').textContent = co2 + ' ppm';
-      document.getElementById('valLux').textContent = lux + ' lux';
-
-      const pwm = Math.min(100, Math.max(25, Math.round((t - 20) * 10)));
-      document.getElementById('actPwm').textContent = pwm + '% PWM';
-      document.getElementById('clockBadge').textContent = 'Última leitura simulada: ' + new Date().toLocaleTimeString('pt-BR');
-    }
-    tick();
-    setInterval(tick, 5000);
-  </script>
+  <script src="app.js"></script>
 </body>
 </html>

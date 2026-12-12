@@ -6,8 +6,8 @@
   "duracao_total_horas": 7.5,
   "intervalo_minutos": 30,
   "total_ciclos": 15,
-  "ciclo_atual": 7,
-  "proximo_ciclo": 8,
+  "ciclo_atual": 8,
+  "proximo_ciclo": 9,
   "concluido": false,
   "ciclos": [
     {
@@ -116,12 +116,14 @@
       "numero": 8,
       "titulo": "Dashboard IoT Interativo Completo (Séries 24h, ITU, Atuadores, Alertas e Calibração)",
       "branch": "ciclo-08-dashboard-iot-completo",
-      "status": "pendente",
-      "pr": null,
+      "status": "concluido",
+      "pr": 9,
       "entregas": [
         "docs/index.html",
         "docs/styles.css",
-        "docs/app.js"
+        "docs/app.js",
+        "README.md",
+        "PROGRESSO_5H.json"
       ]
     },
     {
