@@ -6,8 +6,8 @@
   "duracao_total_horas": 7.5,
   "intervalo_minutos": 30,
   "total_ciclos": 15,
-  "ciclo_atual": 6,
-  "proximo_ciclo": 7,
+  "ciclo_atual": 7,
+  "proximo_ciclo": 8,
   "concluido": false,
   "ciclos": [
     {
@@ -101,13 +101,15 @@
       "numero": 7,
       "titulo": "Firmware ESP32 Completo + Controle Malha Fechada + Simulação Wokwi",
       "branch": "ciclo-07-firmware-esp32-controle",
-      "status": "pendente",
-      "pr": null,
+      "status": "concluido",
+      "pr": 8,
       "entregas": [
         "firmware/avisense_oestepr/avisense_oestepr.ino",
         "firmware/avisense_oestepr/config_setpoints.h",
         "firmware/wokwi/diagram.json",
-        "firmware/wokwi/README.md"
+        "firmware/wokwi/README.md",
+        "README.md",
+        "PROGRESSO_5H.json"
       ]
     },
     {
