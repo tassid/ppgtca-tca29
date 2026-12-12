@@ -4,7 +4,7 @@
 > **Disciplina:** TCA29 – Métodos Analíticos Instrumentais e Sensores Aplicados ao Monitoramento Agroambiental  
 > **Programa:** PPGTCA – Programa de Pós-Graduação em Tecnologias Computacionais para o Agronegócio (UTFPR – Câmpus Medianeira)  
 > **Aplicação:** Monitoramento IoT, Calibração Instrumental e Controle Automático de Baixo Custo para Aviários no Oeste do Paraná  
-> **Marco Atual:** **Ciclo 11/15 concluído (73,3% — Fase 2 em andamento)** • TinyML embarcado MLP 4–8–3 entregue; próximo: Simulação Dinâmica de Lote (42 dias — AC vs. ANC)
+> **Marco Atual:** **Ciclo 12/15 concluído (80,0% — Fase 2 em andamento)** • Simulação Dinâmica de Lote (42 dias — AC vs. ANC) entregue; próximo: Infraestrutura IoT (MQTT + Node-RED)
 
 ---
 
@@ -16,7 +16,7 @@ O diferencial deste projeto frente a protótipos genéricos é unir, de forma do
 1. **Sensores de baixo custo** devidamente catalogados (princípio físico, faixa, precisão, resolução ADC, custo e limitações);
 2. **Circuitos elétricos desenhados** (diagramas vetoriais SVG pino a pino, condicionamento de sinal, proteção EMI/surtos e acionamento isolado de atuadores);
 3. **Metodologia de calibração e compensação instrumental** (ASTM E104, curvas de regressão linear e multivariada, $R^2$/RMSE, compensação de temperatura/umidade e validação reproduzível em Python);
-4. **Controle automático em malha fechada + TinyML** (ventilação mínima, exaustão gradual PWM 25 kHz, nebulização pulsada, fotoperíodo por semana de vida, *fail-safe* em camadas e classificador neural MLP 4–8–3 embarcado em C++);
+4. **Controle automático em malha fechada + TinyML + Simulação 42 dias** (ventilação mínima, exaustão gradual PWM 25 kHz, nebulização pulsada, fotoperíodo por semana de vida, *fail-safe* em camadas, classificador neural MLP 4–8–3 em C++ e simulador dinâmico AC vs. ANC sob clima *Köppen Cfa*);
 5. **Monitoramento IoT, infraestrutura MQTT/Node-RED e Dashboard Web interativo** ([`docs/index.html`](docs/index.html)) 100% nativo (zero CDN externa) com telemetria simulada, cálculo do ITU, calculadoras de calibração/payback e alertas;
 6. **Estudo de implantação no Oeste do Paraná, FMEA de campo e roteiro de apresentação TCA29** (11 municípios prioritários, clima Köppen *Cfa*, cooperativas, análise crítica das 11 obras e plano de manutenção sincronizado ao vazio sanitário).
 
@@ -29,14 +29,14 @@ flowchart LR
     S["1. Sensoriamento (BME280, MQ-135/137, MH-Z19B, BH1750, HX711, HC-SR04/JSN-SR04T, YF-S201)"] --> C["2. Processamento e Controle (ESP32: ADC1/I2C, Filtro, Compensação T/UR, TinyML, Histerese/PWM)"]
     C --> A["3. Atuadores e Fail-Safe (Relés JD-VCC, Vent. Mínima, Exaustores PWM/VFD, Nebulização, Termostato 38 °C)"]
     C --> N["4. Comunicação Rural (ESP-NOW intra-galpão + LoRa 915 MHz AU915 + MQTT/Wi-Fi + MicroSD)"]
-    N --> D["5. Nuvem, Análise e Dashboard IoT (Node-RED / ThingSpeak / Dashboard Web Zero-CDN + Calibração Python)"]
+    N --> D["5. Nuvem, Análise e Dashboard IoT (Node-RED / ThingSpeak / Dashboard Web Zero-CDN + Calibração/Simulação Python)"]
 ```
 
 ---
 
 ## 3. Resumo Executivo dos Principais Indicadores Consolidados
 
-| Dimensão Técnica | Resultado Consolidado (Ciclos 01–11) | Referência no Repositório |
+| Dimensão Técnica | Resultado Consolidado (Ciclos 01–12) | Referência no Repositório |
 | :--- | :--- | :--- |
 | **Base Científica** | **11 obras brasileiras verificadas** (USP, UNESP, 3× UTFPR, UFSC, IFMG, UFMT, SciELO) e **10 famílias de sensores** catalogadas | [`docs/01`](docs/01-arquitetura-e-escopo.md) • [`docs/02`](docs/02-catalogo-sensores.md) |
 | **Engenharia Elétrica** | **4 circuitos vetoriais SVG** pino a pino (`ADC1`, divisor $5\text{ V}\to 3{,}3\text{ V}$, isolação `JD-VCC`, Snubber RC/MOV, TVS, `LoRa 915 MHz`) | [`docs/03`](docs/03-circuitos-e-implementacao.md) • [`circuitos/`](circuitos/) |
@@ -48,8 +48,9 @@ flowchart LR
 | **Dashboard IoT v1.0** | Interface web **zero-CDN** em 6 abas, 9 KPIs, gráficos SVG 24h, injetor de 5 cenários/falhas, 2 calculadoras metrológicas e simulador de *payback* | [`docs/index.html`](docs/index.html) |
 | **FMEA, Manutenção & Defesa** | **16 modos de falha**: RPN médio reduzido de **`227,1` → `32,2` (−85,8%)** (0 críticos residuais); manutenção no vazio sanitário; **18 slides + demo + 12 Q&As** para TCA29 | [`docs/09`](docs/09-analise-critica-limitacoes.md) • [`docs/apresentacao-tca29.md`](docs/apresentacao-tca29.md) |
 | **TinyML MLP 4–8–3 *(dataset sintético)*** | **94,86%** acurácia de validação (`Macro-F1 = 0,9487`, **0 erros graves** `0↔2`, `94,17%–95,83%` nas 6 semanas), **67 parâmetros (268 B Flash)**, **56 MACs (< 25 µs)** e paridade Python $\leftrightarrow$ C++ de $5{,}0\times 10^{-7}$ | [`docs/11`](docs/11-tinyml-classificacao-embarcada.md) • [`tinyml/`](tinyml/) • [`modelo_tinyml.h`](firmware/avisense_oestepr/modelo_tinyml.h) |
+| **Simulação 42d AC vs. ANC *(simulado)*** | Conforto térmico **+24,4 p.p.** (Verão) / **+29,4 p.p.** (Inverno, **97,9%**), **−100%** horas críticas de $\text{NH}_3$/$\text{CO}_2$, **−27,3% a −60,0%** energia de ventilação PWM/VFD vs. ON/OFF mesma vazão e **−65% a −80%** água de nebulização | [`docs/12`](docs/12-simulacao-lote-42-dias.md) • [`simulacao/`](simulacao/) • [`gráfico SVG`](simulacao/graficos/comparativo-ac-vs-anc-42d.svg) |
 
-> **Transparência científica:** os ensaios numéricos de calibração (Ciclo 05), os cenários de sensibilidade financeira (Ciclo 04), a telemetria do dashboard (Ciclo 08), os RPNs da FMEA de projeto (Ciclo 09) e o dataset de treinamento TinyML (Ciclo 11) estão explicitamente rotulados como **dados sintéticos/simulados ou estimativas de engenharia**, aguardando a validação física em laboratório e em aviários reais na **Onda 1 (Medianeira/Matelândia)**.
+> **Transparência científica:** os ensaios numéricos de calibração (Ciclo 05), os cenários de sensibilidade financeira (Ciclo 04), a telemetria do dashboard (Ciclo 08), os RPNs da FMEA de projeto (Ciclo 09), o dataset TinyML (Ciclo 11) e a simulação dinâmica de 42 dias (Ciclo 12) estão explicitamente rotulados como **dados sintéticos/simulados ou estimativas de engenharia**, aguardando a validação física em laboratório e em aviários reais na **Onda 1 (Medianeira/Matelândia)**.
 
 ---
 
@@ -73,7 +74,7 @@ flowchart LR
 | [`docs/09-analise-critica-limitacoes.md`](docs/09-analise-critica-limitacoes.md) | Análise crítica comparativa das 11 obras, limitações analíticas/eletrônicas, **Matriz FMEA** de 16 modos de falha (RPN antes/depois), plano de manutenção no vazio sanitário e segurança cibernética IoT/*fail-safe* |
 | [`docs/apresentacao-tca29.md`](docs/apresentacao-tca29.md) | **Roteiro completo de apresentação TCA29 (18 slides estruturados):** falas sugeridas, demonstração passo a passo do Dashboard IoT/Wokwi, 12 respostas a perguntas prováveis da banca e adaptação 15 min / 22 min *(atualizado no Ciclo 15 com resultados da Fase 2)* |
 | [`tinyml/`](tinyml/) • [`docs/11-tinyml-classificacao-embarcada.md`](docs/11-tinyml-classificacao-embarcada.md) | Pipeline TinyML MLP 4–8–3 em Python padrão ([`treinar_modelo_tinyml.py`](tinyml/treinar_modelo_tinyml.py)), métricas sintéticas ([`metricas_tinyml_exemplo.json`](tinyml/metricas_tinyml_exemplo.json)), matriz de confusão + convergência SVG ([`matriz-confusao-tinyml.svg`](tinyml/graficos/matriz-confusao-tinyml.svg)) e header C++ validado para ESP32 |
-| `simulacao/` / `docs/12-simulacao-lote-42-dias.md` | *(Ciclo 12)* Simulador de lote completo (42 dias) comparando AC vs. ANC + consumo elétrico/hídrico |
+| [`simulacao/`](simulacao/) • [`docs/12-simulacao-lote-42-dias.md`](docs/12-simulacao-lote-42-dias.md) | Simulador físico-zootécnico de 42 dias em Python padrão ([`simular_lote_42dias.py`](simulacao/simular_lote_42dias.py)), série diária simulada ([`resultados_lote_42d_exemplo.csv`](simulacao/resultados_lote_42d_exemplo.csv)), resumo + testes $t$ pareados ([`resumo_simulacao_exemplo.json`](simulacao/resumo_simulacao_exemplo.json)) e painel comparativo SVG ([`comparativo-ac-vs-anc-42d.svg`](simulacao/graficos/comparativo-ac-vs-anc-42d.svg)) |
 | `iot/` / `docs/13-infraestrutura-iot-mqtt-nodered.md` | *(Ciclo 13)* Stack Docker (Mosquitto MQTT + Node-RED), fluxo JSON, contrato de telemetria e simulador de nós |
 | `docs/14-instalacao-campo-enclosure-posicionamento.md` | *(Ciclo 14)* Engenharia mecânica/elétrica de campo (IP65, filtro PTFE, DPS, vazio sanitário e planta baixa 100 m × 12 m) |
 | `docs/15-artigo-tecnico-ppgtca.md` | *(Ciclo 15)* Artigo técnico-científico consolidado em formato acadêmico PPGTCA/ABNT |
@@ -98,12 +99,12 @@ flowchart LR
 | **09** | Análise Crítica, Limitações, FMEA de Campo e Plano de Manutenção | Concluído | [#10](https://github.com/tassid/ppgtca-tca29/pull/10) |
 | **10** | Consolidação Fase 1 e Roteiro da Apresentação TCA29 | Concluído | [#11](https://github.com/tassid/ppgtca-tca29/pull/11) |
 
-### Fase 2 — 5 Rodadas Extras de Aprofundamento (Ciclos 11 a 15) — **1/5 Concluídos**
+### Fase 2 — 5 Rodadas Extras de Aprofundamento (Ciclos 11 a 15) — **2/5 Concluídos**
 
 | Ciclo | Módulo / Entregável | Status | Pull Request |
 | :---: | :--- | :---: | :---: |
 | **11** | TinyML Embarcado e Classificação de Conforto Ambiental (MLP 4–8–3 Python + C++) | Concluído | [#12](https://github.com/tassid/ppgtca-tca29/pull/12) |
-| **12** | Simulação Dinâmica de Lote Completo (42 Dias) — AC vs. ANC e Energia/Água | Pendente | — |
+| **12** | Simulação Dinâmica de Lote Completo (42 Dias) — AC vs. ANC e Energia/Água | Concluído | [#13](https://github.com/tassid/ppgtca-tca29/pull/13) |
 | **13** | Infraestrutura IoT Pronta para Implantação (MQTT, Node-RED, Schema e Simulador) | Pendente | — |
 | **14** | Projeto de Campo: Enclosure IP65, Proteção de Sensores e Planta Baixa 100 m × 12 m | Pendente | — |
 | **15** | Dashboard IoT v2.0, Artigo Técnico-Científico PPGTCA (ABNT) e Encerramento Final | Pendente | — |
@@ -125,7 +126,12 @@ flowchart LR
    python tinyml/treinar_modelo_tinyml.py
    ```
    Treina o classificador no dataset sintético de exemplo, gera `tinyml/metricas_tinyml_exemplo.json`, `tinyml/graficos/matriz-confusao-tinyml.svg` e exporta `firmware/avisense_oestepr/modelo_tinyml.h`.
-4. **Simular o Firmware ESP32 no Wokwi (sem placa física):**
+4. **Executar a Simulação Dinâmica de Lote Completo (42 Dias — AC vs. ANC):**
+   ```bash
+   python simulacao/simular_lote_42dias.py
+   ```
+   Simula os ciclos completos de Verão e Inverno sob clima *Köppen Cfa* do Oeste PR (`dt = 5 min`), gerando `simulacao/resultados_lote_42d_exemplo.csv`, `simulacao/resumo_simulacao_exemplo.json` e `simulacao/graficos/comparativo-ac-vs-anc-42d.svg`.
+5. **Simular o Firmware ESP32 no Wokwi (sem placa física):**
    - Siga o guia em [`firmware/wokwi/README.md`](firmware/wokwi/README.md) ativando `#define AVISENSE_WOKWI_MODE 1` em `config_setpoints.h` e testando os 6 ensaios interativos via Serial Monitor (`115200 bps`).
-5. **Preparar a Apresentação para a Disciplina TCA29:**
+6. **Preparar a Apresentação para a Disciplina TCA29:**
    - Utilize [`docs/apresentacao-tca29.md`](docs/apresentacao-tca29.md) (18 slides com falas, roteiro cronometrado de demo ao vivo e 12 respostas técnicas para arguição).
