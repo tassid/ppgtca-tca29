@@ -49,7 +49,7 @@ flowchart LR
 | [`docs/img/mapa-oeste-parana-avicultura.svg`](docs/img/mapa-oeste-parana-avicultura.svg) | Mapa esquemático vetorial georreferenciado da Mesorregião Oeste Paranaense (50 municípios, 3 microrregiões, BR-277/BR-163 e ondas piloto a partir da UTFPR Medianeira) |
 | [`firmware/avisense_oestepr/`](firmware/avisense_oestepr/) | Firmware ESP32 completo ([`avisense_oestepr.ino`](firmware/avisense_oestepr/avisense_oestepr.ino) + [`config_setpoints.h`](firmware/avisense_oestepr/config_setpoints.h)): calibração/compensação $T$/$UR$, ITU, máquina de estados (semanas 1–6), PWM 25 kHz, *fail-safe*, JSON/MQTT/ESP-NOW e *(Ciclo 11)* header TinyML |
 | [`firmware/wokwi/`](firmware/wokwi/) | Projeto pronto para simulação online no Wokwi ([`diagram.json`](firmware/wokwi/diagram.json) e [`README.md`](firmware/wokwi/README.md)) com roteiro de 6 ensaios interativos |
-| [`docs/index.html`](docs/index.html) | Dashboard IoT interativo de monitoramento avícola (compatível com GitHub Pages; evoluído nos Ciclos 8 e 15) |
+| [`docs/index.html`](docs/index.html) (+ [`styles.css`](docs/styles.css), [`app.js`](docs/app.js)) | **Dashboard IoT Avícola Interativo (v1.0 — zero CDN):** telemetria 24h simulada (semanas 1–6 e clima *Cfa* Oeste PR), 9 KPIs, gráficos SVG nativos, injetor de falhas/onda de calor, controle de atuadores, calculadoras de calibração/payback e galerias SVG (circuitos, calibração e mapa Oeste PR; evoluído para v2.0 no Ciclo 15) |
 | `docs/09-analise-critica-limitacoes.md` | *(Ciclo 9)* Matriz FMEA de falhas em campo, limitações analíticas, manutenção e segurança IoT |
 | `docs/apresentacao-tca29.md` | *(Ciclos 10 e 15)* Roteiro completo da apresentação para a disciplina TCA29 |
 | `tinyml/` / `docs/11-tinyml-classificacao-embarcada.md` | *(Ciclo 11)* Pipeline TinyML MLP 4–8–3, matriz de confusão SVG e pesos C++ para ESP32 |
@@ -74,7 +74,7 @@ flowchart LR
 | **05** | Metodologia de Calibração, Compensação T/UR, Scripts Python e Validação | Concluído | [#5](https://github.com/tassid/ppgtca-tca29/pull/5) |
 | **06** | Estudo de Implantação no Oeste do Paraná (Municípios, Clima e Cooperativas) | Concluído | [#6](https://github.com/tassid/ppgtca-tca29/pull/6) |
 | **07** | Firmware ESP32 Completo + Controle Malha Fechada + Simulação Wokwi | Concluído | [#8](https://github.com/tassid/ppgtca-tca29/pull/8) |
-| **08** | Dashboard IoT Interativo Completo (Séries 24h, ITU, Atuadores, Alertas e Calibração) | Pendente | — |
+| **08** | Dashboard IoT Interativo Completo (Séries 24h, ITU, Atuadores, Alertas e Calibração) | Concluído | [#9](https://github.com/tassid/ppgtca-tca29/pull/9) |
 | **09** | Análise Crítica, Limitações, FMEA de Campo e Plano de Manutenção | Pendente | — |
 | **10** | Consolidação Fase 1 e Roteiro da Apresentação TCA29 | Pendente | — |
 
