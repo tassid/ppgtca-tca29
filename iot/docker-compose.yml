@@ -1,0 +1,89 @@
+# =============================================================================
+# AviSense-OestePR — Stack Edge IoT (Eclipse Mosquitto + Node-RED)
+# Projeto: PPGTCA / TCA29 — UTFPR Campus Medianeira
+#
+# Compatibilidade:
+#   - Raspberry Pi 4 / 5 (ARM64) ou PC/servidor x86_64 (Linux / Windows WSL2)
+#   - Uso estimado de RAM em operacao normal: ~160 MB a 260 MB no total
+#
+# Execucao rapida:
+#   cd iot
+#   docker compose up -d
+#   # Interface Node-RED: http://localhost:1880
+#   # API local de estado: http://localhost:1880/api/avisense/estado
+# =============================================================================
+
+name: avisense-oestepr-iot
+
+services:
+  mosquitto:
+    image: eclipse-mosquitto:2.0.20
+    container_name: avisense-mosquitto
+    restart: unless-stopped
+    ports:
+      - "1883:1883"
+      - "9001:9001"
+      # Descomente a linha abaixo ao ativar TLS em producao (porta 8883):
+      # - "8883:8883"
+    volumes:
+      - ./mosquitto/config/mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
+      # Para producao com autenticacao/TLS, monte tambem:
+      # - ./mosquitto/config/passwd:/mosquitto/config/passwd:ro
+      # - ./mosquitto/config/acl.conf:/mosquitto/config/acl.conf:ro
+      # - ./mosquitto/certs:/mosquitto/certs:ro
+      - mosquitto_data:/mosquitto/data
+      - mosquitto_log:/mosquitto/log
+    healthcheck:
+      test: ["CMD-SHELL", "mosquitto_pub -h 127.0.0.1 -p 1883 -t 'avisense/oestepr/sys/health' -m 'ok' || exit 1"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+    mem_limit: 128m
+    networks:
+      - avisense_net
+
+  nodered:
+    image: nodered/node-red:4.0.9-22
+    container_name: avisense-nodered
+    restart: unless-stopped
+    depends_on:
+      mosquitto:
+        condition: service_healthy
+    ports:
+      - "1880:1880"
+    environment:
+      TZ: "America/Sao_Paulo"
+      NODE_OPTIONS: "--max-old-space-size=256"
+      FLOWS: "flows_avisense.json"
+      AVISENSE_GALPAO_ID: "${AVISENSE_GALPAO_ID:-GALPAO-01-MEDIANEIRA}"
+      # Opcional: preencher via arquivo .env local (nunca comitar chaves reais)
+      AVISENSE_THINGSPEAK_API_KEY: "${AVISENSE_THINGSPEAK_API_KEY:-}"
+      AVISENSE_ALERT_WEBHOOK_URL: "${AVISENSE_ALERT_WEBHOOK_URL:-}"
+    volumes:
+      - nodered_data:/data
+      # Monta o fluxo pronto para carga inicial ou importacao via UI
+      - ./nodered-flow-avisense.json:/data/flows_avisense.json
+      - ./schema-telemetria.json:/data/schema-telemetria.json:ro
+      - ./dados_runtime:/data/historico
+    healthcheck:
+      test: ["CMD-SHELL", "node -e \"fetch('http://127.0.0.1:1880/api/avisense/estado').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))\""]
+      interval: 30s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+    mem_limit: 512m
+    networks:
+      - avisense_net
+
+networks:
+  avisense_net:
+    driver: bridge
+
+volumes:
+  mosquitto_data:
+    name: avisense_mosquitto_data
+  mosquitto_log:
+    name: avisense_mosquitto_log
+  nodered_data:
+    name: avisense_nodered_data
