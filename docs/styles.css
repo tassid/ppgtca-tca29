@@ -1,5 +1,5 @@
 /* ==========================================================================
-   AviSense-OestePR — Dashboard IoT Avícola (PPGTCA / TCA29 - UTFPR Medianeira)
+   AviSense-OestePR — Dashboard IoT Avícola v2.0 (PPGTCA / TCA29 - UTFPR Medianeira)
    Folha de estilos responsiva, alto contraste, zero dependências externas.
    ========================================================================== */
 
@@ -70,7 +70,7 @@ code, pre, .mono {
 }
 
 .topbar-inner {
-  max-width: 1360px;
+  max-width: 1380px;
   margin: 0 auto;
   padding: 14px 20px;
   display: flex;
@@ -155,6 +155,12 @@ code, pre, .mono {
   border-color: rgba(239, 68, 68, 0.45);
 }
 
+.badge-purple {
+  background: var(--purple-soft);
+  color: var(--purple);
+  border-color: rgba(167, 139, 250, 0.4);
+}
+
 .badge-muted {
   background: rgba(147, 169, 203, 0.12);
   color: var(--muted);
@@ -177,7 +183,7 @@ code, pre, .mono {
 
 /* ---------- Navigation Tabs ---------- */
 .nav-tabs-wrap {
-  max-width: 1360px;
+  max-width: 1380px;
   margin: 0 auto;
   padding: 0 20px;
   display: flex;
@@ -192,8 +198,8 @@ code, pre, .mono {
   color: var(--muted);
   border: none;
   border-bottom: 2px solid transparent;
-  padding: 10px 14px;
-  font-size: 0.87rem;
+  padding: 10px 13px;
+  font-size: 0.85rem;
   font-weight: 600;
   cursor: pointer;
   white-space: nowrap;
@@ -214,7 +220,7 @@ code, pre, .mono {
 
 /* ---------- Container & Banner ---------- */
 .container {
-  max-width: 1360px;
+  max-width: 1380px;
   margin: 0 auto;
   padding: 20px;
   display: grid;
@@ -391,7 +397,8 @@ input[type="range"] {
   transform: translateY(1px);
 }
 
-.btn-primary {
+.btn-primary,
+.btn.active-toggle {
   background: linear-gradient(135deg, #0284c7, #0ea5e9);
   border-color: #38bdf8;
   color: #ffffff;
@@ -433,6 +440,7 @@ input[type="range"] {
 .kpi-card.state-ok { border-left-color: var(--ok); }
 .kpi-card.state-warn { border-left-color: var(--warn); }
 .kpi-card.state-crit { border-left-color: var(--crit); }
+.kpi-card.state-purple { border-left-color: var(--purple); }
 
 .kpi-top {
   display: flex;
@@ -476,6 +484,7 @@ input[type="range"] {
 .text-warn { color: var(--warn); }
 .text-crit { color: var(--crit); }
 .text-accent { color: var(--accent); }
+.text-purple { color: var(--purple); }
 
 /* ---------- Charts (Native SVG) ---------- */
 .chart-box {
@@ -537,7 +546,7 @@ input[type="range"] {
   min-width: 155px;
 }
 
-/* ---------- Actuators & Progress ---------- */
+/* ---------- Actuators, TinyML & Progress ---------- */
 .actuator-list {
   list-style: none;
   display: grid;
@@ -585,6 +594,7 @@ input[type="range"] {
 .pill-warn { background: var(--warn-soft); color: var(--warn); border: 1px solid rgba(245, 158, 11, 0.4); }
 .pill-crit { background: var(--crit-soft); color: var(--crit); border: 1px solid rgba(239, 68, 68, 0.45); }
 .pill-accent { background: var(--accent-soft); color: var(--accent); border: 1px solid rgba(56, 189, 248, 0.35); }
+.pill-purple { background: var(--purple-soft); color: var(--purple); border: 1px solid rgba(167, 139, 250, 0.4); }
 
 .progress-track {
   width: 100%;
@@ -602,8 +612,115 @@ input[type="range"] {
   transition: width 0.25s ease;
 }
 
+.progress-fill.ok { background: linear-gradient(90deg, #16a34a, #22c55e); }
 .progress-fill.warn { background: linear-gradient(90deg, #f59e0b, #fbbf24); }
 .progress-fill.crit { background: linear-gradient(90deg, #ef4444, #f97316); }
+.progress-fill.purple { background: linear-gradient(90deg, #8b5cf6, #a78bfa); }
+
+/* ---------- TinyML Probabilities & Neuron Strip ---------- */
+.tinyml-strip {
+  background: linear-gradient(135deg, rgba(167, 139, 250, 0.09), rgba(56, 189, 248, 0.06));
+  border: 1px solid rgba(167, 139, 250, 0.35);
+}
+
+.prob-grid {
+  display: grid;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.prob-row {
+  display: grid;
+  gap: 4px;
+}
+
+.prob-head {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.8rem;
+}
+
+.neuron-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.neuron-chip {
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 7px 9px;
+  font-size: 0.75rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.neuron-chip.active-relu {
+  border-color: rgba(56, 189, 248, 0.55);
+  background: rgba(56, 189, 248, 0.1);
+}
+
+.cm-cell-diag {
+  background: rgba(34, 197, 94, 0.18);
+  color: var(--ok);
+  font-weight: 800;
+}
+
+.cm-cell-zero {
+  background: rgba(34, 197, 94, 0.08);
+  color: var(--muted);
+}
+
+.cm-cell-err {
+  background: rgba(245, 158, 11, 0.16);
+  color: var(--warn);
+  font-weight: 700;
+}
+
+/* ---------- Floor Plan Interactive Inspector ---------- */
+.zone-btn-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-bottom: 12px;
+}
+
+.zone-detail-box {
+  background: var(--bg-elev);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  padding: 14px;
+  display: grid;
+  gap: 8px;
+}
+
+.zone-specs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+  gap: 8px;
+}
+
+.spec-mini {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 8px 10px;
+}
+
+.spec-mini span {
+  display: block;
+  font-size: 0.71rem;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+.spec-mini strong {
+  font-size: 0.86rem;
+  color: var(--text-strong);
+}
 
 /* ---------- Logs & Payload JSON ---------- */
 .log-list {
@@ -638,7 +755,7 @@ input[type="range"] {
   font-size: 0.78rem;
   color: #bae6fd;
   overflow-x: auto;
-  max-height: 240px;
+  max-height: 260px;
   line-height: 1.45;
 }
 
@@ -698,7 +815,7 @@ tbody tr:hover {
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: 280px;
+  min-height: 260px;
   overflow: hidden;
 }
 
@@ -759,7 +876,7 @@ tbody tr:hover {
   border-radius: var(--radius);
   max-width: 95vw;
   max-height: 92vh;
-  width: 1180px;
+  width: 1220px;
   display: grid;
   grid-template-rows: auto 1fr;
   overflow: hidden;
@@ -791,7 +908,7 @@ tbody tr:hover {
 
 /* ---------- Footer ---------- */
 footer {
-  max-width: 1360px;
+  max-width: 1380px;
   margin: 10px auto 0;
   padding: 18px 20px 28px;
   border-top: 1px solid var(--border);
@@ -810,6 +927,9 @@ footer {
   .grid-3,
   .grid-4 {
     grid-template-columns: 1fr;
+  }
+  .neuron-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AviSense-OestePR — Dashboard IoT Avícola (PPGTCA / TCA29)</title>
+  <title>AviSense-OestePR v2.0 — Dashboard IoT Avícola, TinyML e Simulação 42d (PPGTCA / TCA29)</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -13,41 +13,47 @@
         <div class="brand-mark">AS</div>
         <div>
           <h1>AviSense-OestePR — Dashboard IoT de Ambiência Avícola</h1>
-          <div class="subtitle">PPGTCA / UTFPR Câmpus Medianeira • Disciplina TCA29 • Arquitetura de Baixo Custo para o Oeste do Paraná</div>
+          <div class="subtitle">PPGTCA / UTFPR Câmpus Medianeira • Disciplina TCA29 • Arquitetura Aberta de Baixo Custo + TinyML para o Oeste do Paraná</div>
         </div>
       </div>
       <div class="topbar-meta">
         <span class="badge badge-ok" id="globalStateBadge"><span class="dot-pulse"></span> CONFORTO</span>
+        <span class="badge badge-purple" id="globalTinyMlBadge">TinyML: CONFORTÁVEL (99,9%)</span>
         <span class="badge badge-accent" id="simClockBadge">Hora simulada: 14:00 • 4ª Semana</span>
-        <span class="badge badge-muted">v1.0 • Ciclo 08/15</span>
+        <span class="badge badge-ok">v2.0 • 15/15 Concluído</span>
       </div>
     </div>
 
-    <nav class="nav-tabs-wrap" role="tablist" aria-label="Módulos do Dashboard AviSense-OestePR">
+    <nav class="nav-tabs-wrap" role="tablist" aria-label="Módulos do Dashboard AviSense-OestePR v2.0">
       <button class="tab-btn active" role="tab" aria-selected="true" data-tab="telemetria">Telemetria &amp; Controle 24h</button>
-      <button class="tab-btn" role="tab" aria-selected="false" data-tab="circuitos">Circuitos SVG &amp; Pinagem</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="tinyml">TinyML 4–8–3 (Tempo Real)</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="simulacao42d">Simulação 42d (AC vs. ANC)</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="circuitos">Planta 100 m &amp; Circuitos SVG</button>
       <button class="tab-btn" role="tab" aria-selected="false" data-tab="calibracao">Calibração &amp; Compensação</button>
       <button class="tab-btn" role="tab" aria-selected="false" data-tab="custos">Custos BOM &amp; Payback</button>
       <button class="tab-btn" role="tab" aria-selected="false" data-tab="oestepr">Oeste do Paraná (Cfa)</button>
-      <button class="tab-btn" role="tab" aria-selected="false" data-tab="progresso">Progresso (15 Ciclos)</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="progresso">Progresso (15/15) &amp; Artigo</button>
     </nav>
   </header>
 
   <main class="container">
     <div class="sim-banner">
-      <span><strong>Ambiente de Demonstração (Dados Sintéticos Simulados):</strong> telemetria horária e curvas de calibração modeladas a partir dos parâmetros do firmware <code>config_setpoints.h</code> (Ciclo 07), bancada sintética (Ciclo 05) e dados oficiais IBGE/SEAB/Embrapa CIAS (Ciclos 04 e 06).</span>
-      <a href="https://github.com/tassid/ppgtca-tca29" target="_blank" rel="noopener noreferrer">Repositório GitHub →</a>
+      <span><strong>Ambiente de Demonstração v2.0 (Dados Sintéticos/Simulados):</strong> integra malha fechada <code>config_setpoints.h</code> (Ciclo 07), inferência <strong>TinyML MLP 4–8–3</strong> real em JavaScript com os pesos exatos de <code>modelo_tinyml.h</code> (Ciclo 11), simulação de lote 42 dias AC vs. ANC (Ciclo 12) e planta baixa 100 m × 12 m (Ciclo 14).</span>
+      <div class="btn-row">
+        <a class="btn btn-sm" href="https://github.com/tassid/ppgtca-tca29/blob/main/docs/15-artigo-tecnico-ppgtca.md" target="_blank" rel="noopener noreferrer">Artigo PPGTCA (ABNT) ↗</a>
+        <a class="btn btn-sm" href="https://github.com/tassid/ppgtca-tca29" target="_blank" rel="noopener noreferrer">Repositório GitHub ↗</a>
+      </div>
     </div>
 
     <!-- =================================================================== -->
-    <!-- ABA 1: TELEMETRIA 24H, KPIs, ITU, ATUADORES E INJETOR DE FALHAS     -->
+    <!-- ABA 1: TELEMETRIA 24H, KPIs, TINYML LIVE, ITU, ATUADORES E LOGS     -->
     <!-- =================================================================== -->
     <section class="tab-panel active" id="tab-telemetria">
       <div class="card">
         <div class="card-header">
           <div>
             <h2>Painel de Cenário &amp; Simulador de Perturbações (Oeste do Paraná)</h2>
-            <p class="card-sub">Altere a idade do lote (1ª–6ª semana), estação climática Köppen Cfa, horário ou injete eventos críticos para observar a malha fechada do ESP32.</p>
+            <p class="card-sub">Altere a idade do lote (1ª–6ª semana), estação climática Köppen Cfa, horário ou injete eventos críticos para observar a malha fechada do ESP32 e o classificador TinyML MLP 4–8–3 simultaneamente.</p>
           </div>
           <div class="btn-row">
             <button class="btn btn-primary btn-sm" id="btnPlayPause">▶ Reproduzir 24h</button>
@@ -82,7 +88,7 @@
             <select id="selPerturbacao">
               <option value="normal" selected>Operação Nominal (Sem Perturbação)</option>
               <option value="onda_calor">Onda de Calor Úmida (+7,5 °C • UR ≥ 81% — Trava Nebulização)</option>
-              <option value="pico_gases">Acúmulo de Gases Inverno (+16 ppm NH₃ • +1350 ppm CO₂)</option>
+              <option value="pico_gases">Acúmulo de Gases Inverno (+18,5 ppm NH₃ • +1550 ppm CO₂)</option>
               <option value="falha_bme">Falha Sensor BME280 (3 leituras inválidas → FAIL-SAFE)</option>
               <option value="queda_energia">Queda de Rede Rural (Nobreak 600 VA + Sirene + LoRa)</option>
             </select>
@@ -98,13 +104,31 @@
       <!-- Grid de KPIs de todos os sensores -->
       <div class="grid-kpi" id="kpiGrid"></div>
 
+      <!-- Card de Inferência TinyML MLP 4-8-3 em Tempo Real sincronizado com a Telemetria -->
+      <div class="card tinyml-strip">
+        <div class="card-header">
+          <div>
+            <h2>Inferência TinyML Embarcada em Tempo Real — MLP 4–8–3 (<code>modelo_tinyml.h</code>)</h2>
+            <p class="card-sub">Executa exatamente a mesma matemática <code>Z-score → ReLU(8) → Softmax(3)</code> (67 parâmetros / 268 B Flash) compilada no ESP32 (Ciclo 11) sobre a leitura atual.</p>
+          </div>
+          <div class="btn-row">
+            <span class="badge badge-ok" id="liveTinyMlClassPill">CONFORTÁVEL</span>
+            <span class="badge badge-muted mono" id="liveTinyMlInputsBadge">ΔT=+0,0 °C • UR=62% • NH₃=8 ppm • CO₂=1200 ppm</span>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div id="liveTinyMlProbs" class="prob-grid"></div>
+          <div class="actuator-item" id="liveTinyMlCrossCheck"></div>
+        </div>
+      </div>
+
       <!-- Gráficos Nativos 24h (SVG Interativo sem CDN) -->
       <div class="grid-2">
         <div class="card">
           <div class="card-header">
             <div>
               <h2>Série Temporal 24h — Temperatura, Umidade e ITU</h2>
-              <p class="card-sub">Banda verde indica termoneutralidade da semana selecionada (<code>T_min</code> a <code>T_max</code>). Passe o mouse para inspecionar cada hora.</p>
+              <p class="card-sub">Banda verde indica termoneutralidade da semana selecionada (<code>T_min</code> a <code>T_max</code>). Passe o mouse ou clique para inspecionar cada hora.</p>
             </div>
             <span class="badge badge-muted" id="badgeSetTemp">Meta: 22,5–26,0 °C</span>
           </div>
@@ -146,7 +170,7 @@
         <div class="card">
           <div class="card-header">
             <div>
-              <h2>Controle Automático em Malha Fechada (ESP32 — Ciclo 07)</h2>
+              <h2>Controle Automático em Malha Fechada (ESP32 — Ciclos 07 &amp; 11)</h2>
               <p class="card-sub">Regras fiéis a <code>avisense_oestepr.ino</code>: histerese, bloqueio de nebulização (UR ≥ 80% ou Semanas 1–2), corte térmico e <em>fail-safe</em>.</p>
             </div>
             <span class="badge badge-accent" id="badgeSetpointSummary">Fotoperíodo: 18h/dia • Vent. mín.: 120s/300s</span>
@@ -169,8 +193,8 @@
           <div class="card">
             <div class="card-header">
               <div>
-                <h2>Payload JSON MQTT (Contrato do Firmware)</h2>
-                <p class="card-sub">Tópico: <code>avisense/oestepr/galpao01/no03/telemetria</code></p>
+                <h2>Payload JSON MQTT (Contrato Schema Draft 2020-12 — Ciclo 13)</h2>
+                <p class="card-sub">Tópico: <code>avisense/oestepr/galpao01/no03/telemetria</code> (com bloco <code>tinyml</code>)</p>
               </div>
               <button class="btn btn-sm" id="btnCopyJson">Copiar JSON</button>
             </div>
@@ -181,13 +205,281 @@
     </section>
 
     <!-- =================================================================== -->
-    <!-- ABA 2: CIRCUITOS ELÉTRICOS SVG & PINAGEM (CICLO 03)                 -->
+    <!-- ABA 2: TINYML EMBARCADO (MLP 4-8-3) — CICLO 11                      -->
+    <!-- =================================================================== -->
+    <section class="tab-panel" id="tab-tinyml">
+      <div class="grid-4">
+        <div class="kpi-card state-ok">
+          <div class="kpi-top"><span class="kpi-label">Acurácia Validação</span><span class="kpi-sensor">n = 720 sint.</span></div>
+          <div class="kpi-value">94,86%</div>
+          <div class="kpi-meta">Macro-F1: 0,9487 • Loss CE: 0,1385 (Época 65)</div>
+        </div>
+        <div class="kpi-card state-ok">
+          <div class="kpi-top"><span class="kpi-label">Erros Graves (0 ↔ 2)</span><span class="kpi-sensor">Segurança</span></div>
+          <div class="kpi-value">0 / 720</div>
+          <div class="kpi-meta">Zero confusão entre Confortável e Crítico</div>
+        </div>
+        <div class="kpi-card state-purple">
+          <div class="kpi-top"><span class="kpi-label">Pegada ESP32 Flash</span><span class="kpi-sensor">MLP 4–8–3</span></div>
+          <div class="kpi-value">67 params</div>
+          <div class="kpi-meta">268 B pesos (324 B total) • Zero heap</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-top"><span class="kpi-label">Custo / Paridade C++</span><span class="kpi-sensor">240 MHz</span></div>
+          <div class="kpi-value">56 MACs</div>
+          <div class="kpi-meta">~12–25 µs/inferência • Erro Py↔C++ ≤ 5×10⁻⁷</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2>Laboratório Interativo de Inferência TinyML (MLP 4–8–3 em Float32)</h2>
+            <p class="card-sub">Manipule diretamente as 4 variáveis de entrada ou carregue qualquer um dos <strong>6 casos de paridade Python ↔ C++</strong> de <code>modelo_tinyml.h</code> para inspecionar o vetor Z-score, ativações ReLU e probabilidades Softmax.</p>
+          </div>
+          <a class="btn btn-sm" href="https://github.com/tassid/ppgtca-tca29/blob/main/docs/11-tinyml-classificacao-embarcada.md" target="_blank" rel="noopener noreferrer">Documentação TinyML (Doc 11) ↗</a>
+        </div>
+
+        <div class="btn-row" style="margin-bottom:14px;" id="tinymlPresetRow"></div>
+
+        <div class="controls-grid" style="margin-bottom:16px;">
+          <div class="field">
+            <label for="tmlSemana">Semana (T_alvo)</label>
+            <select id="tmlSemana">
+              <option value="1">1ª Sem. (32,0 °C)</option>
+              <option value="2">2ª Sem. (29,0 °C)</option>
+              <option value="3">3ª Sem. (26,5 °C)</option>
+              <option value="4" selected>4ª Sem. (24,0 °C)</option>
+              <option value="5">5ª Sem. (22,0 °C)</option>
+              <option value="6">6ª Sem. (20,5 °C)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="tmlTemp">Temperatura: <span id="lblTmlTemp" class="text-accent">24,1 °C</span> (<span id="lblTmlDt">ΔT +0,1 °C</span>)</label>
+            <input type="range" id="tmlTemp" min="15" max="39" step="0.1" value="24.1" />
+          </div>
+          <div class="field">
+            <label for="tmlUr">Umidade Relativa: <span id="lblTmlUr" class="text-accent">62,0 %</span></label>
+            <input type="range" id="tmlUr" min="30" max="95" step="0.5" value="62.0" />
+          </div>
+          <div class="field">
+            <label for="tmlNh3">Amônia NH₃: <span id="lblTmlNh3" class="text-accent">6,5 ppm</span></label>
+            <input type="range" id="tmlNh3" min="0" max="40" step="0.5" value="6.5" />
+          </div>
+          <div class="field">
+            <label for="tmlCo2">CO₂ NDIR: <span id="lblTmlCo2" class="text-accent">1050 ppm</span></label>
+            <input type="range" id="tmlCo2" min="400" max="4500" step="50" value="1050" />
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="actuator-item">
+            <div class="actuator-row">
+              <span class="actuator-name">Saída Softmax (3 Classes)</span>
+              <span class="pill pill-on" id="tmlPredBadge">CONFORTÁVEL • 99,98%</span>
+            </div>
+            <div class="prob-grid" id="tmlSandboxProbs"></div>
+            <div class="actuator-detail mono" id="tmlZscoreText" style="margin-top:6px;"></div>
+          </div>
+
+          <div class="actuator-item">
+            <div class="actuator-row">
+              <span class="actuator-name">Camada Oculta ReLU (8 Neurônios — H0..H7)</span>
+              <span class="pill pill-purple">Ativações em Tempo Real</span>
+            </div>
+            <div class="neuron-grid" id="tmlNeuronsGrid"></div>
+            <div class="actuator-detail" style="margin-top:6px;">O uso do desvio térmico <code>ΔT = T − T_alvo(semana)</code> torna a rede invariante à idade do lote (acurácia 94,17%–95,83% da 1ª à 6ª semana).</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2>Matriz de Confusão &amp; Acurácia por Semana (Validação Sintética, n = 720)</h2>
+              <p class="card-sub">Dataset sintético de exemplo (<code>SEED = 20260429</code>, divisão 80%/20% estratificada). Quantização INT8 simulada preserva 94,86%.</p>
+            </div>
+          </div>
+          <div class="table-wrap" style="margin-bottom:14px;">
+            <table>
+              <thead>
+                <tr>
+                  <th>Classe Real \ Predita</th>
+                  <th class="center">0: Confortável</th>
+                  <th class="center">1: Alerta Baixo</th>
+                  <th class="center">2: Alerta Crítico</th>
+                  <th class="num">F1-Score</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>0 — Confortável (n=240)</strong></td>
+                  <td class="center cm-cell-diag">226</td>
+                  <td class="center cm-cell-err">14</td>
+                  <td class="center cm-cell-zero">0</td>
+                  <td class="num text-ok"><strong>0,9339</strong></td>
+                </tr>
+                <tr>
+                  <td><strong>1 — Alerta Baixo (n=240)</strong></td>
+                  <td class="center cm-cell-err">18</td>
+                  <td class="center cm-cell-diag">221</td>
+                  <td class="center cm-cell-err">1</td>
+                  <td class="num text-ok"><strong>0,9228</strong></td>
+                </tr>
+                <tr>
+                  <td><strong>2 — Alerta Crítico (n=240)</strong></td>
+                  <td class="center cm-cell-zero">0</td>
+                  <td class="center cm-cell-err">4</td>
+                  <td class="center cm-cell-diag">236</td>
+                  <td class="num text-ok"><strong>0,9895</strong></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <h3>Desempenho Estratificado por Semana de Vida (Invariância a ΔT)</h3>
+          <div id="tmlWeekBars"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2>Gráfico Vetorial — Matriz de Confusão &amp; Convergência (SVG)</h2>
+              <p class="card-sub">Gerado por <code>tinyml/treinar_modelo_tinyml.py</code>. Clique para ampliar em tela cheia.</p>
+            </div>
+            <button class="btn btn-sm" id="btnZoomTinyMlSvg">Ampliar SVG</button>
+          </div>
+          <div class="svg-stage">
+            <img id="imgTinyMlSvg" src="../tinyml/graficos/matriz-confusao-tinyml.svg" alt="Matriz de Confusão e Curvas de Treinamento TinyML MLP 4-8-3" loading="lazy" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- ABA 3: SIMULAÇÃO DINÂMICA DE LOTE COMPLETO (42 DIAS — AC vs. ANC)   -->
+    <!-- =================================================================== -->
+    <section class="tab-panel" id="tab-simulacao42d">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2>Simulação Dinâmica de Lote Completo (42 Dias • 1.008 h • dt = 5 min) — AC vs. ANC</h2>
+            <p class="card-sub">Modelo físico-zootécnico de parâmetros concentrados (galpão 100 m × 12 m, 15.600 aves, <code>SEED = 20260512</code>) comparando <strong>Ambiente Controlado (AC — AviSense PWM/VFD)</strong> vs. <strong>Ambiente Não Controlado / Manual (ANC)</strong>. <em>Dados integralmente simulados.</em></p>
+          </div>
+          <div class="btn-row">
+            <button class="btn btn-sm active-toggle" id="btnSimVerao">☀ Cenário Verão (Cfa)</button>
+            <button class="btn btn-sm" id="btnSimInverno">❄ Cenário Inverno (mPa)</button>
+            <a class="btn btn-sm" href="https://github.com/tassid/ppgtca-tca29/blob/main/docs/12-simulacao-lote-42-dias.md" target="_blank" rel="noopener noreferrer">Relatório Completo (Doc 12) ↗</a>
+          </div>
+        </div>
+        <div class="grid-4" id="sim42KpiGrid"></div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 id="sim42ChartComfortTitle">Conforto Térmico Semanal (% Horas na Termoneutralidade) — Verão</h2>
+              <p class="card-sub">Barras azuis/verdes: <strong>AC (AviSense)</strong> vs. barras cinzas/laranja: <strong>ANC (Manual)</strong> da 1ª à 6ª semana.</p>
+            </div>
+          </div>
+          <div class="chart-box">
+            <svg id="chartSim42Comfort" class="chart-svg" viewBox="0 0 620 260" role="img" aria-label="Comparativo semanal de conforto térmico AC vs ANC"></svg>
+          </div>
+          <div class="chart-legend">
+            <span class="legend-item"><span class="legend-band" style="background:#22c55e"></span> AC — AviSense (PWM + Vent. Mín.)</span>
+            <span class="legend-item"><span class="legend-band" style="background:#f59e0b"></span> ANC — Manejo Manual</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 id="sim42ChartEnergyTitle">Energia de Ventilação Semanal (kWh) — Lei de Afinidade PWM/VFD</h2>
+              <p class="card-sub">Contrasta consumo real do <strong>AC com PWM/VFD</strong> vs. contrafactual <strong>ON/OFF de mesma vazão</strong> (economia de −27,3% no verão e −60,0% no inverno).</p>
+            </div>
+          </div>
+          <div class="chart-box">
+            <svg id="chartSim42Energy" class="chart-svg" viewBox="0 0 620 260" role="img" aria-label="Comparativo semanal de energia de ventilação PWM vs ON/OFF"></svg>
+          </div>
+          <div class="chart-legend">
+            <span class="legend-item"><span class="legend-band" style="background:#38bdf8"></span> AC (PWM/VFD 25 kHz)</span>
+            <span class="legend-item"><span class="legend-band" style="background:#a78bfa"></span> Contrafactual ON/OFF (mesma vazão)</span>
+            <span class="legend-item"><span class="legend-band" style="background:#64748b"></span> ANC (Manual)</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-main-split">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 id="sim42TableTitle">Testes Estatísticos Pareados Diários (n = 42 dias) — Verão</h2>
+              <p class="card-sub">Valores exatos de <code>simulacao/resumo_simulacao_exemplo.json</code> (tarifa rural PR R$ 0,85/kWh; projeção anual 6,28 lotes: R$ 4.836,76/ano em PWM/VFD).</p>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Indicador Diário (42 dias)</th>
+                  <th class="num">Média AC</th>
+                  <th class="num">Média ANC / Ref.</th>
+                  <th class="num">Δ (AC − Ref.)</th>
+                  <th class="num">Estat. t</th>
+                  <th class="num">p-valor</th>
+                </tr>
+              </thead>
+              <tbody id="sim42StatsBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2>Painel Comparativo Completo 42 Dias (SVG)</h2>
+              <p class="card-sub">Gerado por <code>simulacao/simular_lote_42dias.py</code>. Clique para ampliar.</p>
+            </div>
+            <button class="btn btn-sm" id="btnZoomSim42Svg">Ampliar SVG</button>
+          </div>
+          <div class="svg-stage">
+            <img id="imgSim42Svg" src="../simulacao/graficos/comparativo-ac-vs-anc-42d.svg" alt="Painel Comparativo AC vs ANC 42 dias no Oeste do Paraná" loading="lazy" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- ABA 4: PLANTA BAIXA 100 m × 12 m + CIRCUITOS ELÉTRICOS SVG          -->
     <!-- =================================================================== -->
     <section class="tab-panel" id="tab-circuitos">
       <div class="card">
         <div class="card-header">
           <div>
-            <h2>Esquemas Elétricos Vetoriais (SVG) — Engenharia Pino a Pino</h2>
+            <h2>Planta Baixa Interativa de Campo — Galpão Padrão Oeste PR (100 m × 12 m • Ciclo 14)</h2>
+            <p class="card-sub">Selecione qualquer nó ou subsistema abaixo para inspecionar coordenadas <code>(x, y, z)</code>, margem de enlace RF, proteção <strong>IP65 + membrana ePTFE</strong> e leitura simulada do gradiente longitudinal.</p>
+          </div>
+          <div class="btn-row">
+            <button class="btn btn-sm" id="btnZoomPlantaSvg">Ampliar Planta SVG</button>
+            <a class="btn btn-sm" href="https://github.com/tassid/ppgtca-tca29/blob/main/docs/14-instalacao-campo-enclosure-posicionamento.md" target="_blank" rel="noopener noreferrer">Guia de Campo (Doc 14) ↗</a>
+          </div>
+        </div>
+
+        <div class="zone-btn-grid" id="floorZoneButtons"></div>
+
+        <div class="grid-main-split">
+          <div class="svg-stage">
+            <img id="imgPlantaGalpao" src="../circuitos/05-planta-baixa-posicionamento-galpao.svg" alt="Planta Baixa em Escala 100 m x 12 m, Corte Longitudinal e Detalhe IP65/ePTFE" loading="lazy" />
+          </div>
+          <div class="zone-detail-box" id="floorZoneDetail"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2>Esquemas Elétricos Vetoriais (SVG) — Engenharia Pino a Pino (Ciclo 03)</h2>
             <p class="card-sub">Clique em qualquer diagrama para abrir em tela cheia. Inclui condicionamento 5 V → 3,3 V, isolamento <code>JD-VCC</code>, Snubbers RC/MOV e topologia LoRa 915 MHz.</p>
           </div>
           <a class="btn btn-sm" href="https://github.com/tassid/ppgtca-tca29/blob/main/docs/03-circuitos-e-implementacao.md" target="_blank" rel="noopener noreferrer">Ler Guia Completo (Doc 03) ↗</a>
@@ -219,7 +511,7 @@
     </section>
 
     <!-- =================================================================== -->
-    <!-- ABA 3: CALIBRAÇÃO, COMPENSAÇÃO T/UR E VALIDAÇÃO (CICLO 05)          -->
+    <!-- ABA 5: CALIBRAÇÃO, COMPENSAÇÃO T/UR E VALIDAÇÃO (CICLO 05)          -->
     <!-- =================================================================== -->
     <section class="tab-panel" id="tab-calibracao">
       <div class="card">
@@ -306,7 +598,7 @@
     </section>
 
     <!-- =================================================================== -->
-    <!-- ABA 4: CUSTOS (BOM 3 TIERS) & VIABILIDADE ECONÔMICA (CICLO 04)      -->
+    <!-- ABA 6: CUSTOS (BOM 3 TIERS) & VIABILIDADE ECONÔMICA (CICLO 04)      -->
     <!-- =================================================================== -->
     <section class="tab-panel" id="tab-custos">
       <div class="grid-4" id="bomTierCards"></div>
@@ -382,7 +674,7 @@
     </section>
 
     <!-- =================================================================== -->
-    <!-- ABA 5: IMPLANTAÇÃO NO OESTE DO PARANÁ (CICLO 06)                    -->
+    <!-- ABA 7: IMPLANTAÇÃO NO OESTE DO PARANÁ (CICLO 06)                    -->
     <!-- =================================================================== -->
     <section class="tab-panel" id="tab-oestepr">
       <div class="grid-4">
@@ -486,19 +778,46 @@
     </section>
 
     <!-- =================================================================== -->
-    <!-- ABA 6: PROGRESSO DA EXECUÇÃO CONTÍNUA (15 CICLOS / 7H30)            -->
+    <!-- ABA 8: PROGRESSO DA EXECUÇÃO CONTÍNUA (15/15) & ARTIGO PPGTCA       -->
     <!-- =================================================================== -->
     <section class="tab-panel" id="tab-progresso">
+      <div class="grid-4">
+        <div class="kpi-card state-ok">
+          <div class="kpi-top"><span class="kpi-label">Execução Contínua</span><span class="kpi-sensor">7h30 Totais</span></div>
+          <div class="kpi-value">15 / 15</div>
+          <div class="kpi-meta">100% concluído (Fase 1 + Fase 2 mergeadas)</div>
+        </div>
+        <div class="kpi-card state-ok">
+          <div class="kpi-top"><span class="kpi-label">Artefatos Vetoriais</span><span class="kpi-sensor">Zero CDN</span></div>
+          <div class="kpi-value">12 SVGs</div>
+          <div class="kpi-meta">4 circuitos, 1 planta 100 m, 4 calib., mapa, TinyML e 42d</div>
+        </div>
+        <div class="kpi-card state-purple">
+          <div class="kpi-top"><span class="kpi-label">Confiabilidade FMEA</span><span class="kpi-sensor">16 Modos</span></div>
+          <div class="kpi-value">−85,8%</div>
+          <div class="kpi-meta">RPN médio 227,1 → 32,2 (0 críticos residuais)</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-top"><span class="kpi-label">Entregas Acadêmicas</span><span class="kpi-sensor">PPGTCA</span></div>
+          <div class="kpi-value">Artigo + 20 Slides</div>
+          <div class="kpi-meta">Manuscrito ABNT + Roteiro de Defesa TCA29</div>
+        </div>
+      </div>
+
       <div class="card">
         <div class="card-header">
           <div>
-            <h2>Linha do Tempo de Construção — 15 Ciclos (7h30 • Fase 1 + Fase 2)</h2>
-            <p class="card-sub">Cada ciclo entrega um módulo completo em branch dedicada com Pull Request documentado e mergeado na <code>main</code>.</p>
+            <h2>Linha do Tempo Consolidada — 15 Ciclos (7h30 • Fase 1 + Fase 2 Concluídas)</h2>
+            <p class="card-sub">Todos os módulos entregues em branches dedicadas com Pull Requests documentados e mergeados na <code>main</code>.</p>
           </div>
-          <span class="badge badge-ok">8 / 15 Concluídos (53,3%)</span>
+          <div class="btn-row">
+            <span class="badge badge-ok">15 / 15 Concluídos (100%)</span>
+            <a class="btn btn-sm" href="https://github.com/tassid/ppgtca-tca29/blob/main/docs/15-artigo-tecnico-ppgtca.md" target="_blank" rel="noopener noreferrer">Artigo PPGTCA ↗</a>
+            <a class="btn btn-sm" href="https://github.com/tassid/ppgtca-tca29/blob/main/docs/apresentacao-tca29.md" target="_blank" rel="noopener noreferrer">Slides TCA29 ↗</a>
+          </div>
         </div>
         <div class="progress-track" style="height:12px; margin-bottom:16px;">
-          <div class="progress-fill" style="width:53.3%;"></div>
+          <div class="progress-fill ok" style="width:100%;"></div>
         </div>
         <div class="table-wrap">
           <table>
@@ -519,8 +838,8 @@
   </main>
 
   <footer>
-    <span><strong>AviSense-OestePR</strong> • PPGTCA / TCA29 (UTFPR Câmpus Medianeira) • Código e documentação abertos</span>
-    <span>Dashboard 100% nativo (HTML5/CSS3/JS + SVG, zero CDN externa) • Dados de telemetria e bancada marcados como sintéticos de exemplo.</span>
+    <span><strong>AviSense-OestePR v2.0</strong> • PPGTCA / TCA29 (UTFPR Câmpus Medianeira) • 15/15 Ciclos Concluídos • Código e documentação abertos</span>
+    <span>Dashboard 100% nativo (HTML5/CSS3/JS + SVG, zero CDN externa) • Telemetria, bancada, TinyML e simulação 42d explicitamente rotulados como sintéticos/simulados.</span>
   </footer>
 
   <!-- Modal Lightbox para visualização ampliada de SVGs -->
