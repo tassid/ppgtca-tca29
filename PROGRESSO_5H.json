@@ -6,8 +6,8 @@
   "duracao_total_horas": 5,
   "intervalo_minutos": 30,
   "total_ciclos": 10,
-  "ciclo_atual": 5,
-  "proximo_ciclo": 6,
+  "ciclo_atual": 6,
+  "proximo_ciclo": 7,
   "concluido": false,
   "ciclos": [
     {
@@ -88,11 +88,13 @@
       "numero": 6,
       "titulo": "Estudo de Implantação no Oeste do Paraná (Municípios, Clima e Cooperativas)",
       "branch": "ciclo-06-regioes-oeste-parana",
-      "status": "pendente",
-      "pr": null,
+      "status": "concluido",
+      "pr": 6,
       "entregas": [
         "docs/06-regioes-oeste-parana.md",
-        "docs/img/mapa-oeste-parana-avicultura.svg"
+        "docs/img/mapa-oeste-parana-avicultura.svg",
+        "README.md",
+        "PROGRESSO_5H.json"
       ]
     },
     {
