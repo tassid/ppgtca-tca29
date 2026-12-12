@@ -1,0 +1,332 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/tassid/ppgtca-tca29/blob/main/iot/schema-telemetria.json",
+  "title": "AviSense-OestePR Telemetria MQTT v1.1",
+  "description": "Contrato formal JSON Schema para pacotes de telemetria publicados pelos nos sensores ESP32 (firmware/avisense_oestepr/avisense_oestepr.ino), gateway ESP-NOW/LoRa e simulador de testes (iot/simulador_nos_mqtt.py). Compativel com o classificador embarcado TinyML MLP 4-8-3 (Ciclo 11).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "node_id",
+    "galpao",
+    "fw",
+    "wokwi",
+    "uptime_s",
+    "semana_lote",
+    "hora_dia",
+    "sensores",
+    "atuadores",
+    "controle"
+  ],
+  "properties": {
+    "node_id": {
+      "type": "string",
+      "description": "Identificador unico do no sensor no galpao (ex.: NO-01-ENTRADA, NO-03-ZONA2).",
+      "pattern": "^NO-[0-9]{2}-[A-Z0-9_]{2,20}$"
+    },
+    "galpao": {
+      "type": "string",
+      "description": "Identificador do aviario/unidade produtiva (ex.: GALPAO-01-MEDIANEIRA).",
+      "minLength": 3,
+      "maxLength": 48,
+      "pattern": "^[A-Z0-9][A-Z0-9_-]{2,47}$"
+    },
+    "fw": {
+      "type": "string",
+      "description": "Versao do firmware embarcado ou do simulador emissor.",
+      "minLength": 3,
+      "maxLength": 32
+    },
+    "wokwi": {
+      "type": "boolean",
+      "description": "Indica se o pacote foi originado no modo de simulacao Wokwi."
+    },
+    "simulado": {
+      "type": "boolean",
+      "description": "Marcador explicito de telemetria sintetica/simulada (obrigatorio como true no simulador_nos_mqtt.py)."
+    },
+    "timestamp_iso": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Carimbo de data/hora ISO-8601 (adicionado pelo gateway, simulador ou broker/Node-RED)."
+    },
+    "zona": {
+      "type": "string",
+      "description": "Zona longitudinal do galpao de 100 m x 12 m onde o no esta instalado.",
+      "enum": [
+        "ENTRADA",
+        "ZONA1",
+        "ZONA2",
+        "EXAUSTAO",
+        "SILO_AGUA",
+        "BANCADA"
+      ]
+    },
+    "uptime_s": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Tempo de operacao continua do no desde o ultimo boot, em segundos."
+    },
+    "semana_lote": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 6,
+      "description": "Semana de vida do lote de frangos de corte (1 a 6, equivalente aos dias 1 a 42)."
+    },
+    "hora_dia": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 23,
+      "description": "Hora local do dia (0 a 23) usada na logica de fotoperiodo."
+    },
+    "sensores": {
+      "type": "object",
+      "description": "Variaveis ambientais e de manejo calibradas e compensadas no no.",
+      "additionalProperties": false,
+      "required": [
+        "temp_c",
+        "ur_pct",
+        "pressao_hpa",
+        "temp_cama_c",
+        "itu",
+        "nh3_ppm",
+        "co2_ppm",
+        "lux",
+        "silo_pct",
+        "vazao_lmin",
+        "agua_total_l"
+      ],
+      "properties": {
+        "temp_c": {
+          "type": "number",
+          "minimum": -10.0,
+          "maximum": 65.0,
+          "description": "Temperatura do ar ao nivel das aves (BME280 calibrado), em graus Celsius."
+        },
+        "ur_pct": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 100.0,
+          "description": "Umidade relativa do ar (BME280 calibrado), em percentual (%)."
+        },
+        "pressao_hpa": {
+          "type": "number",
+          "minimum": 850.0,
+          "maximum": 1100.0,
+          "description": "Pressao atmosferica local (BME280; tipico ~965-985 hPa em Medianeira-PR), em hPa."
+        },
+        "temp_cama_c": {
+          "type": "number",
+          "minimum": -10.0,
+          "maximum": 75.0,
+          "description": "Temperatura da cama avicola ou globo negro (sonda DS18B20 IP68), em graus Celsius."
+        },
+        "itu": {
+          "type": "number",
+          "minimum": 20.0,
+          "maximum": 120.0,
+          "description": "Indice de Temperatura e Umidade de Thom (1959)."
+        },
+        "nh3_ppm": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 200.0,
+          "description": "Concentracao estimada de amonia (MQ-135/MQ-137 compensado por T e UR), em ppm."
+        },
+        "co2_ppm": {
+          "type": ["number", "null"],
+          "minimum": 300.0,
+          "maximum": 10000.0,
+          "description": "Concentracao de dioxido de carbono (MH-Z19B NDIR), em ppm; null se o sensor nao estiver instalado no no."
+        },
+        "lux": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 65535.0,
+          "description": "Iluminancia medida no plano das aves (BH1750 I2C), em lux."
+        },
+        "silo_pct": {
+          "type": ["number", "null"],
+          "minimum": 0.0,
+          "maximum": 100.0,
+          "description": "Nivel estimado de racao no silo (HC-SR04/JSN-SR04T compensado por v_som(T)), em %; null se o no nao monitora silo."
+        },
+        "vazao_lmin": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 100.0,
+          "description": "Vazao instantanea da linha de agua nipple (YF-S201), em L/min."
+        },
+        "agua_total_l": {
+          "type": "number",
+          "minimum": 0.0,
+          "description": "Volume acumulado de agua desde o inicio do periodo/boot, em litros."
+        }
+      }
+    },
+    "atuadores": {
+      "type": "object",
+      "description": "Estado efetivo dos canais de atuacao (reles optoacoplados JD-VCC e saida PWM 25 kHz).",
+      "additionalProperties": false,
+      "required": [
+        "vent_min",
+        "exaustor_pwm_pct",
+        "nebulizacao",
+        "aquecimento",
+        "iluminacao"
+      ],
+      "properties": {
+        "vent_min": {
+          "type": "boolean",
+          "description": "Estado do canal 1 (ventilacao minima temporizada / estagio 1)."
+        },
+        "exaustor_pwm_pct": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100,
+          "description": "Ciclo de trabalho PWM dos exaustores graduais (0% ou 30%..100%)."
+        },
+        "nebulizacao": {
+          "type": "boolean",
+          "description": "Estado do canal 2 (nebulizacao pulsada 20s ON / 40s OFF, bloqueada se UR >= 80%)."
+        },
+        "aquecimento": {
+          "type": "boolean",
+          "description": "Estado do canal 4 (aquecimento em serie com termostato bimetallico 38 C)."
+        },
+        "iluminacao": {
+          "type": "boolean",
+          "description": "Estado do canal 3 (iluminacao LED de fotoperiodo)."
+        }
+      }
+    },
+    "controle": {
+      "type": "object",
+      "description": "Diagnostico deterministico da maquina de estados local do ESP32.",
+      "additionalProperties": false,
+      "required": [
+        "estado",
+        "nivel_alerta",
+        "fail_safe",
+        "motivo"
+      ],
+      "properties": {
+        "estado": {
+          "type": "string",
+          "enum": [
+            "AQUECIMENTO",
+            "CONFORTO",
+            "VENTILACAO_MINIMA",
+            "EXAUSTAO_PWM",
+            "NEBULIZACAO",
+            "EMERGENCIA_GAS",
+            "FAIL_SAFE"
+          ]
+        },
+        "nivel_alerta": {
+          "type": "string",
+          "enum": [
+            "NORMAL",
+            "ATENCAO",
+            "CRITICO"
+          ]
+        },
+        "fail_safe": {
+          "type": "boolean",
+          "description": "Indica ativacao do modo de contingencia por falha persistente de sensor primario."
+        },
+        "motivo": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 64,
+          "pattern": "^[A-Z0-9_]+$",
+          "description": "Codigo legivel da razao principal do estado atual."
+        }
+      }
+    },
+    "tinyml": {
+      "type": "object",
+      "description": "Saida opcional do classificador embarcado MLP 4-8-3 (firmware/avisense_oestepr/modelo_tinyml.h).",
+      "additionalProperties": false,
+      "required": [
+        "classe_id",
+        "classe",
+        "confianca",
+        "probabilidades",
+        "delta_t_c",
+        "co2_estimado"
+      ],
+      "properties": {
+        "classe_id": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "classe": {
+          "type": "string",
+          "enum": [
+            "CONFORTAVEL",
+            "ALERTA_BAIXO",
+            "ALERTA_CRITICO"
+          ]
+        },
+        "confianca": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0
+        },
+        "probabilidades": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {
+            "type": "number",
+            "minimum": 0.0,
+            "maximum": 1.0
+          }
+        },
+        "delta_t_c": {
+          "type": "number",
+          "minimum": -45.0,
+          "maximum": 45.0
+        },
+        "co2_estimado": {
+          "type": "boolean"
+        }
+      }
+    },
+    "rede": {
+      "type": "object",
+      "description": "Metricas opcionais do enlace de comunicacao rural.",
+      "additionalProperties": false,
+      "required": [
+        "proto"
+      ],
+      "properties": {
+        "proto": {
+          "type": "string",
+          "enum": [
+            "WIFI_MQTT",
+            "ESPNOW_GW",
+            "LORA_AU915",
+            "SIMULACAO"
+          ]
+        },
+        "rssi_dbm": {
+          "type": ["integer", "null"],
+          "minimum": -140,
+          "maximum": 0
+        },
+        "snr_db": {
+          "type": ["number", "null"],
+          "minimum": -30.0,
+          "maximum": 30.0
+        },
+        "bateria_v": {
+          "type": ["number", "null"],
+          "minimum": 0.0,
+          "maximum": 30.0
+        }
+      }
+    }
+  }
+}

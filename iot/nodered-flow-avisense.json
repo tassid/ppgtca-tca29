@@ -1,0 +1,543 @@
+[
+  {
+    "id": "avisense_tab_main",
+    "type": "tab",
+    "label": "AviSense-OestePR — Telemetria e Alertas",
+    "disabled": false,
+    "info": "Fluxo principal de ingestao MQTT, validacao de contrato JSON, motor de alertas anti-spam, persistencia CSV/JSONL (e preparacao SQLite), supervisao de nos offline (LWT/watchdog), envio opcional ThingSpeak/Webhook e API HTTP local para o projeto AviSense-OestePR (PPGTCA / TCA29 - UTFPR Medianeira)."
+  },
+  {
+    "id": "avisense_broker_cfg",
+    "type": "mqtt-broker",
+    "name": "Mosquitto Local AviSense",
+    "broker": "mosquitto",
+    "port": "1883",
+    "clientid": "avisense-nodered-edge",
+    "autoConnect": true,
+    "usetls": false,
+    "protocolVersion": "4",
+    "keepalive": "60",
+    "cleansession": true,
+    "autoUnsubscribe": true,
+    "birthTopic": "avisense/oestepr/edge/nodered/status",
+    "birthQos": "1",
+    "birthRetain": "true",
+    "birthPayload": "online",
+    "birthMsg": {},
+    "closeTopic": "avisense/oestepr/edge/nodered/status",
+    "closeQos": "1",
+    "closeRetain": "true",
+    "closePayload": "offline",
+    "closeMsg": {},
+    "willTopic": "avisense/oestepr/edge/nodered/status",
+    "willQos": "1",
+    "willRetain": "true",
+    "willPayload": "offline",
+    "willMsg": {},
+    "userProps": "",
+    "sessionExpiry": ""
+  },
+  {
+    "id": "avisense_cmt_1",
+    "type": "comment",
+    "z": "avisense_tab_main",
+    "name": "1. INGESTAO MQTT + VALIDACAO DE CONTRATO (iot/schema-telemetria.json)",
+    "info": "Subscreve todos os nos do galpao em avisense/oestepr/+/+/telemetria e valida campos obrigatorios, tipos e limites fisicos antes da persistencia.",
+    "x": 290,
+    "y": 40,
+    "wires": []
+  },
+  {
+    "id": "avisense_mqtt_in_tel",
+    "type": "mqtt in",
+    "z": "avisense_tab_main",
+    "name": "MQTT Telemetria (4 Nos)",
+    "topic": "avisense/oestepr/+/+/telemetria",
+    "qos": "1",
+    "datatype": "utf8",
+    "broker": "avisense_broker_cfg",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "x": 140,
+    "y": 100,
+    "wires": [
+      [
+        "avisense_json_parse"
+      ]
+    ]
+  },
+  {
+    "id": "avisense_json_parse",
+    "type": "json",
+    "z": "avisense_tab_main",
+    "name": "Parse JSON",
+    "property": "payload",
+    "action": "obj",
+    "pretty": false,
+    "x": 350,
+    "y": 100,
+    "wires": [
+      [
+        "avisense_fn_validar"
+      ]
+    ]
+  },
+  {
+    "id": "avisense_fn_validar",
+    "type": "function",
+    "z": "avisense_tab_main",
+    "name": "Validar Contrato Telemetria",
+    "func": "const p = msg.payload;\nconst erros = [];\n\nconst isNum = (v) => typeof v === 'number' && Number.isFinite(v);\nconst isNumOrNull = (v) => v === null || isNum(v);\nconst estadosValidos = [\n    'AQUECIMENTO', 'CONFORTO', 'VENTILACAO_MINIMA',\n    'EXAUSTAO_PWM', 'NEBULIZACAO', 'EMERGENCIA_GAS', 'FAIL_SAFE'\n];\nconst alertasValidos = ['NORMAL', 'ATENCAO', 'CRITICO'];\n\nif (!p || typeof p !== 'object' || Array.isArray(p)) {\n    erros.push('payload_nao_objeto');\n} else {\n    if (typeof p.node_id !== 'string' || !/^NO-[0-9]{2}-[A-Z0-9_]{2,20}$/.test(p.node_id)) {\n        erros.push('node_id_invalido');\n    }\n    if (typeof p.galpao !== 'string' || p.galpao.length < 3) {\n        erros.push('galpao_invalido');\n    }\n    if (!Number.isInteger(p.semana_lote) || p.semana_lote < 1 || p.semana_lote > 6) {\n        erros.push('semana_lote_fora_faixa');\n    }\n    if (!Number.isInteger(p.hora_dia) || p.hora_dia < 0 || p.hora_dia > 23) {\n        erros.push('hora_dia_fora_faixa');\n    }\n    const s = p.sensores;\n    if (!s || typeof s !== 'object') {\n        erros.push('sensores_ausente');\n    } else {\n        if (!isNum(s.temp_c) || s.temp_c < -10 || s.temp_c > 65) erros.push('temp_c_fora_faixa');\n        if (!isNum(s.ur_pct) || s.ur_pct < 0 || s.ur_pct > 100) erros.push('ur_pct_fora_faixa');\n        if (!isNum(s.pressao_hpa) || s.pressao_hpa < 850 || s.pressao_hpa > 1100) erros.push('pressao_hpa_fora_faixa');\n        if (!isNum(s.itu) || s.itu < 20 || s.itu > 120) erros.push('itu_fora_faixa');\n        if (!isNum(s.nh3_ppm) || s.nh3_ppm < 0 || s.nh3_ppm > 200) erros.push('nh3_ppm_fora_faixa');\n        if (!isNumOrNull(s.co2_ppm) || (s.co2_ppm !== null && (s.co2_ppm < 300 || s.co2_ppm > 10000))) erros.push('co2_ppm_fora_faixa');\n        if (!isNum(s.lux) || s.lux < 0 || s.lux > 65535) erros.push('lux_fora_faixa');\n        if (!isNumOrNull(s.silo_pct) || (s.silo_pct !== null && (s.silo_pct < 0 || s.silo_pct > 100))) erros.push('silo_pct_fora_faixa');\n        if (!isNum(s.vazao_lmin) || s.vazao_lmin < 0 || s.vazao_lmin > 100) erros.push('vazao_lmin_fora_faixa');\n        if (!isNum(s.agua_total_l) || s.agua_total_l < 0) erros.push('agua_total_l_invalida');\n    }\n    const a = p.atuadores;\n    if (!a || typeof a !== 'object' || !Number.isInteger(a.exaustor_pwm_pct) || a.exaustor_pwm_pct < 0 || a.exaustor_pwm_pct > 100) {\n        erros.push('atuadores_invalidos');\n    }\n    const c = p.controle;\n    if (!c || typeof c !== 'object' || !estadosValidos.includes(c.estado) || !alertasValidos.includes(c.nivel_alerta)) {\n        erros.push('controle_invalido');\n    }\n}\n\nif (erros.length > 0) {\n    node.status({ fill: 'red', shape: 'ring', text: 'Rejeitado: ' + erros[0] });\n    return [null, { topic: msg.topic, payload: { timestamp_iso: new Date().toISOString(), erros, bruto: p } }];\n}\n\nif (!p.timestamp_iso) {\n    p.timestamp_iso = new Date().toISOString();\n}\nnode.status({ fill: 'green', shape: 'dot', text: p.node_id + ' OK (' + p.sensores.temp_c.toFixed(1) + ' C)' });\nreturn [msg, null];",
+    "outputs": 2,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 570,
+    "y": 100,
+    "wires": [
+      [
+        "avisense_fn_regras"
+      ],
+      [
+        "avisense_dbg_rejeitados"
+      ]
+    ]
+  },
+  {
+    "id": "avisense_dbg_rejeitados",
+    "type": "debug",
+    "z": "avisense_tab_main",
+    "name": "Quarentena: Pacotes Invalidos",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "payload",
+    "targetType": "msg",
+    "statusVal": "",
+    "statusType": "auto",
+    "x": 850,
+    "y": 60,
+    "wires": []
+  },
+  {
+    "id": "avisense_fn_regras",
+    "type": "function",
+    "z": "avisense_tab_main",
+    "name": "Motor de Regras, Agregacao, CSV/SQL e Alertas",
+    "func": "const p = msg.payload;\nconst s = p.sensores;\nconst a = p.atuadores;\nconst c = p.controle;\nconst tml = p.tinyml || null;\nconst agoraMs = Date.now();\n\n// Tabela de set-points sincronizada com firmware/avisense_oestepr/config_setpoints.h\nconst SETPOINTS = {\n    1: { t_min: 30.5, t_max: 33.5, itu_al: 82.0, itu_cr: 85.0, nh3_al: 15.0, nh3_cr: 20.0, co2_al: 2500, co2_cr: 3000 },\n    2: { t_min: 27.5, t_max: 30.5, itu_al: 79.0, itu_cr: 82.0, nh3_al: 15.0, nh3_cr: 20.0, co2_al: 2500, co2_cr: 3000 },\n    3: { t_min: 25.0, t_max: 28.0, itu_al: 76.0, itu_cr: 80.0, nh3_al: 18.0, nh3_cr: 25.0, co2_al: 2500, co2_cr: 3000 },\n    4: { t_min: 22.5, t_max: 26.0, itu_al: 74.0, itu_cr: 78.0, nh3_al: 20.0, nh3_cr: 25.0, co2_al: 2500, co2_cr: 3000 },\n    5: { t_min: 20.5, t_max: 24.5, itu_al: 73.0, itu_cr: 77.0, nh3_al: 20.0, nh3_cr: 25.0, co2_al: 2500, co2_cr: 3000 },\n    6: { t_min: 19.0, t_max: 23.0, itu_al: 72.0, itu_cr: 76.0, nh3_al: 20.0, nh3_cr: 25.0, co2_al: 2500, co2_cr: 3000 }\n};\nconst sp = SETPOINTS[p.semana_lote] || SETPOINTS[4];\n\n// 1. Atualiza estado consolidado dos nos em contexto de fluxo\nconst nos = flow.get('avisense_nos') || {};\nnos[p.node_id] = {\n    ...p,\n    recebido_ms: agoraMs,\n    status_rede: 'online'\n};\nflow.set('avisense_nos', nos);\n\n// 2. Calcula estatisticas espaciais do galpao (gradiente longitudinal entrada -> exaustao)\nconst listaNos = Object.values(nos);\nconst temps = listaNos.map((n) => n.sensores.temp_c);\nconst gradienteT = temps.length >= 2 ? (Math.max(...temps) - Math.min(...temps)) : 0;\nconst tempMedia = temps.reduce((acc, v) => acc + v, 0) / temps.length;\nflow.set('avisense_resumo_galpao', {\n    galpao: p.galpao,\n    atualizado_iso: p.timestamp_iso,\n    nos_ativos: listaNos.length,\n    temp_media_c: Number(tempMedia.toFixed(2)),\n    gradiente_termico_c: Number(gradienteT.toFixed(2))\n});\n\n// 3. Avaliacao independente de alertas no edge (defesa em profundidade)\nconst violacoes = [];\nlet severidade = c.nivel_alerta;\nif (c.fail_safe || c.estado === 'FAIL_SAFE') {\n    violacoes.push('MODO_FAIL_SAFE_ATIVO');\n    severidade = 'CRITICO';\n}\nif (s.itu >= sp.itu_cr || s.temp_c >= (sp.t_max + 4.0)) {\n    violacoes.push('ESTRESSE_TERMICO_CRITICO');\n    severidade = 'CRITICO';\n} else if (s.itu >= sp.itu_al || s.temp_c > sp.t_max || s.temp_c < sp.t_min) {\n    violacoes.push('FORA_TERMONEUTRALIDADE');\n    if (severidade === 'NORMAL') severidade = 'ATENCAO';\n}\nif (s.nh3_ppm >= sp.nh3_cr) {\n    violacoes.push('NH3_CRITICO_' + s.nh3_ppm.toFixed(1) + 'PPM');\n    severidade = 'CRITICO';\n} else if (s.nh3_ppm >= sp.nh3_al) {\n    violacoes.push('NH3_ATENCAO_' + s.nh3_ppm.toFixed(1) + 'PPM');\n    if (severidade === 'NORMAL') severidade = 'ATENCAO';\n}\nif (s.co2_ppm !== null && s.co2_ppm >= sp.co2_cr) {\n    violacoes.push('CO2_CRITICO_' + Math.round(s.co2_ppm) + 'PPM');\n    severidade = 'CRITICO';\n} else if (s.co2_ppm !== null && s.co2_ppm >= sp.co2_al) {\n    violacoes.push('CO2_ATENCAO_' + Math.round(s.co2_ppm) + 'PPM');\n    if (severidade === 'NORMAL') severidade = 'ATENCAO';\n}\nif (s.silo_pct !== null && s.silo_pct < 20.0) {\n    violacoes.push('SILO_RACAO_BAIXO_' + s.silo_pct.toFixed(1) + 'PCT');\n    if (severidade === 'NORMAL') severidade = 'ATENCAO';\n}\nif (gradienteT >= 3.0) {\n    violacoes.push('GRADIENTE_LONGITUDINAL_ALTO_' + gradienteT.toFixed(1) + 'C');\n    if (severidade === 'NORMAL') severidade = 'ATENCAO';\n}\nif (tml && tml.classe === 'ALERTA_CRITICO') {\n    violacoes.push('TINYML_ALERTA_CRITICO');\n    severidade = 'CRITICO';\n}\n\n// 4. Saida 1: Linha CSV estruturada (com cabecalho automatico na primeira gravacao da sessao)\nconst csvHeader = 'timestamp_iso,galpao,node_id,zona,simulado,semana_lote,hora_dia,temp_c,ur_pct,pressao_hpa,temp_cama_c,itu,nh3_ppm,co2_ppm,lux,silo_pct,vazao_lmin,agua_total_l,vent_min,exaustor_pwm_pct,nebulizacao,aquecimento,iluminacao,estado,nivel_alerta,fail_safe,tinyml_classe,tinyml_confianca';\nconst csvRow = [\n    p.timestamp_iso, p.galpao, p.node_id, p.zona || 'NA', Boolean(p.simulado),\n    p.semana_lote, p.hora_dia, s.temp_c.toFixed(2), s.ur_pct.toFixed(1),\n    s.pressao_hpa.toFixed(1), s.temp_cama_c.toFixed(2), s.itu.toFixed(2),\n    s.nh3_ppm.toFixed(2), s.co2_ppm === null ? '' : Math.round(s.co2_ppm),\n    s.lux.toFixed(1), s.silo_pct === null ? '' : s.silo_pct.toFixed(1),\n    s.vazao_lmin.toFixed(2), s.agua_total_l.toFixed(2),\n    a.vent_min ? 1 : 0, a.exaustor_pwm_pct, a.nebulizacao ? 1 : 0,\n    a.aquecimento ? 1 : 0, a.iluminacao ? 1 : 0, c.estado, severidade,\n    c.fail_safe ? 1 : 0, tml ? tml.classe : '', tml ? tml.confianca.toFixed(4) : ''\n].join(',');\n\nconst headerJaEscrito = flow.get('avisense_csv_header_ok') === true;\nlet payloadCsv = csvRow;\nif (!headerJaEscrito) {\n    payloadCsv = csvHeader + '\\n' + csvRow;\n    flow.set('avisense_csv_header_ok', true);\n}\nconst msgCsv = { payload: payloadCsv };\n\n// 5. Saida 2: Pacote JSONL + instrucao SQL parametrizada (pronta para SQLite)\nconst msgJsonlSql = {\n    payload: JSON.stringify({\n        ...p,\n        severidade_edge: severidade,\n        violacoes,\n        gradiente_termico_c: Number(gradienteT.toFixed(2))\n    }),\n    topic: 'INSERT INTO telemetria (timestamp_iso, galpao, node_id, semana_lote, temp_c, ur_pct, itu, nh3_ppm, co2_ppm, silo_pct, exaustor_pwm_pct, estado, nivel_alerta, tinyml_classe, simulado) VALUES ($ts, $galpao, $node, $sem, $t, $ur, $itu, $nh3, $co2, $silo, $pwm, $est, $alerta, $tml, $sim);',\n    params: {\n        $ts: p.timestamp_iso,\n        $galpao: p.galpao,\n        $node: p.node_id,\n        $sem: p.semana_lote,\n        $t: s.temp_c,\n        $ur: s.ur_pct,\n        $itu: s.itu,\n        $nh3: s.nh3_ppm,\n        $co2: s.co2_ppm,\n        $silo: s.silo_pct,\n        $pwm: a.exaustor_pwm_pct,\n        $est: c.estado,\n        $alerta: severidade,\n        $tml: tml ? tml.classe : null,\n        $sim: p.simulado ? 1 : 0\n    }\n};\n\n// 6. Saida 3: Alerta consolidado com janela anti-spam de 5 min por no/severidade\nlet msgAlerta = null;\nif (severidade !== 'NORMAL' || violacoes.length > 0) {\n    const cacheAlertas = flow.get('avisense_antispam') || {};\n    const chave = p.node_id + ':' + severidade + ':' + (violacoes[0] || c.motivo);\n    const ultimoEnvio = cacheAlertas[chave] || 0;\n    const janelaMs = severidade === 'CRITICO' ? 120000 : 300000;\n    if ((agoraMs - ultimoEnvio) >= janelaMs) {\n        cacheAlertas[chave] = agoraMs;\n        flow.set('avisense_antispam', cacheAlertas);\n        const alertaObj = {\n            timestamp_iso: p.timestamp_iso,\n            galpao: p.galpao,\n            node_id: p.node_id,\n            zona: p.zona || 'NA',\n            simulado: Boolean(p.simulado),\n            severidade,\n            estado: c.estado,\n            motivo: c.motivo,\n            violacoes,\n            leituras: {\n                temp_c: s.temp_c,\n                ur_pct: s.ur_pct,\n                itu: s.itu,\n                nh3_ppm: s.nh3_ppm,\n                co2_ppm: s.co2_ppm,\n                silo_pct: s.silo_pct\n            },\n            tinyml: tml ? { classe: tml.classe, confianca: tml.confianca } : null,\n            mensagem: `[AviSense-OestePR][${severidade}] ${p.galpao} / ${p.node_id}: T=${s.temp_c.toFixed(1)}C UR=${s.ur_pct.toFixed(0)}% ITU=${s.itu.toFixed(1)} NH3=${s.nh3_ppm.toFixed(1)}ppm (${violacoes.join(', ') || c.motivo})`\n        };\n        const hist = flow.get('avisense_alertas_hist') || [];\n        hist.unshift(alertaObj);\n        if (hist.length > 50) hist.length = 50;\n        flow.set('avisense_alertas_hist', hist);\n        msgAlerta = {\n            topic: 'avisense/oestepr/galpao01/alertas/consolidado',\n            payload: alertaObj\n        };\n    }\n}\n\n// 7. Saida 4: Envio rate-limited (15 s) para ThingSpeak (somente se API key existir no ambiente)\nlet msgThingSpeak = null;\nconst tsKey = env.get('AVISENSE_THINGSPEAK_API_KEY') || '';\nconst ultimoTs = flow.get('avisense_ts_ultimo_ms') || 0;\nif (tsKey.length >= 8 && (agoraMs - ultimoTs) >= 16000) {\n    flow.set('avisense_ts_ultimo_ms', agoraMs);\n    const q = new URLSearchParams({\n        api_key: tsKey,\n        field1: s.temp_c.toFixed(2),\n        field2: s.ur_pct.toFixed(1),\n        field3: s.itu.toFixed(2),\n        field4: s.nh3_ppm.toFixed(2),\n        field5: String(a.exaustor_pwm_pct),\n        field6: s.co2_ppm !== null ? String(Math.round(s.co2_ppm)) : '',\n        field7: s.silo_pct !== null ? s.silo_pct.toFixed(1) : '',\n        field8: tml ? String(tml.classe_id) : ''\n    });\n    msgThingSpeak = {\n        method: 'GET',\n        url: 'https://api.thingspeak.com/update?' + q.toString(),\n        payload: ''\n    };\n}\n\nnode.status({\n    fill: severidade === 'CRITICO' ? 'red' : (severidade === 'ATENCAO' ? 'yellow' : 'green'),\n    shape: 'dot',\n    text: `${listaNos.length} nos | Tmed=${tempMedia.toFixed(1)}C | dT=${gradienteT.toFixed(1)}C`\n});\n\nreturn [msgCsv, msgJsonlSql, msgAlerta, msgThingSpeak];",
+    "outputs": 4,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 540,
+    "y": 220,
+    "wires": [
+      [
+        "avisense_file_csv"
+      ],
+      [
+        "avisense_file_jsonl"
+      ],
+      [
+        "avisense_mqtt_out_alerta",
+        "avisense_fn_alerta_log",
+        "avisense_fn_webhook_prep"
+      ],
+      [
+        "avisense_http_thingspeak"
+      ]
+    ]
+  },
+  {
+    "id": "avisense_cmt_2",
+    "type": "comment",
+    "z": "avisense_tab_main",
+    "name": "2. PERSISTENCIA LOCAL (CSV + JSONL / PRONTO PARA SQLITE)",
+    "info": "Grava em /data/historico (montado no volume ./dados_runtime). Para SQLite nativo, conecte a Saida 2 do Motor de Regras a um no node-red-node-sqlite usando msg.topic e msg.params.",
+    "x": 990,
+    "y": 140,
+    "wires": []
+  },
+  {
+    "id": "avisense_file_csv",
+    "type": "file",
+    "z": "avisense_tab_main",
+    "name": "Gravar CSV (/data/historico/telemetria_avisense.csv)",
+    "filename": "/data/historico/telemetria_avisense.csv",
+    "filenameType": "str",
+    "appendNewline": true,
+    "createDir": true,
+    "overwriteFile": "false",
+    "encoding": "utf8",
+    "x": 1000,
+    "y": 180,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "avisense_file_jsonl",
+    "type": "file",
+    "z": "avisense_tab_main",
+    "name": "Gravar JSONL (/data/historico/telemetria_avisense.jsonl)",
+    "filename": "/data/historico/telemetria_avisense.jsonl",
+    "filenameType": "str",
+    "appendNewline": true,
+    "createDir": true,
+    "overwriteFile": "false",
+    "encoding": "utf8",
+    "x": 1010,
+    "y": 230,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "avisense_mqtt_out_alerta",
+    "type": "mqtt out",
+    "z": "avisense_tab_main",
+    "name": "Publicar Alerta Consolidado",
+    "topic": "",
+    "qos": "1",
+    "retain": "false",
+    "respTopic": "",
+    "contentType": "application/json",
+    "userProps": "",
+    "correl": "",
+    "expiry": "",
+    "broker": "avisense_broker_cfg",
+    "x": 960,
+    "y": 290,
+    "wires": []
+  },
+  {
+    "id": "avisense_fn_alerta_log",
+    "type": "function",
+    "z": "avisense_tab_main",
+    "name": "Serializar Log de Alerta",
+    "func": "return { payload: JSON.stringify(msg.payload) };",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 940,
+    "y": 340,
+    "wires": [
+      [
+        "avisense_file_alertas",
+        "avisense_dbg_alertas"
+      ]
+    ]
+  },
+  {
+    "id": "avisense_file_alertas",
+    "type": "file",
+    "z": "avisense_tab_main",
+    "name": "Gravar Alertas (/data/historico/alertas_criticos.jsonl)",
+    "filename": "/data/historico/alertas_criticos.jsonl",
+    "filenameType": "str",
+    "appendNewline": true,
+    "createDir": true,
+    "overwriteFile": "false",
+    "encoding": "utf8",
+    "x": 1270,
+    "y": 330,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "avisense_dbg_alertas",
+    "type": "debug",
+    "z": "avisense_tab_main",
+    "name": "Alertas Disparados",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "payload",
+    "targetType": "msg",
+    "statusVal": "",
+    "statusType": "auto",
+    "x": 1190,
+    "y": 380,
+    "wires": []
+  },
+  {
+    "id": "avisense_fn_webhook_prep",
+    "type": "function",
+    "z": "avisense_tab_main",
+    "name": "Preparar Webhook (Telegram/Discord/HTTP)",
+    "func": "const url = env.get('AVISENSE_ALERT_WEBHOOK_URL') || '';\nif (!url || !url.startsWith('http')) {\n    return null;\n}\nreturn {\n    method: 'POST',\n    url,\n    headers: { 'Content-Type': 'application/json' },\n    payload: {\n        text: msg.payload.mensagem,\n        content: msg.payload.mensagem,\n        alerta: msg.payload\n    }\n};",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 980,
+    "y": 420,
+    "wires": [
+      [
+        "avisense_http_webhook"
+      ]
+    ]
+  },
+  {
+    "id": "avisense_http_webhook",
+    "type": "http request",
+    "z": "avisense_tab_main",
+    "name": "Enviar Alerta Webhook",
+    "method": "use",
+    "ret": "txt",
+    "paytoqs": "ignore",
+    "url": "",
+    "tls": "",
+    "persist": false,
+    "proxy": "",
+    "insecureHTTPParser": false,
+    "authType": "",
+    "senderr": false,
+    "headers": [],
+    "x": 1260,
+    "y": 420,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "avisense_http_thingspeak",
+    "type": "http request",
+    "z": "avisense_tab_main",
+    "name": "Enviar ThingSpeak (Opcional >= 15s)",
+    "method": "use",
+    "ret": "txt",
+    "paytoqs": "ignore",
+    "url": "",
+    "tls": "",
+    "persist": false,
+    "proxy": "",
+    "insecureHTTPParser": false,
+    "authType": "",
+    "senderr": false,
+    "headers": [],
+    "x": 990,
+    "y": 480,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "avisense_cmt_3",
+    "type": "comment",
+    "z": "avisense_tab_main",
+    "name": "3. SUPERVISAO DE CONECTIVIDADE (LWT + WATCHDOG 60s)",
+    "info": "Monitora mensagens LWT (online/offline) e verifica a cada 60 s se algum no parou de reportar telemetria.",
+    "x": 250,
+    "y": 360,
+    "wires": []
+  },
+  {
+    "id": "avisense_mqtt_in_lwt",
+    "type": "mqtt in",
+    "z": "avisense_tab_main",
+    "name": "MQTT Status / LWT Nos",
+    "topic": "avisense/oestepr/+/+/status",
+    "qos": "1",
+    "datatype": "utf8",
+    "broker": "avisense_broker_cfg",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "x": 140,
+    "y": 420,
+    "wires": [
+      [
+        "avisense_fn_lwt"
+      ]
+    ]
+  },
+  {
+    "id": "avisense_fn_lwt",
+    "type": "function",
+    "z": "avisense_tab_main",
+    "name": "Processar LWT de No",
+    "func": "const partes = (msg.topic || '').split('/');\nconst slugNo = partes[3] || 'desconhecido';\nconst status = String(msg.payload || '').trim().toLowerCase();\nconst lwtMap = flow.get('avisense_lwt') || {};\nlwtMap[slugNo] = { status, atualizado_iso: new Date().toISOString() };\nflow.set('avisense_lwt', lwtMap);\nif (status === 'offline') {\n    return {\n        topic: 'avisense/oestepr/galpao01/alertas/consolidado',\n        payload: {\n            timestamp_iso: new Date().toISOString(),\n            galpao: env.get('AVISENSE_GALPAO_ID') || 'GALPAO-01-MEDIANEIRA',\n            node_id: slugNo.toUpperCase(),\n            severidade: 'CRITICO',\n            estado: 'OFFLINE',\n            motivo: 'LWT_DESCONEXAO_ABRUPTA',\n            violacoes: ['LWT_DESCONEXAO_ABRUPTA'],\n            mensagem: `[AviSense-OestePR][CRITICO] No ${slugNo} reportado OFFLINE via MQTT LWT.`\n        }\n    };\n}\nreturn null;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 380,
+    "y": 420,
+    "wires": [
+      [
+        "avisense_mqtt_out_alerta",
+        "avisense_fn_alerta_log"
+      ]
+    ]
+  },
+  {
+    "id": "avisense_inj_watchdog",
+    "type": "inject",
+    "z": "avisense_tab_main",
+    "name": "Watchdog 60s",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "60",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 15,
+    "topic": "",
+    "payload": "",
+    "payloadType": "date",
+    "x": 130,
+    "y": 490,
+    "wires": [
+      [
+        "avisense_fn_watchdog"
+      ]
+    ]
+  },
+  {
+    "id": "avisense_fn_watchdog",
+    "type": "function",
+    "z": "avisense_tab_main",
+    "name": "Detectar Nos Silenciosos (>60s)",
+    "func": "const nos = flow.get('avisense_nos') || {};\nconst agora = Date.now();\nconst alertas = [];\nfor (const [nodeId, dados] of Object.entries(nos)) {\n    const atrasoS = Math.round((agora - (dados.recebido_ms || 0)) / 1000);\n    if (atrasoS > 60 && dados.status_rede !== 'offline') {\n        dados.status_rede = 'offline';\n        alertas.push({\n            topic: 'avisense/oestepr/galpao01/alertas/consolidado',\n            payload: {\n                timestamp_iso: new Date().toISOString(),\n                galpao: dados.galpao,\n                node_id: nodeId,\n                severidade: 'CRITICO',\n                estado: 'OFFLINE',\n                motivo: 'TIMEOUT_TELEMETRIA_60S',\n                violacoes: ['TIMEOUT_TELEMETRIA_' + atrasoS + 'S'],\n                mensagem: `[AviSense-OestePR][CRITICO] No ${nodeId} sem telemetria ha ${atrasoS}s (verificar energia/Wi-Fi/ESP-NOW).`\n            }\n        });\n    }\n}\nflow.set('avisense_nos', nos);\nif (alertas.length === 0) return null;\nreturn [alertas];",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 390,
+    "y": 490,
+    "wires": [
+      [
+        "avisense_mqtt_out_alerta",
+        "avisense_fn_alerta_log"
+      ]
+    ]
+  },
+  {
+    "id": "avisense_cmt_4",
+    "type": "comment",
+    "z": "avisense_tab_main",
+    "name": "4. API HTTP LOCAL (/api/avisense/estado e /api/avisense/alertas)",
+    "info": "Endpoints JSON leves para consulta pelo Dashboard Web local, Grafana ou healthcheck do Docker.",
+    "x": 270,
+    "y": 580,
+    "wires": []
+  },
+  {
+    "id": "avisense_http_in_estado",
+    "type": "http in",
+    "z": "avisense_tab_main",
+    "name": "GET /api/avisense/estado",
+    "url": "/api/avisense/estado",
+    "method": "get",
+    "upload": false,
+    "swaggerDoc": "",
+    "x": 150,
+    "y": 640,
+    "wires": [
+      [
+        "avisense_fn_api_estado"
+      ]
+    ]
+  },
+  {
+    "id": "avisense_fn_api_estado",
+    "type": "function",
+    "z": "avisense_tab_main",
+    "name": "Montar JSON Estado Galpao",
+    "func": "msg.headers = { 'Content-Type': 'application/json', 'Access-Control-Allow-Origin': '*' };\nmsg.payload = {\n    servico: 'avisense-oestepr-edge',\n    timestamp_iso: new Date().toISOString(),\n    resumo: flow.get('avisense_resumo_galpao') || null,\n    nos: flow.get('avisense_nos') || {},\n    lwt: flow.get('avisense_lwt') || {}\n};\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 420,
+    "y": 640,
+    "wires": [
+      [
+        "avisense_http_out_estado"
+      ]
+    ]
+  },
+  {
+    "id": "avisense_http_out_estado",
+    "type": "http response",
+    "z": "avisense_tab_main",
+    "name": "200 JSON Estado",
+    "statusCode": "200",
+    "headers": {},
+    "x": 670,
+    "y": 640,
+    "wires": []
+  },
+  {
+    "id": "avisense_http_in_alertas",
+    "type": "http in",
+    "z": "avisense_tab_main",
+    "name": "GET /api/avisense/alertas",
+    "url": "/api/avisense/alertas",
+    "method": "get",
+    "upload": false,
+    "swaggerDoc": "",
+    "x": 150,
+    "y": 700,
+    "wires": [
+      [
+        "avisense_fn_api_alertas"
+      ]
+    ]
+  },
+  {
+    "id": "avisense_fn_api_alertas",
+    "type": "function",
+    "z": "avisense_tab_main",
+    "name": "Montar JSON Ultimos Alertas",
+    "func": "msg.headers = { 'Content-Type': 'application/json', 'Access-Control-Allow-Origin': '*' };\nconst hist = flow.get('avisense_alertas_hist') || [];\nmsg.payload = {\n    servico: 'avisense-oestepr-edge',\n    total: hist.length,\n    alertas: hist\n};\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 420,
+    "y": 700,
+    "wires": [
+      [
+        "avisense_http_out_alertas"
+      ]
+    ]
+  },
+  {
+    "id": "avisense_http_out_alertas",
+    "type": "http response",
+    "z": "avisense_tab_main",
+    "name": "200 JSON Alertas",
+    "statusCode": "200",
+    "headers": {},
+    "x": 670,
+    "y": 700,
+    "wires": []
+  }
+]

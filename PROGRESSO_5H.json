@@ -6,8 +6,8 @@
   "duracao_total_horas": 7.5,
   "intervalo_minutos": 30,
   "total_ciclos": 15,
-  "ciclo_atual": 12,
-  "proximo_ciclo": 13,
+  "ciclo_atual": 13,
+  "proximo_ciclo": 14,
   "concluido": false,
   "ciclos": [
     {
@@ -186,14 +186,17 @@
       "numero": 13,
       "titulo": "Infraestrutura IoT Pronta para Implantação (MQTT, Node-RED, Esquema JSON e Simulador)",
       "branch": "ciclo-13-infraestrutura-iot-mqtt-nodered",
-      "status": "pendente",
-      "pr": null,
+      "status": "concluido",
+      "pr": 14,
       "entregas": [
         "docs/13-infraestrutura-iot-mqtt-nodered.md",
         "iot/docker-compose.yml",
+        "iot/mosquitto/config/mosquitto.conf",
         "iot/nodered-flow-avisense.json",
         "iot/schema-telemetria.json",
-        "iot/simulador_nos_mqtt.py"
+        "iot/simulador_nos_mqtt.py",
+        "README.md",
+        "PROGRESSO_5H.json"
       ]
     },
     {
