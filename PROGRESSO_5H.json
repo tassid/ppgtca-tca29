@@ -3,9 +3,9 @@
   "repositorio": "tassid/ppgtca-tca29",
   "disciplina": "TCA29 - Métodos Analíticos Instrumentais e Sensores Aplicados ao Monitoramento Agroambiental (PPGTCA / UTFPR Medianeira)",
   "inicio_iso": "2026-12-11T19:26:29-03:00",
-  "duracao_total_horas": 5,
+  "duracao_total_horas": 7.5,
   "intervalo_minutos": 30,
-  "total_ciclos": 10,
+  "total_ciclos": 15,
   "ciclo_atual": 6,
   "proximo_ciclo": 7,
   "concluido": false,
@@ -134,11 +134,79 @@
     },
     {
       "numero": 10,
-      "titulo": "Consolidação Final, Roteiro da Apresentação TCA29 e Revisão Geral",
+      "titulo": "Consolidação Fase 1 e Roteiro da Apresentação TCA29",
       "branch": "ciclo-10-consolidacao-apresentacao",
       "status": "pendente",
       "pr": null,
       "entregas": [
+        "docs/apresentacao-tca29.md",
+        "README.md",
+        "PROGRESSO_5H.json"
+      ]
+    },
+    {
+      "numero": 11,
+      "titulo": "TinyML Embarcado e Classificação de Conforto Ambiental (MLP 4-8-3 Python + C++)",
+      "branch": "ciclo-11-tinyml-classificacao-embarcada",
+      "status": "pendente",
+      "pr": null,
+      "entregas": [
+        "docs/11-tinyml-classificacao-embarcada.md",
+        "tinyml/treinar_modelo_tinyml.py",
+        "tinyml/metricas_tinyml_exemplo.json",
+        "tinyml/graficos/matriz-confusao-tinyml.svg",
+        "firmware/avisense_oestepr/modelo_tinyml.h"
+      ]
+    },
+    {
+      "numero": 12,
+      "titulo": "Simulação Dinâmica de Lote Completo (42 Dias) — AC vs. ANC e Impacto Energético/Hídrico",
+      "branch": "ciclo-12-simulacao-lote-42-dias",
+      "status": "pendente",
+      "pr": null,
+      "entregas": [
+        "docs/12-simulacao-lote-42-dias.md",
+        "simulacao/simular_lote_42dias.py",
+        "simulacao/resultados_lote_42d_exemplo.csv",
+        "simulacao/resumo_simulacao_exemplo.json",
+        "simulacao/graficos/comparativo-ac-vs-anc-42d.svg"
+      ]
+    },
+    {
+      "numero": 13,
+      "titulo": "Infraestrutura IoT Pronta para Implantação (MQTT, Node-RED, Esquema JSON e Simulador)",
+      "branch": "ciclo-13-infraestrutura-iot-mqtt-nodered",
+      "status": "pendente",
+      "pr": null,
+      "entregas": [
+        "docs/13-infraestrutura-iot-mqtt-nodered.md",
+        "iot/docker-compose.yml",
+        "iot/nodered-flow-avisense.json",
+        "iot/schema-telemetria.json",
+        "iot/simulador_nos_mqtt.py"
+      ]
+    },
+    {
+      "numero": 14,
+      "titulo": "Projeto de Campo: Enclosure IP65, Proteção de Sensores e Planta Baixa de Galpão (100 m x 12 m)",
+      "branch": "ciclo-14-instalacao-campo-enclosure-planta",
+      "status": "pendente",
+      "pr": null,
+      "entregas": [
+        "docs/14-instalacao-campo-enclosure-posicionamento.md",
+        "circuitos/05-planta-baixa-posicionamento-galpao.svg"
+      ]
+    },
+    {
+      "numero": 15,
+      "titulo": "Dashboard IoT v2.0, Artigo Técnico-Científico PPGTCA (ABNT) e Encerramento Definitivo",
+      "branch": "ciclo-15-dashboard-v2-artigo-final",
+      "status": "pendente",
+      "pr": null,
+      "entregas": [
+        "docs/15-artigo-tecnico-ppgtca.md",
+        "docs/index.html",
+        "docs/app.js",
         "docs/apresentacao-tca29.md",
         "README.md",
         "PROGRESSO_5H.json"

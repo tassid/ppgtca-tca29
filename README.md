@@ -15,9 +15,9 @@ O diferencial deste projeto frente a protótipos genéricos é unir, de forma do
 1. **Sensores de baixo custo** devidamente catalogados (princípio físico, faixa, precisão, resolução ADC, custo e limitações);
 2. **Circuitos elétricos desenhados** (diagramas vetoriais SVG pino a pino, condicionamento de sinal, proteção e acionamento de atuadores);
 3. **Metodologia de calibração e compensação instrumental** (curvas de calibração, regressão linear, $R^2$, compensação de temperatura/umidade e validação em campo);
-4. **Controle automático em malha fechada** (ventilação mínima, exaustão gradual PWM, nebulização e fotoperíodo por semana de vida da ave);
-5. **Monitoramento IoT e Dashboard Web interativo** (`docs/index.html`) com telemetria em tempo real, cálculo do ITU e alertas;
-6. **Estudo de implantação no Oeste do Paraná** (municípios prioritários, clima Cfa, cooperativas e viabilidade financeira).
+4. **Controle automático em malha fechada + TinyML** (ventilação mínima, exaustão gradual PWM, nebulização, fotoperíodo por semana de vida e classificador neural 4–8–3 embarcado);
+5. **Monitoramento IoT, infraestrutura MQTT/Node-RED e Dashboard Web interativo** (`docs/index.html`) com telemetria em tempo real, cálculo do ITU, simulação de 42 dias e alertas;
+6. **Estudo de implantação no Oeste do Paraná e engenharia de campo** (municípios prioritários, clima Cfa, cooperativas, planta baixa de galpão 100 m × 12 m, enclosure IP65 e viabilidade financeira).
 
 ---
 
@@ -25,7 +25,7 @@ O diferencial deste projeto frente a protótipos genéricos é unir, de forma do
 
 ```mermaid
 flowchart LR
-    S["1. Sensoriamento (BME280, MQ-135/137, MH-Z19B, BH1750, HX711, HC-SR04, YF-S201)"] --> C["2. Processamento e Controle (ESP32: ADC/I2C, Filtro, Compensação T/UR, Histerese/PWM)"]
+    S["1. Sensoriamento (BME280, MQ-135/137, MH-Z19B, BH1750, HX711, HC-SR04, YF-S201)"] --> C["2. Processamento e Controle (ESP32: ADC/I2C, Filtro, Compensação T/UR, TinyML, Histerese/PWM)"]
     C --> A["3. Atuadores de Galpão (Relés, Ventilação Mínima, Exaustores PWM, Nebulização, Luz)"]
     C --> N["4. Comunicação Rural (ESP-NOW / Wi-Fi / LoRa / MQTT)"]
     N --> D["5. Nuvem, Análise e Dashboard IoT (ThingSpeak / Node-RED / Dashboard Web + Calibração Python)"]
@@ -40,22 +40,29 @@ flowchart LR
 | [`docs/01-arquitetura-e-escopo.md`](docs/01-arquitetura-e-escopo.md) | Escopo completo, alinhamento com o PPGTCA/TCA29, arquitetura em 5 camadas e 11 referências catalogadas |
 | [`docs/02-catalogo-sensores.md`](docs/02-catalogo-sensores.md) | Catálogo técnico detalhado de 10 famílias de sensores de baixo custo, princípios físicos, limites, posicionamento no galpão e matriz comparativa |
 | [`docs/03-circuitos-e-implementacao.md`](docs/03-circuitos-e-implementacao.md) | Guia de engenharia elétrica pino a pino, condicionamento $5\text{ V}\to 3{,}3\text{ V}$, proteção EMI/Snubber/Flyback, isolamento `JD-VCC` e roteiro de montagem |
-| [`circuitos/`](circuitos/) | **4 esquemas elétricos vetoriais em SVG:** nó de ambiência, módulo de atuadores (relés + MOSFET PWM/VFD), nó silo/água/balança e topologia rural `ESP-NOW`/`LoRa 915 MHz` |
+| [`circuitos/`](circuitos/) | Esquemas elétricos vetoriais em SVG: nó de ambiência, módulo de atuadores (relés + MOSFET PWM/VFD), nó silo/água/balança, topologia rural `ESP-NOW`/`LoRa 915 MHz` e *(Ciclo 14)* planta baixa do galpão 100 m × 12 m |
 | [`docs/04-custos-bom-viabilidade.md`](docs/04-custos-bom-viabilidade.md) | Levantamento de custos (BOM em 3 níveis), OPEX/TCO por ave, comparativo com controladores comerciais e análise VPL/TIR/*payback* (base Embrapa CIAS PR) |
 | [`dados/bom_custos.csv`](dados/bom_custos.csv) | Planilha estruturada com 51 itens cotados no mercado brasileiro (mínimo, médio e máximo) nos 3 níveis de implantação |
 | [`docs/05-metodologia-calibracao-validacao.md`](docs/05-metodologia-calibracao-validacao.md) | Metodologia completa de calibração (ASTM E104, MQO linear/multivariado, compensação $T$/$UR$ no `MQ-135`, $v_{\text{som}}(T)$ no `HC-SR04`, gravimetria e protocolo AC vs. ANC) |
 | [`calibracao/`](calibracao/) | Pipeline Python sem dependências externas ([`calibracao_sensores.py`](calibracao/calibracao_sensores.py)), CSV de bancada sintético rotulado, relatório JSON e **4 gráficos SVG** em `calibracao/graficos/` |
 | [`docs/06-regioes-oeste-parana.md`](docs/06-regioes-oeste-parana.md) | Estudo territorial, climático (Köppen *Cfa*) e cooperativo (Lar, C.Vale, Copacol, Frimesa, Coopavel, Copagril, BRF) dos 11 municípios prioritários do Oeste do PR + matriz multicritério em 3 ondas |
 | [`docs/img/mapa-oeste-parana-avicultura.svg`](docs/img/mapa-oeste-parana-avicultura.svg) | Mapa esquemático vetorial georreferenciado da Mesorregião Oeste Paranaense (50 municípios, 3 microrregiões, BR-277/BR-163 e ondas piloto a partir da UTFPR Medianeira) |
-| [`docs/index.html`](docs/index.html) | Dashboard IoT interativo de monitoramento avícola (compatível com GitHub Pages) |
-| `firmware/` | *(Ciclo 7)* Código ESP32 modular (I2C/ADC/PWM/ESP-NOW/MQTT) + `diagram.json` Wokwi |
+| [`docs/index.html`](docs/index.html) | Dashboard IoT interativo de monitoramento avícola (compatível com GitHub Pages; evoluído nos Ciclos 8 e 15) |
+| `firmware/` | *(Ciclos 7 e 11)* Código ESP32 modular (I2C/ADC/PWM/ESP-NOW/MQTT + header TinyML) + `diagram.json` Wokwi |
 | `docs/09-analise-critica-limitacoes.md` | *(Ciclo 9)* Matriz FMEA de falhas em campo, limitações analíticas, manutenção e segurança IoT |
-| `docs/apresentacao-tca29.md` | *(Ciclo 10)* Roteiro completo da apresentação para a disciplina TCA29 |
-| [`ROADMAP_5H.md`](ROADMAP_5H.md) / [`PROGRESSO_5H.json`](PROGRESSO_5H.json) | Controle dos 10 ciclos de execução (5h totais, 30 min por ciclo) |
+| `docs/apresentacao-tca29.md` | *(Ciclos 10 e 15)* Roteiro completo da apresentação para a disciplina TCA29 |
+| `tinyml/` / `docs/11-tinyml-classificacao-embarcada.md` | *(Ciclo 11)* Pipeline TinyML MLP 4–8–3, matriz de confusão SVG e pesos C++ para ESP32 |
+| `simulacao/` / `docs/12-simulacao-lote-42-dias.md` | *(Ciclo 12)* Simulador de lote completo (42 dias) comparando AC vs. ANC + consumo elétrico/hídrico |
+| `iot/` / `docs/13-infraestrutura-iot-mqtt-nodered.md` | *(Ciclo 13)* Stack Docker (Mosquitto MQTT + Node-RED), fluxo JSON, contrato de telemetria e simulador de nós |
+| `docs/14-instalacao-campo-enclosure-posicionamento.md` | *(Ciclo 14)* Engenharia mecânica/elétrica de campo (IP65, filtro PTFE, DPS, vazio sanitário e planta baixa 100 m × 12 m) |
+| `docs/15-artigo-tecnico-ppgtca.md` | *(Ciclo 15)* Artigo técnico-científico consolidado em formato acadêmico PPGTCA/ABNT |
+| [`ROADMAP_5H.md`](ROADMAP_5H.md) / [`PROGRESSO_5H.json`](PROGRESSO_5H.json) | Controle dos 15 ciclos de execução (7h30 totais, 30 min por ciclo) |
 
 ---
 
-## 4. Acompanhamento da Execução Contínua (5 horas — 10 Ciclos de 30 min)
+## 4. Acompanhamento da Execução Contínua (7h30 — 15 Ciclos de 30 min)
+
+### Fase 1 — Núcleo Técnico (Ciclos 01 a 10)
 
 | Ciclo | Módulo / Entregável | Status | Pull Request |
 | :---: | :--- | :---: | :---: |
@@ -68,7 +75,17 @@ flowchart LR
 | **07** | Firmware ESP32 Completo + Controle Malha Fechada + Simulação Wokwi | Pendente | — |
 | **08** | Dashboard IoT Interativo Completo (Séries 24h, ITU, Atuadores, Alertas e Calibração) | Pendente | — |
 | **09** | Análise Crítica, Limitações, FMEA de Campo e Plano de Manutenção | Pendente | — |
-| **10** | Consolidação Final, Roteiro da Apresentação TCA29 e Revisão Geral | Pendente | — |
+| **10** | Consolidação Fase 1 e Roteiro da Apresentação TCA29 | Pendente | — |
+
+### Fase 2 — 5 Rodadas Extras de Aprofundamento (Ciclos 11 a 15)
+
+| Ciclo | Módulo / Entregável | Status | Pull Request |
+| :---: | :--- | :---: | :---: |
+| **11** | TinyML Embarcado e Classificação de Conforto Ambiental (MLP 4–8–3 Python + C++) | Pendente | — |
+| **12** | Simulação Dinâmica de Lote Completo (42 Dias) — AC vs. ANC e Energia/Água | Pendente | — |
+| **13** | Infraestrutura IoT Pronta para Implantação (MQTT, Node-RED, Schema e Simulador) | Pendente | — |
+| **14** | Projeto de Campo: Enclosure IP65, Proteção de Sensores e Planta Baixa 100 m × 12 m | Pendente | — |
+| **15** | Dashboard IoT v2.0, Artigo Técnico-Científico PPGTCA (ABNT) e Encerramento Final | Pendente | — |
 
 ---
 
