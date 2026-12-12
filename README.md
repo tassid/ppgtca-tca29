@@ -45,8 +45,9 @@ flowchart LR
 | [`dados/bom_custos.csv`](dados/bom_custos.csv) | Planilha estruturada com 51 itens cotados no mercado brasileiro (mínimo, médio e máximo) nos 3 níveis de implantação |
 | [`docs/05-metodologia-calibracao-validacao.md`](docs/05-metodologia-calibracao-validacao.md) | Metodologia completa de calibração (ASTM E104, MQO linear/multivariado, compensação $T$/$UR$ no `MQ-135`, $v_{\text{som}}(T)$ no `HC-SR04`, gravimetria e protocolo AC vs. ANC) |
 | [`calibracao/`](calibracao/) | Pipeline Python sem dependências externas ([`calibracao_sensores.py`](calibracao/calibracao_sensores.py)), CSV de bancada sintético rotulado, relatório JSON e **4 gráficos SVG** em `calibracao/graficos/` |
+| [`docs/06-regioes-oeste-parana.md`](docs/06-regioes-oeste-parana.md) | Estudo territorial, climático (Köppen *Cfa*) e cooperativo (Lar, C.Vale, Copacol, Frimesa, Coopavel, Copagril, BRF) dos 11 municípios prioritários do Oeste do PR + matriz multicritério em 3 ondas |
+| [`docs/img/mapa-oeste-parana-avicultura.svg`](docs/img/mapa-oeste-parana-avicultura.svg) | Mapa esquemático vetorial georreferenciado da Mesorregião Oeste Paranaense (50 municípios, 3 microrregiões, BR-277/BR-163 e ondas piloto a partir da UTFPR Medianeira) |
 | [`docs/index.html`](docs/index.html) | Dashboard IoT interativo de monitoramento avícola (compatível com GitHub Pages) |
-| `docs/06-regioes-oeste-parana.md` | *(Ciclo 6)* Estudo geográfico, climático e agroindustrial de implantação no Oeste do PR |
 | `firmware/` | *(Ciclo 7)* Código ESP32 modular (I2C/ADC/PWM/ESP-NOW/MQTT) + `diagram.json` Wokwi |
 | `docs/09-analise-critica-limitacoes.md` | *(Ciclo 9)* Matriz FMEA de falhas em campo, limitações analíticas, manutenção e segurança IoT |
 | `docs/apresentacao-tca29.md` | *(Ciclo 10)* Roteiro completo da apresentação para a disciplina TCA29 |
@@ -63,7 +64,7 @@ flowchart LR
 | **03** | Esquemas Elétricos e Circuitos Desenhados em SVG (Pino a Pino + EMI) | Concluído | [#3](https://github.com/tassid/ppgtca-tca29/pull/3) |
 | **04** | Levantamento de Custos (BOM em 3 Tiers) e Análise de Viabilidade/Payback | Concluído | [#4](https://github.com/tassid/ppgtca-tca29/pull/4) |
 | **05** | Metodologia de Calibração, Compensação T/UR, Scripts Python e Validação | Concluído | [#5](https://github.com/tassid/ppgtca-tca29/pull/5) |
-| **06** | Estudo de Implantação no Oeste do Paraná (Municípios, Clima e Cooperativas) | Pendente | — |
+| **06** | Estudo de Implantação no Oeste do Paraná (Municípios, Clima e Cooperativas) | Concluído | [#6](https://github.com/tassid/ppgtca-tca29/pull/6) |
 | **07** | Firmware ESP32 Completo + Controle Malha Fechada + Simulação Wokwi | Pendente | — |
 | **08** | Dashboard IoT Interativo Completo (Séries 24h, ITU, Atuadores, Alertas e Calibração) | Pendente | — |
 | **09** | Análise Crítica, Limitações, FMEA de Campo e Plano de Manutenção | Pendente | — |
