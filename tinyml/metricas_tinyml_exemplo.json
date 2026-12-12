@@ -1,0 +1,613 @@
+{
+  "aviso_dados": "DADOS SINTETICOS DE EXEMPLO — gerados matematicamente a partir dos set-points zootecnicos (1a a 6a semana), perfil climatico Koppen Cfa do Oeste PR e ruidos instrumentais calibrados no Ciclo 05. Nao substitui validacao em aviario comercial real.",
+  "gerado_em_iso": "2026-12-12T01:36:00-03:00",
+  "seed": 20260429,
+  "arquitetura": {
+    "tipo": "MLP 4-8-3",
+    "referencia_inspiracao": "Avi-Sense ViewFarm (Trujillo, USP/FZEA, 2024)",
+    "entradas": [
+      {
+        "indice": 0,
+        "nome": "delta_t_c",
+        "descricao": "Desvio termico dT = T_medida - T_alvo(semana) [C]"
+      },
+      {
+        "indice": 1,
+        "nome": "ur_pct",
+        "descricao": "Umidade relativa calibrada UR [%]"
+      },
+      {
+        "indice": 2,
+        "nome": "nh3_ppm",
+        "descricao": "Concentracao de amonia compensada NH3 [ppm]"
+      },
+      {
+        "indice": 3,
+        "nome": "co2_ppm",
+        "descricao": "Concentracao de dioxido de carbono CO2 [ppm]"
+      }
+    ],
+    "camada_oculta": {
+      "neuronios": 8,
+      "ativacao": "ReLU"
+    },
+    "camada_saida": {
+      "neuronios": 3,
+      "ativacao": "Softmax",
+      "classes": [
+        "Confortavel",
+        "Alerta Baixo",
+        "Alerta Critico"
+      ]
+    },
+    "parametros_treinaveis": 67,
+    "bytes_pesos_float32": 268,
+    "bytes_constantes_totais_flash": 324,
+    "operacoes_mac_por_inferencia": 56,
+    "flops_aprox_por_inferencia": 130,
+    "latencia_estimada_esp32_240mhz_us": "12 a 25"
+  },
+  "dataset_sintetico": {
+    "total_amostras": 3600,
+    "amostras_treino": 2880,
+    "amostras_validacao": 720,
+    "divisao": "80% treino / 20% validacao (estratificada por semana e classe)",
+    "ruido_instrumental_injetado": {
+      "temp_c": 0.28,
+      "ur_pct": 1.8,
+      "nh3_ppm": 1.35,
+      "co2_ppm": 65.0
+    },
+    "padronizacao_zscore_treino": {
+      "medias": [
+        0.095303,
+        63.459837,
+        12.046936,
+        1747.931207
+      ],
+      "desvios_padrao": [
+        2.519722,
+        13.42859,
+        7.998179,
+        811.34168
+      ]
+    }
+  },
+  "treinamento": {
+    "otimizador": "Adam (beta1=0.9, beta2=0.999, L2=1e-4, cosine annealing)",
+    "epocas_totais": 200,
+    "melhor_epoca_checkpoint": 65,
+    "batch_size": 64,
+    "lr_inicial": 0.018,
+    "lr_final": 0.002
+  },
+  "metricas_treino": {
+    "total_amostras": 2880,
+    "acertos": 2751,
+    "acuracia": 0.9552,
+    "macro_precision": 0.9555,
+    "macro_recall": 0.9552,
+    "macro_f1": 0.9551,
+    "weighted_f1": 0.9551,
+    "erros_graves_conf_vs_crit": 0,
+    "taxa_erros_graves": 0.0,
+    "por_classe": {
+      "Confortavel": {
+        "classe_id": 0,
+        "suporte": 960,
+        "precision": 0.9246,
+        "recall": 0.9583,
+        "f1_score": 0.9412
+      },
+      "Alerta Baixo": {
+        "classe_id": 1,
+        "suporte": 960,
+        "precision": 0.9502,
+        "recall": 0.9135,
+        "f1_score": 0.9315
+      },
+      "Alerta Critico": {
+        "classe_id": 2,
+        "suporte": 960,
+        "precision": 0.9917,
+        "recall": 0.9938,
+        "f1_score": 0.9927
+      }
+    },
+    "matriz_confusao": [
+      [
+        920,
+        40,
+        0
+      ],
+      [
+        75,
+        877,
+        8
+      ],
+      [
+        0,
+        6,
+        954
+      ]
+    ],
+    "loss_cross_entropy": 0.1121
+  },
+  "metricas_validacao": {
+    "total_amostras": 720,
+    "acertos": 683,
+    "acuracia": 0.9486,
+    "macro_precision": 0.9489,
+    "macro_recall": 0.9486,
+    "macro_f1": 0.9487,
+    "weighted_f1": 0.9487,
+    "erros_graves_conf_vs_crit": 0,
+    "taxa_erros_graves": 0.0,
+    "por_classe": {
+      "Confortavel": {
+        "classe_id": 0,
+        "suporte": 240,
+        "precision": 0.9262,
+        "recall": 0.9417,
+        "f1_score": 0.9339
+      },
+      "Alerta Baixo": {
+        "classe_id": 1,
+        "suporte": 240,
+        "precision": 0.9247,
+        "recall": 0.9208,
+        "f1_score": 0.9228
+      },
+      "Alerta Critico": {
+        "classe_id": 2,
+        "suporte": 240,
+        "precision": 0.9958,
+        "recall": 0.9833,
+        "f1_score": 0.9895
+      }
+    },
+    "matriz_confusao": [
+      [
+        226,
+        14,
+        0
+      ],
+      [
+        18,
+        221,
+        1
+      ],
+      [
+        0,
+        4,
+        236
+      ]
+    ],
+    "loss_cross_entropy": 0.1385
+  },
+  "acuracia_validacao_por_semana": {
+    "semana_1": {
+      "n": 120,
+      "acertos": 115,
+      "acuracia": 0.9583
+    },
+    "semana_2": {
+      "n": 120,
+      "acertos": 114,
+      "acuracia": 0.95
+    },
+    "semana_3": {
+      "n": 120,
+      "acertos": 113,
+      "acuracia": 0.9417
+    },
+    "semana_4": {
+      "n": 120,
+      "acertos": 115,
+      "acuracia": 0.9583
+    },
+    "semana_5": {
+      "n": 120,
+      "acertos": 113,
+      "acuracia": 0.9417
+    },
+    "semana_6": {
+      "n": 120,
+      "acertos": 113,
+      "acuracia": 0.9417
+    }
+  },
+  "comparativo_quantizacao_int8": {
+    "acuracia_validacao_int8_simulada": 0.9486,
+    "escala_W1": 0.033219,
+    "escala_W2": 0.043085,
+    "economia_flash_bytes_pesos": 168
+  },
+  "casos_referencia_paridade_cpp": [
+    {
+      "descricao": "Conforto tipico 4a semana",
+      "semana": 4,
+      "temp_c": 24.1,
+      "delta_t_c": 0.1,
+      "ur_pct": 62.0,
+      "nh3_ppm": 6.5,
+      "co2_ppm": 1050.0,
+      "classe_predita": 0,
+      "nome_predito": "Confortavel",
+      "probs": [
+        0.999781,
+        0.000219,
+        0.0
+      ]
+    },
+    {
+      "descricao": "Conforto tipico 1a semana (pintinhos)",
+      "semana": 1,
+      "temp_c": 32.2,
+      "delta_t_c": 0.2,
+      "ur_pct": 60.0,
+      "nh3_ppm": 5.0,
+      "co2_ppm": 1100.0,
+      "classe_predita": 0,
+      "nome_predito": "Confortavel",
+      "probs": [
+        0.999621,
+        0.000379,
+        0.0
+      ]
+    },
+    {
+      "descricao": "Alerta baixo por calor moderado (5a sem)",
+      "semana": 5,
+      "temp_c": 24.8,
+      "delta_t_c": 2.8,
+      "ur_pct": 61.0,
+      "nh3_ppm": 8.5,
+      "co2_ppm": 1200.0,
+      "classe_predita": 1,
+      "nome_predito": "Alerta Baixo",
+      "probs": [
+        0.012194,
+        0.987145,
+        0.00066
+      ]
+    },
+    {
+      "descricao": "Alerta baixo por amonia moderada (3a sem)",
+      "semana": 3,
+      "temp_c": 26.4,
+      "delta_t_c": -0.1,
+      "ur_pct": 64.0,
+      "nh3_ppm": 16.5,
+      "co2_ppm": 1450.0,
+      "classe_predita": 1,
+      "nome_predito": "Alerta Baixo",
+      "probs": [
+        0.108487,
+        0.891513,
+        0.0
+      ]
+    },
+    {
+      "descricao": "Alerta critico: onda de calor umida Oeste PR (6a sem)",
+      "semana": 6,
+      "temp_c": 25.6,
+      "delta_t_c": 5.1,
+      "ur_pct": 82.0,
+      "nh3_ppm": 14.0,
+      "co2_ppm": 1600.0,
+      "classe_predita": 2,
+      "nome_predito": "Alerta Critico",
+      "probs": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "descricao": "Alerta critico: emergencia NH3 + CO2 madrugada fria (2a sem)",
+      "semana": 2,
+      "temp_c": 25.0,
+      "delta_t_c": -4.0,
+      "ur_pct": 81.0,
+      "nh3_ppm": 24.5,
+      "co2_ppm": 3350.0,
+      "classe_predita": 2,
+      "nome_predito": "Alerta Critico",
+      "probs": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  ],
+  "historico_treinamento": [
+    {
+      "epoca": 1,
+      "acc_treino": 0.7573,
+      "loss_treino": 0.5791,
+      "acc_val": 0.7528,
+      "loss_val": 0.5992
+    },
+    {
+      "epoca": 5,
+      "acc_treino": 0.9066,
+      "loss_treino": 0.2537,
+      "acc_val": 0.8931,
+      "loss_val": 0.275
+    },
+    {
+      "epoca": 10,
+      "acc_treino": 0.9292,
+      "loss_treino": 0.1886,
+      "acc_val": 0.9153,
+      "loss_val": 0.2053
+    },
+    {
+      "epoca": 15,
+      "acc_treino": 0.9375,
+      "loss_treino": 0.1622,
+      "acc_val": 0.925,
+      "loss_val": 0.1832
+    },
+    {
+      "epoca": 20,
+      "acc_treino": 0.9455,
+      "loss_treino": 0.1403,
+      "acc_val": 0.9264,
+      "loss_val": 0.1639
+    },
+    {
+      "epoca": 25,
+      "acc_treino": 0.9486,
+      "loss_treino": 0.1308,
+      "acc_val": 0.9306,
+      "loss_val": 0.1593
+    },
+    {
+      "epoca": 30,
+      "acc_treino": 0.9472,
+      "loss_treino": 0.1309,
+      "acc_val": 0.9333,
+      "loss_val": 0.1586
+    },
+    {
+      "epoca": 35,
+      "acc_treino": 0.9503,
+      "loss_treino": 0.1193,
+      "acc_val": 0.9431,
+      "loss_val": 0.145
+    },
+    {
+      "epoca": 40,
+      "acc_treino": 0.951,
+      "loss_treino": 0.1185,
+      "acc_val": 0.9389,
+      "loss_val": 0.1459
+    },
+    {
+      "epoca": 45,
+      "acc_treino": 0.9497,
+      "loss_treino": 0.1198,
+      "acc_val": 0.9333,
+      "loss_val": 0.1578
+    },
+    {
+      "epoca": 50,
+      "acc_treino": 0.9538,
+      "loss_treino": 0.1133,
+      "acc_val": 0.9444,
+      "loss_val": 0.1437
+    },
+    {
+      "epoca": 55,
+      "acc_treino": 0.9549,
+      "loss_treino": 0.1145,
+      "acc_val": 0.9472,
+      "loss_val": 0.1407
+    },
+    {
+      "epoca": 60,
+      "acc_treino": 0.9535,
+      "loss_treino": 0.1147,
+      "acc_val": 0.9389,
+      "loss_val": 0.1511
+    },
+    {
+      "epoca": 65,
+      "acc_treino": 0.9552,
+      "loss_treino": 0.1121,
+      "acc_val": 0.9486,
+      "loss_val": 0.1385
+    },
+    {
+      "epoca": 70,
+      "acc_treino": 0.9528,
+      "loss_treino": 0.1112,
+      "acc_val": 0.9417,
+      "loss_val": 0.147
+    },
+    {
+      "epoca": 75,
+      "acc_treino": 0.9521,
+      "loss_treino": 0.111,
+      "acc_val": 0.9417,
+      "loss_val": 0.148
+    },
+    {
+      "epoca": 80,
+      "acc_treino": 0.9542,
+      "loss_treino": 0.1104,
+      "acc_val": 0.9472,
+      "loss_val": 0.1425
+    },
+    {
+      "epoca": 85,
+      "acc_treino": 0.9549,
+      "loss_treino": 0.1102,
+      "acc_val": 0.9444,
+      "loss_val": 0.1438
+    },
+    {
+      "epoca": 90,
+      "acc_treino": 0.9542,
+      "loss_treino": 0.11,
+      "acc_val": 0.9417,
+      "loss_val": 0.1458
+    },
+    {
+      "epoca": 95,
+      "acc_treino": 0.9545,
+      "loss_treino": 0.1098,
+      "acc_val": 0.9431,
+      "loss_val": 0.1489
+    },
+    {
+      "epoca": 100,
+      "acc_treino": 0.9542,
+      "loss_treino": 0.1088,
+      "acc_val": 0.9417,
+      "loss_val": 0.148
+    },
+    {
+      "epoca": 105,
+      "acc_treino": 0.9556,
+      "loss_treino": 0.1084,
+      "acc_val": 0.9403,
+      "loss_val": 0.1467
+    },
+    {
+      "epoca": 110,
+      "acc_treino": 0.9552,
+      "loss_treino": 0.1087,
+      "acc_val": 0.9458,
+      "loss_val": 0.1449
+    },
+    {
+      "epoca": 115,
+      "acc_treino": 0.9559,
+      "loss_treino": 0.1089,
+      "acc_val": 0.9431,
+      "loss_val": 0.1449
+    },
+    {
+      "epoca": 120,
+      "acc_treino": 0.9538,
+      "loss_treino": 0.1108,
+      "acc_val": 0.9375,
+      "loss_val": 0.1509
+    },
+    {
+      "epoca": 125,
+      "acc_treino": 0.9559,
+      "loss_treino": 0.1081,
+      "acc_val": 0.9431,
+      "loss_val": 0.1451
+    },
+    {
+      "epoca": 130,
+      "acc_treino": 0.9549,
+      "loss_treino": 0.1073,
+      "acc_val": 0.9472,
+      "loss_val": 0.1442
+    },
+    {
+      "epoca": 135,
+      "acc_treino": 0.9549,
+      "loss_treino": 0.1071,
+      "acc_val": 0.9486,
+      "loss_val": 0.1417
+    },
+    {
+      "epoca": 140,
+      "acc_treino": 0.9552,
+      "loss_treino": 0.1066,
+      "acc_val": 0.9472,
+      "loss_val": 0.1417
+    },
+    {
+      "epoca": 145,
+      "acc_treino": 0.9559,
+      "loss_treino": 0.1089,
+      "acc_val": 0.9431,
+      "loss_val": 0.1414
+    },
+    {
+      "epoca": 150,
+      "acc_treino": 0.9556,
+      "loss_treino": 0.1095,
+      "acc_val": 0.9417,
+      "loss_val": 0.1425
+    },
+    {
+      "epoca": 155,
+      "acc_treino": 0.9545,
+      "loss_treino": 0.107,
+      "acc_val": 0.9472,
+      "loss_val": 0.1413
+    },
+    {
+      "epoca": 160,
+      "acc_treino": 0.9559,
+      "loss_treino": 0.1064,
+      "acc_val": 0.9458,
+      "loss_val": 0.1432
+    },
+    {
+      "epoca": 165,
+      "acc_treino": 0.9563,
+      "loss_treino": 0.1064,
+      "acc_val": 0.9444,
+      "loss_val": 0.1436
+    },
+    {
+      "epoca": 170,
+      "acc_treino": 0.9545,
+      "loss_treino": 0.1068,
+      "acc_val": 0.9444,
+      "loss_val": 0.1458
+    },
+    {
+      "epoca": 175,
+      "acc_treino": 0.9559,
+      "loss_treino": 0.1066,
+      "acc_val": 0.9444,
+      "loss_val": 0.1425
+    },
+    {
+      "epoca": 180,
+      "acc_treino": 0.9566,
+      "loss_treino": 0.1063,
+      "acc_val": 0.9444,
+      "loss_val": 0.1426
+    },
+    {
+      "epoca": 185,
+      "acc_treino": 0.9563,
+      "loss_treino": 0.1064,
+      "acc_val": 0.9444,
+      "loss_val": 0.1434
+    },
+    {
+      "epoca": 190,
+      "acc_treino": 0.9559,
+      "loss_treino": 0.1063,
+      "acc_val": 0.9444,
+      "loss_val": 0.142
+    },
+    {
+      "epoca": 195,
+      "acc_treino": 0.9552,
+      "loss_treino": 0.1064,
+      "acc_val": 0.9472,
+      "loss_val": 0.1438
+    },
+    {
+      "epoca": 200,
+      "acc_treino": 0.9563,
+      "loss_treino": 0.1063,
+      "acc_val": 0.9472,
+      "loss_val": 0.142
+    }
+  ]
+}
