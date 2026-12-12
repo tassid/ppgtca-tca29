@@ -6,8 +6,8 @@
   "duracao_total_horas": 7.5,
   "intervalo_minutos": 30,
   "total_ciclos": 15,
-  "ciclo_atual": 10,
-  "proximo_ciclo": 11,
+  "ciclo_atual": 11,
+  "proximo_ciclo": 12,
   "concluido": false,
   "ciclos": [
     {
@@ -154,14 +154,16 @@
       "numero": 11,
       "titulo": "TinyML Embarcado e Classificação de Conforto Ambiental (MLP 4-8-3 Python + C++)",
       "branch": "ciclo-11-tinyml-classificacao-embarcada",
-      "status": "pendente",
-      "pr": null,
+      "status": "concluido",
+      "pr": 12,
       "entregas": [
         "docs/11-tinyml-classificacao-embarcada.md",
         "tinyml/treinar_modelo_tinyml.py",
         "tinyml/metricas_tinyml_exemplo.json",
         "tinyml/graficos/matriz-confusao-tinyml.svg",
-        "firmware/avisense_oestepr/modelo_tinyml.h"
+        "firmware/avisense_oestepr/modelo_tinyml.h",
+        "README.md",
+        "PROGRESSO_5H.json"
       ]
     },
     {
