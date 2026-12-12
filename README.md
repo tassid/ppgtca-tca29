@@ -50,7 +50,7 @@ flowchart LR
 | [`firmware/avisense_oestepr/`](firmware/avisense_oestepr/) | Firmware ESP32 completo ([`avisense_oestepr.ino`](firmware/avisense_oestepr/avisense_oestepr.ino) + [`config_setpoints.h`](firmware/avisense_oestepr/config_setpoints.h)): calibração/compensação $T$/$UR$, ITU, máquina de estados (semanas 1–6), PWM 25 kHz, *fail-safe*, JSON/MQTT/ESP-NOW e *(Ciclo 11)* header TinyML |
 | [`firmware/wokwi/`](firmware/wokwi/) | Projeto pronto para simulação online no Wokwi ([`diagram.json`](firmware/wokwi/diagram.json) e [`README.md`](firmware/wokwi/README.md)) com roteiro de 6 ensaios interativos |
 | [`docs/index.html`](docs/index.html) (+ [`styles.css`](docs/styles.css), [`app.js`](docs/app.js)) | **Dashboard IoT Avícola Interativo (v1.0 — zero CDN):** telemetria 24h simulada (semanas 1–6 e clima *Cfa* Oeste PR), 9 KPIs, gráficos SVG nativos, injetor de falhas/onda de calor, controle de atuadores, calculadoras de calibração/payback e galerias SVG (circuitos, calibração e mapa Oeste PR; evoluído para v2.0 no Ciclo 15) |
-| `docs/09-analise-critica-limitacoes.md` | *(Ciclo 9)* Matriz FMEA de falhas em campo, limitações analíticas, manutenção e segurança IoT |
+| [`docs/09-analise-critica-limitacoes.md`](docs/09-analise-critica-limitacoes.md) | Análise crítica comparativa das 11 obras, limitações analíticas/eletrônicas, **Matriz FMEA** de 16 modos de falha (RPN antes/depois), plano de manutenção no vazio sanitário e segurança cibernética IoT/*fail-safe* |
 | `docs/apresentacao-tca29.md` | *(Ciclos 10 e 15)* Roteiro completo da apresentação para a disciplina TCA29 |
 | `tinyml/` / `docs/11-tinyml-classificacao-embarcada.md` | *(Ciclo 11)* Pipeline TinyML MLP 4–8–3, matriz de confusão SVG e pesos C++ para ESP32 |
 | `simulacao/` / `docs/12-simulacao-lote-42-dias.md` | *(Ciclo 12)* Simulador de lote completo (42 dias) comparando AC vs. ANC + consumo elétrico/hídrico |
@@ -75,7 +75,7 @@ flowchart LR
 | **06** | Estudo de Implantação no Oeste do Paraná (Municípios, Clima e Cooperativas) | Concluído | [#6](https://github.com/tassid/ppgtca-tca29/pull/6) |
 | **07** | Firmware ESP32 Completo + Controle Malha Fechada + Simulação Wokwi | Concluído | [#8](https://github.com/tassid/ppgtca-tca29/pull/8) |
 | **08** | Dashboard IoT Interativo Completo (Séries 24h, ITU, Atuadores, Alertas e Calibração) | Concluído | [#9](https://github.com/tassid/ppgtca-tca29/pull/9) |
-| **09** | Análise Crítica, Limitações, FMEA de Campo e Plano de Manutenção | Pendente | — |
+| **09** | Análise Crítica, Limitações, FMEA de Campo e Plano de Manutenção | Concluído | [#10](https://github.com/tassid/ppgtca-tca29/pull/10) |
 | **10** | Consolidação Fase 1 e Roteiro da Apresentação TCA29 | Pendente | — |
 
 ### Fase 2 — 5 Rodadas Extras de Aprofundamento (Ciclos 11 a 15)

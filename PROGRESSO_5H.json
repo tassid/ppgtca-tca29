@@ -6,8 +6,8 @@
   "duracao_total_horas": 7.5,
   "intervalo_minutos": 30,
   "total_ciclos": 15,
-  "ciclo_atual": 8,
-  "proximo_ciclo": 9,
+  "ciclo_atual": 9,
+  "proximo_ciclo": 10,
   "concluido": false,
   "ciclos": [
     {
@@ -130,10 +130,12 @@
       "numero": 9,
       "titulo": "Análise Crítica, Limitações, FMEA de Campo e Plano de Manutenção",
       "branch": "ciclo-09-analise-critica-fmea",
-      "status": "pendente",
-      "pr": null,
+      "status": "concluido",
+      "pr": 10,
       "entregas": [
-        "docs/09-analise-critica-limitacoes.md"
+        "docs/09-analise-critica-limitacoes.md",
+        "README.md",
+        "PROGRESSO_5H.json"
       ]
     },
     {
