@@ -6,8 +6,8 @@
   "duracao_total_horas": 7.5,
   "intervalo_minutos": 30,
   "total_ciclos": 15,
-  "ciclo_atual": 13,
-  "proximo_ciclo": 14,
+  "ciclo_atual": 14,
+  "proximo_ciclo": 15,
   "concluido": false,
   "ciclos": [
     {
@@ -203,11 +203,13 @@
       "numero": 14,
       "titulo": "Projeto de Campo: Enclosure IP65, Proteção de Sensores e Planta Baixa de Galpão (100 m x 12 m)",
       "branch": "ciclo-14-instalacao-campo-enclosure-planta",
-      "status": "pendente",
-      "pr": null,
+      "status": "concluido",
+      "pr": 15,
       "entregas": [
         "docs/14-instalacao-campo-enclosure-posicionamento.md",
-        "circuitos/05-planta-baixa-posicionamento-galpao.svg"
+        "circuitos/05-planta-baixa-posicionamento-galpao.svg",
+        "README.md",
+        "PROGRESSO_5H.json"
       ]
     },
     {

@@ -1,0 +1,493 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 1060" width="1400" height="1060" font-family="'Segoe UI', Arial, Helvetica, sans-serif">
+  <defs>
+    <pattern id="grid5" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#e2e8f0" stroke-width="0.7"/>
+    </pattern>
+    <pattern id="hatchRF" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="10" stroke="#ef4444" stroke-width="2" stroke-opacity="0.35"/>
+    </pattern>
+    <pattern id="hatchEMI" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#f59e0b" stroke-width="2" stroke-opacity="0.45"/>
+    </pattern>
+    <pattern id="litterPat" width="12" height="6" patternUnits="userSpaceOnUse">
+      <rect width="12" height="6" fill="#fef3c7"/>
+      <circle cx="3" cy="3" r="1" fill="#d97706" fill-opacity="0.45"/>
+      <circle cx="9" cy="4" r="1" fill="#b45309" fill-opacity="0.35"/>
+    </pattern>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0284c7"/>
+    </marker>
+    <marker id="arrPurple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#7c3aed"/>
+    </marker>
+    <marker id="arrDark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1400" height="1060" fill="#f8fafc"/>
+  <rect width="1400" height="1060" fill="url(#grid5)"/>
+
+  <!-- ==================== HEADER ==================== -->
+  <rect x="0" y="0" width="1400" height="72" fill="#0f172a"/>
+  <text x="24" y="31" fill="#ffffff" font-size="20" font-weight="700">ESQUEMA 05 — PLANTA BAIXA, CORTE LONGITUDINAL E ENGENHARIA DE CAMPO (GALPÃO 100 m × 12 m)</text>
+  <text x="24" y="54" fill="#94a3b8" font-size="12.5">Projeto AviSense-OestePR | PPGTCA / TCA29 (UTFPR Medianeira) | 4 Nós ESP32 · Silo/Água · Quadro DPS/VFD · Gateway LoRa 915 MHz · Atenuação RF (Nunes et al., 2011)</text>
+  <rect x="1186" y="18" width="190" height="36" rx="6" fill="#0284c7"/>
+  <text x="1281" y="41" fill="#ffffff" font-size="12.5" font-weight="700" text-anchor="middle">CAMPO · IP65 · 100×12 m</text>
+
+  <!-- ==================== SECTION A: FLOOR PLAN (100 m x 12 m) ==================== -->
+  <rect x="20" y="88" width="1360" height="422" rx="10" fill="#ffffff" stroke="#334155" stroke-width="2"/>
+  <rect x="20" y="88" width="1360" height="28" rx="10" fill="#1e293b"/>
+  <rect x="20" y="106" width="1360" height="10" fill="#1e293b"/>
+  <text x="34" y="107" fill="#ffffff" font-size="13" font-weight="700">A. PLANTA BAIXA EM ESCALA — GALPÃO TÚNEL / PRESSÃO NEGATIVA 100 m × 12 m (1.200 m² · ~15.600 AVES · EIXO LESTE–OESTE)</text>
+  <text x="1364" y="107" fill="#cbd5e1" font-size="11" font-weight="600" text-anchor="end">Escala Horizontal: 10 px = 1 m (100 m = 1.000 px)</text>
+
+  <!-- Compass Rose (Top Left inside Section A) -->
+  <g transform="translate(66,158)">
+    <circle cx="0" cy="0" r="22" fill="#f1f5f9" stroke="#475569" stroke-width="1.3"/>
+    <path d="M 0 -18 L 4 -4 L 0 -7 L -4 -4 Z" fill="#dc2626"/>
+    <path d="M 0 18 L 4 4 L 0 7 L -4 4 Z" fill="#64748b"/>
+    <line x1="-16" y1="0" x2="16" y2="0" stroke="#64748b" stroke-width="1"/>
+    <text x="0" y="-25" fill="#0f172a" font-size="9.5" font-weight="700" text-anchor="middle">N</text>
+    <text x="0" y="32" fill="#475569" font-size="9" font-weight="700" text-anchor="middle">S</text>
+    <text x="-27" y="3" fill="#475569" font-size="9" font-weight="700" text-anchor="end">O</text>
+    <text x="27" y="3" fill="#475569" font-size="9" font-weight="700" text-anchor="start">L</text>
+  </g>
+  <text x="66" y="205" fill="#475569" font-size="8.5" text-anchor="middle">Orientação</text>
+  <text x="66" y="216" fill="#475569" font-size="8.5" text-anchor="middle">Leste–Oeste</text>
+
+  <!-- Distance Ruler (Barn: x=180 to x=1180 -> 1000 px = 100 m) -->
+  <line x1="180" y1="138" x2="1180" y2="138" stroke="#334155" stroke-width="1.5"/>
+  <!-- Ticks every 10 m and node marks -->
+  <g stroke="#334155" stroke-width="1.2">
+    <line x1="180" y1="132" x2="180" y2="144"/>
+    <line x1="300" y1="133" x2="300" y2="143"/>
+    <line x1="430" y1="134" x2="430" y2="142"/>
+    <line x1="510" y1="133" x2="510" y2="143"/>
+    <line x1="680" y1="132" x2="680" y2="144"/>
+    <line x1="850" y1="133" x2="850" y2="143"/>
+    <line x1="930" y1="134" x2="930" y2="142"/>
+    <line x1="1100" y1="133" x2="1100" y2="143"/>
+    <line x1="1180" y1="132" x2="1180" y2="144"/>
+  </g>
+  <text x="180" y="129" fill="#0f172a" font-size="9.5" font-weight="700" text-anchor="middle">0 m</text>
+  <text x="300" y="129" fill="#0369a1" font-size="9.5" font-weight="700" text-anchor="middle">12 m (Nó 1)</text>
+  <text x="430" y="129" fill="#64748b" font-size="9" text-anchor="middle">25 m</text>
+  <text x="510" y="129" fill="#0f766e" font-size="9.5" font-weight="700" text-anchor="middle">33 m (Nó 2)</text>
+  <text x="680" y="129" fill="#7c3aed" font-size="9.5" font-weight="700" text-anchor="middle">50 m (Centro / Gateway)</text>
+  <text x="850" y="129" fill="#4338ca" font-size="9.5" font-weight="700" text-anchor="middle">67 m (Nó 3)</text>
+  <text x="930" y="129" fill="#64748b" font-size="9" text-anchor="middle">75 m</text>
+  <text x="1100" y="129" fill="#b45309" font-size="9.5" font-weight="700" text-anchor="middle">92 m (Nó 4)</text>
+  <text x="1180" y="129" fill="#0f172a" font-size="9.5" font-weight="700" text-anchor="middle">100 m</text>
+
+  <!-- Barn Width Dimension (12 m = 192 px -> 16 px/m, y=156 to y=348) -->
+  <line x1="166" y1="156" x2="166" y2="348" stroke="#334155" stroke-width="1.3" marker-start="url(#arrDark)" marker-end="url(#arrDark)"/>
+  <text x="158" y="252" fill="#0f172a" font-size="10" font-weight="700" transform="rotate(-90 158,252)" text-anchor="middle">12,0 m (Largura útil)</text>
+
+  <!-- ==================== EXTERNAL LEFT EQUIPMENT (SILO + WATER + EXT SENSOR) ==================== -->
+  <!-- Silo de Ração Metálico -->
+  <circle cx="88" cy="272" r="34" fill="#fef3c7" stroke="#b45309" stroke-width="2.2"/>
+  <circle cx="88" cy="272" r="10" fill="#fde68a" stroke="#b45309" stroke-width="1.3"/>
+  <text x="88" y="269" fill="#78350f" font-size="8.5" font-weight="700" text-anchor="middle">SILO</text>
+  <text x="88" y="279" fill="#78350f" font-size="7.5" font-weight="700" text-anchor="middle">14–18 t</text>
+  <text x="88" y="319" fill="#b45309" font-size="8.5" font-weight="700" text-anchor="middle">JSN-SR04T (IP66)</text>
+  <text x="88" y="330" fill="#78350f" font-size="8" text-anchor="middle">+ DS18B20 (v_som)</text>
+  <!-- RF Attenuation Shadow around Metal Silo -->
+  <ellipse cx="88" cy="272" rx="48" ry="44" fill="url(#hatchRF)" stroke="#ef4444" stroke-width="1" stroke-dasharray="4,3"/>
+
+  <!-- Sala / Entrada de Água (YF-S201) -->
+  <rect x="34" y="352" width="118" height="62" rx="6" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.8"/>
+  <text x="93" y="369" fill="#0c4a6e" font-size="9.5" font-weight="700" text-anchor="middle">LINHA DE ÁGUA</text>
+  <text x="93" y="383" fill="#0369a1" font-size="8.5" text-anchor="middle">Filtro Y + YF-S201</text>
+  <text x="93" y="395" fill="#0369a1" font-size="8.5" text-anchor="middle">+ DS18B20 (T água)</text>
+  <text x="93" y="407" fill="#475569" font-size="7.5" text-anchor="middle">Ramal 1/2" → 4 linhas nipple</text>
+
+  <!-- Sensor Externo BME280 (Abrigo Meteorológico) -->
+  <rect x="34" y="424" width="118" height="48" rx="6" fill="#ecfdf5" stroke="#059669" stroke-width="1.6"/>
+  <text x="93" y="440" fill="#065f46" font-size="9" font-weight="700" text-anchor="middle">BME280 EXTERNO</text>
+  <text x="93" y="453" fill="#047857" font-size="8" text-anchor="middle">Abrigo sombra (face Sul)</text>
+  <text x="93" y="465" fill="#047857" font-size="8" text-anchor="middle">Entalpia / ΔT entrada</text>
+
+  <!-- Water supply pipe entering barn -->
+  <path d="M 152 380 L 176 380 L 176 200 L 188 200" fill="none" stroke="#0284c7" stroke-width="2" stroke-dasharray="4,2"/>
+  <!-- Auger / Feed pipe from Silo entering barn -->
+  <path d="M 122 272 L 180 272" fill="none" stroke="#b45309" stroke-width="3"/>
+
+  <!-- ==================== BARN MAIN BODY (180..1180, 156..348) ==================== -->
+  <rect x="180" y="156" width="1000" height="192" rx="4" fill="#fefce8" stroke="#713f12" stroke-width="2.4"/>
+
+  <!-- RF Attenuation Zones inside Barn (Nunes et al., 2011) -->
+  <!-- 1) Lateral walls / pillars / curtains attenuation strip -->
+  <rect x="182" y="158" width="996" height="18" fill="url(#hatchRF)"/>
+  <rect x="182" y="328" width="996" height="18" fill="url(#hatchRF)"/>
+  <!-- 2) Exhaust fans + VFD EMI / metallic attenuation zone (right end) -->
+  <rect x="1118" y="158" width="60" height="188" fill="url(#hatchEMI)"/>
+
+  <!-- 4 Water Nipple Lines (thin cyan lines) -->
+  <g stroke="#38bdf8" stroke-width="1.1" stroke-opacity="0.75">
+    <line x1="204" y1="184" x2="1136" y2="184"/>
+    <line x1="204" y1="226" x2="1136" y2="226"/>
+    <line x1="204" y1="278" x2="1136" y2="278"/>
+    <line x1="204" y1="320" x2="1136" y2="320"/>
+  </g>
+
+  <!-- 3 Feeder Lines (thin amber dashed lines) -->
+  <g stroke="#d97706" stroke-width="1.3" stroke-dasharray="6,4" stroke-opacity="0.7">
+    <line x1="204" y1="204" x2="1136" y2="204"/>
+    <line x1="204" y1="252" x2="1136" y2="252"/>
+    <line x1="204" y1="300" x2="1136" y2="300"/>
+  </g>
+
+  <!-- 2 High-Pressure Misting Lines (dotted blue) -->
+  <g stroke="#0284c7" stroke-width="1.3" stroke-dasharray="2,5">
+    <line x1="220" y1="215" x2="1080" y2="215"/>
+    <line x1="220" y1="289" x2="1080" y2="289"/>
+  </g>
+
+  <!-- Structural Pillars along North & South walls every 10 m -->
+  <g fill="#475569">
+    <rect x="278" y="154" width="5" height="6"/><rect x="378" y="154" width="5" height="6"/><rect x="478" y="154" width="5" height="6"/>
+    <rect x="578" y="154" width="5" height="6"/><rect x="678" y="154" width="5" height="6"/><rect x="778" y="154" width="5" height="6"/>
+    <rect x="878" y="154" width="5" height="6"/><rect x="978" y="154" width="5" height="6"/><rect x="1078" y="154" width="5" height="6"/>
+    <rect x="278" y="344" width="5" height="6"/><rect x="378" y="344" width="5" height="6"/><rect x="478" y="344" width="5" height="6"/>
+    <rect x="578" y="344" width="5" height="6"/><rect x="678" y="344" width="5" height="6"/><rect x="778" y="344" width="5" height="6"/>
+    <rect x="878" y="344" width="5" height="6"/><rect x="978" y="344" width="5" height="6"/><rect x="1078" y="344" width="5" height="6"/>
+  </g>
+
+  <!-- Evaporative Cooling Pads (Left end, 0–8 m lateral + front) -->
+  <rect x="180" y="164" width="16" height="176" fill="#0ea5e9" stroke="#0369a1" stroke-width="1.5"/>
+  <rect x="196" y="156" width="84" height="10" fill="#38bdf8" stroke="#0369a1" stroke-width="1.2"/>
+  <rect x="196" y="338" width="84" height="10" fill="#38bdf8" stroke="#0369a1" stroke-width="1.2"/>
+  <text x="190" y="252" fill="#ffffff" font-size="8.5" font-weight="700" transform="rotate(-90 190,252)" text-anchor="middle">PLACA EVAPORATIVA</text>
+
+  <!-- Exhaust Fans (Right end, 6 units) -->
+  <g fill="#cbd5e1" stroke="#334155" stroke-width="1.4">
+    <rect x="1160" y="162" width="20" height="24" rx="2"/>
+    <rect x="1160" y="192" width="20" height="24" rx="2"/>
+    <rect x="1160" y="222" width="20" height="24" rx="2"/>
+    <rect x="1160" y="254" width="20" height="24" rx="2"/>
+    <rect x="1160" y="284" width="20" height="24" rx="2"/>
+    <rect x="1160" y="314" width="20" height="24" rx="2"/>
+  </g>
+  <text x="1194" y="252" fill="#334155" font-size="9.5" font-weight="700" transform="rotate(90 1194,252)" text-anchor="middle">EXAUSTORES (6–8 UN · PWM/VFD)</text>
+
+  <!-- Airflow longitudinal arrow -->
+  <path d="M 210 171 L 1142 171" fill="none" stroke="#0284c7" stroke-width="1.8" stroke-dasharray="8,5" marker-end="url(#arrBlue)"/>
+  <text x="680" y="168" fill="#0369a1" font-size="9" font-weight="700" text-anchor="middle">Fluxo de Ar Túnel (v = 1,5–2,8 m/s) · Gradiente térmico longitudinal típico +3 °C a +6 °C</text>
+
+  <!-- Brooding Zone Boundary (1ª–2ª semana, 0–43 m) -->
+  <line x1="610" y1="176" x2="610" y2="328" stroke="#9333ea" stroke-width="1.4" stroke-dasharray="5,4"/>
+  <text x="604" y="324" fill="#7e22ce" font-size="8.5" font-weight="700" text-anchor="end">Cortina divisória pinteiro (Sem. 1–2)</text>
+
+  <!-- ==================== 4 SENSOR NODES INSIDE BARN ==================== -->
+  <!-- NO-01-ENTRADA (x=300 -> 12 m) -->
+  <rect x="228" y="206" width="144" height="92" rx="7" fill="#ffffff" stroke="#0369a1" stroke-width="2.2"/>
+  <rect x="228" y="206" width="144" height="22" rx="7" fill="#0369a1"/>
+  <rect x="228" y="220" width="144" height="8" fill="#0369a1"/>
+  <text x="300" y="221" fill="#ffffff" font-size="10" font-weight="700" text-anchor="middle">NO-01-ENTRADA (12 m)</text>
+  <text x="236" y="242" fill="#0f172a" font-size="9">• BME280 (ePTFE) + BH1750</text>
+  <text x="236" y="256" fill="#0f172a" font-size="9">• MQ-135 (NH₃) + DS18B20</text>
+  <text x="236" y="271" fill="#0369a1" font-size="8.5" font-weight="700">h = 0,40 m · Caixa IP65</text>
+  <text x="236" y="286" fill="#64748b" font-size="8">Eficiência placa / ar frio</text>
+
+  <!-- NO-02-ZONA1 (x=510 -> 33 m) -->
+  <rect x="438" y="206" width="144" height="92" rx="7" fill="#ffffff" stroke="#0f766e" stroke-width="2.2"/>
+  <rect x="438" y="206" width="144" height="22" rx="7" fill="#0f766e"/>
+  <rect x="438" y="220" width="144" height="8" fill="#0f766e"/>
+  <text x="510" y="221" fill="#ffffff" font-size="10" font-weight="700" text-anchor="middle">NO-02-ZONA1 (33 m)</text>
+  <text x="446" y="242" fill="#0f172a" font-size="9">• BME280 (ePTFE) + BH1750</text>
+  <text x="446" y="256" fill="#0f172a" font-size="9">• MQ-135 (NH₃) + DS18B20</text>
+  <text x="446" y="271" fill="#0f766e" font-size="8.5" font-weight="700">h = 0,40 m · Caixa IP65</text>
+  <text x="446" y="286" fill="#64748b" font-size="8">Ref. térmica do pinteiro</text>
+
+  <!-- NO-03-ZONA2 (x=850 -> 67 m) -->
+  <rect x="768" y="202" width="164" height="100" rx="7" fill="#ffffff" stroke="#4338ca" stroke-width="2.2"/>
+  <rect x="768" y="202" width="164" height="22" rx="7" fill="#4338ca"/>
+  <rect x="768" y="216" width="164" height="8" fill="#4338ca"/>
+  <text x="850" y="217" fill="#ffffff" font-size="10" font-weight="700" text-anchor="middle">NO-03-ZONA2 (67 m)</text>
+  <text x="776" y="238" fill="#0f172a" font-size="9">• BME280 + MQ-137 (NH₃)</text>
+  <text x="776" y="252" fill="#0f172a" font-size="9">• MH-Z19B CO₂ (NDIR, ABC OFF)</text>
+  <text x="776" y="266" fill="#0f172a" font-size="9">• HX711 Balança Suspensa</text>
+  <text x="776" y="281" fill="#4338ca" font-size="8.5" font-weight="700">Ponto crítico gases / inverno</text>
+  <text x="776" y="294" fill="#64748b" font-size="8">h = 0,35–0,45 m · Caixa IP65</text>
+
+  <!-- NO-04-EXAUSTAO (x=1040..1156 -> centered near 92 m = 1100) -->
+  <rect x="996" y="202" width="152" height="100" rx="7" fill="#ffffff" stroke="#b45309" stroke-width="2.2"/>
+  <rect x="996" y="202" width="152" height="22" rx="7" fill="#b45309"/>
+  <rect x="996" y="216" width="152" height="8" fill="#b45309"/>
+  <text x="1072" y="217" fill="#ffffff" font-size="9.8" font-weight="700" text-anchor="middle">NO-04-EXAUSTAO (92 m)</text>
+  <text x="1004" y="238" fill="#0f172a" font-size="9">• BME280 + MQ-135 + BH1750</text>
+  <text x="1004" y="252" fill="#0f172a" font-size="9">• Malha fechada + Fail-Safe</text>
+  <text x="1004" y="266" fill="#0f172a" font-size="9">• Link manejo Silo/Água*</text>
+  <text x="1004" y="281" fill="#b45309" font-size="8.5" font-weight="700">Pico térmico + comando VFD</text>
+  <text x="1004" y="294" fill="#64748b" font-size="8">h = 0,40 m · Antena elevada</text>
+
+  <!-- ==================== RIGHT EXTERNAL: ACTUATOR & POWER PANEL ==================== -->
+  <rect x="1216" y="156" width="150" height="200" rx="8" fill="#fff7ed" stroke="#c2410c" stroke-width="2.2"/>
+  <rect x="1216" y="156" width="150" height="26" rx="8" fill="#c2410c"/>
+  <rect x="1216" y="174" width="150" height="8" fill="#c2410c"/>
+  <text x="1291" y="174" fill="#ffffff" font-size="10" font-weight="700" text-anchor="middle">QUADRO DE ATUADORES</text>
+  <text x="1224" y="198" fill="#0f172a" font-size="9">• 4× Relés Opto (JD-VCC)</text>
+  <text x="1224" y="213" fill="#0f172a" font-size="9">• Conv. PWM → 0–10 V VFD</text>
+  <text x="1224" y="228" fill="#0f172a" font-size="9">• Termostato 38 °C série</text>
+  <text x="1224" y="243" fill="#0f172a" font-size="9">• Chaves manuais M/0/A</text>
+  <text x="1224" y="258" fill="#9a3412" font-size="9" font-weight="700">• 2× DPS Classe II (20 kA)</text>
+  <text x="1224" y="273" fill="#9a3412" font-size="9" font-weight="700">• Snubbers RC + MOV 275 V</text>
+  <text x="1224" y="288" fill="#0f172a" font-size="9">• Nobreak 600 VA + BEP</text>
+  <text x="1224" y="305" fill="#c2410c" font-size="8.5" font-weight="700">Separação força/sinal</text>
+  <text x="1224" y="317" fill="#c2410c" font-size="8.5" font-weight="700">≥ 15 cm (NBR 5410)</text>
+  <text x="1224" y="342" fill="#475569" font-size="8">Área seca externa (IP65)</text>
+
+  <!-- Link from NO-04-EXAUSTAO to Actuator Panel (Shielded cable) -->
+  <path d="M 1148 252 L 1214 252" fill="none" stroke="#c2410c" stroke-width="2.2" marker-end="url(#arrRed)"/>
+
+  <!-- ==================== BOTTOM CENTER: GATEWAY + LORA 915 MHz (x=50 m) ==================== -->
+  <rect x="524" y="392" width="312" height="104" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2.2"/>
+  <rect x="524" y="392" width="312" height="24" rx="8" fill="#7c3aed"/>
+  <rect x="524" y="408" width="312" height="8" fill="#7c3aed"/>
+  <text x="680" y="409" fill="#ffffff" font-size="10.5" font-weight="700" text-anchor="middle">GATEWAY DE BORDA + PONTE LoRa 915 MHz (x = 50 m)</text>
+  <text x="536" y="432" fill="#0f172a" font-size="9.5">• Centro geométrico (≤ 50 m aos nós via ESP-NOW 2,4 GHz)</text>
+  <text x="536" y="447" fill="#0f172a" font-size="9.5">• ESP32 + SX1276/RFM95W (AU915) + Antena 5 dBi externa</text>
+  <text x="536" y="462" fill="#0f172a" font-size="9.5">• MicroSD 16 GB (CSV offline) + RTC DS3231 + OLED + Sirene 120 dB</text>
+  <text x="536" y="478" fill="#6d28d9" font-size="9" font-weight="700">• Alimentação via Nobreak 600 VA + Fonte DIN Mean Well 5 V 3 A</text>
+
+  <!-- Wireless ESP-NOW Links (Dashed Blue from 4 nodes to Gateway) -->
+  <path d="M 300 298 L 300 374 L 620 374 L 620 390" fill="none" stroke="#0284c7" stroke-width="2" stroke-dasharray="6,4" marker-end="url(#arrBlue)"/>
+  <path d="M 510 298 L 510 364 L 656 364 L 656 390" fill="none" stroke="#0284c7" stroke-width="2" stroke-dasharray="6,4" marker-end="url(#arrBlue)"/>
+  <path d="M 850 302 L 850 364 L 704 364 L 704 390" fill="none" stroke="#0284c7" stroke-width="2" stroke-dasharray="6,4" marker-end="url(#arrBlue)"/>
+  <path d="M 1072 302 L 1072 374 L 740 374 L 740 390" fill="none" stroke="#0284c7" stroke-width="2" stroke-dasharray="6,4" marker-end="url(#arrBlue)"/>
+  <text x="410" y="370" fill="#0284c7" font-size="8.5" font-weight="700">ESP-NOW 2,4 GHz (38 m)</text>
+  <text x="955" y="370" fill="#0284c7" font-size="8.5" font-weight="700">ESP-NOW 2,4 GHz (42 m)</text>
+
+  <!-- LoRa Link to Farmhouse / Edge Server -->
+  <rect x="956" y="400" width="248" height="90" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
+  <text x="1080" y="420" fill="#065f46" font-size="10.5" font-weight="700" text-anchor="middle">SEDE / ESCRITÓRIO (0,5–3 km)</text>
+  <text x="968" y="438" fill="#0f172a" font-size="9">• Receptor LoRa 915 MHz (AU915)</text>
+  <text x="968" y="453" fill="#0f172a" font-size="9">• Raspberry Pi 4: Mosquitto + Node-RED</text>
+  <text x="968" y="468" fill="#0f172a" font-size="9">• Dashboard Local + Sincronia Nuvem</text>
+  <text x="968" y="482" fill="#047857" font-size="8.5" font-weight="700">Sub-GHz supera mata e telhas metálicas</text>
+
+  <path d="M 838 444 L 952 444" fill="none" stroke="#7c3aed" stroke-width="2.6" stroke-dasharray="8,4" marker-end="url(#arrPurple)"/>
+  <text x="895" y="436" fill="#7c3aed" font-size="9" font-weight="700" text-anchor="middle">LoRa 915 MHz</text>
+  <text x="895" y="458" fill="#6d28d9" font-size="8" text-anchor="middle">SF9 / BW 125 kHz</text>
+
+  <!-- Note on Modular Node 4 / Silo-Water -->
+  <rect x="180" y="400" width="320" height="90" rx="6" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.2"/>
+  <text x="190" y="417" fill="#0f172a" font-size="9.5" font-weight="700">Nota de Integração Modular (Ciclos 03/04 vs. 13/14):</text>
+  <text x="190" y="433" fill="#334155" font-size="8.5">• Os 4 nós longitudinais mapeiam 100% o gradiente térmico/gasoso</text>
+  <text x="190" y="446" fill="#334155" font-size="8.5">  (alinhados ao simulador MQTT Ciclo 13 e contrato JSON Schema).</text>
+  <text x="190" y="459" fill="#334155" font-size="8.5">• Sensores externos de manejo (Silo JSN-SR04T + Água YF-S201)</text>
+  <text x="190" y="472" fill="#334155" font-size="8.5">  podem acoplar via cabo blindado ao Nó 1/4 ou formar Nó 5 externo</text>
+  <text x="190" y="485" fill="#334155" font-size="8.5">  dedicado com ESP-NOW (conforme BOM Nível 3, Ciclo 04).</text>
+
+  <!-- ==================== SECTION B: VERTICAL CROSS-SECTION (ELEVATION) ==================== -->
+  <rect x="20" y="526" width="840" height="316" rx="10" fill="#ffffff" stroke="#334155" stroke-width="2"/>
+  <rect x="20" y="526" width="840" height="28" rx="10" fill="#1e293b"/>
+  <rect x="20" y="544" width="840" height="10" fill="#1e293b"/>
+  <text x="34" y="545" fill="#ffffff" font-size="13" font-weight="700">B. CORTE LONGITUDINAL — ALTURA DAS AVES (0,40 m) vs. FORRO/VAZIO SANITÁRIO E ANTENAS RF</text>
+
+  <!-- Ground & Floor -->
+  <rect x="44" y="794" width="792" height="14" fill="#cbd5e1" stroke="#64748b" stroke-width="1"/>
+  <rect x="196" y="782" width="548" height="12" fill="url(#litterPat)" stroke="#b45309" stroke-width="1"/>
+  <text x="470" y="791" fill="#78350f" font-size="8" font-weight="700" text-anchor="middle">Cama de Aviário (Maravalha / Casca de Arroz — espessura 10 cm · Fonte de NH₃)</text>
+
+  <!-- Barn Structure (Side Elevation) -->
+  <!-- Roof Ridge (cumeeira 4.5 m -> y=602; ceiling forro 3.2 m -> y=652; floor y=794) -->
+  <polygon points="184,652 470,598 756,652" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>
+  <rect x="196" y="652" width="548" height="130" fill="#fffbeb" fill-opacity="0.45" stroke="#713f12" stroke-width="1.8"/>
+  <!-- Thermal ceiling line -->
+  <line x1="196" y1="658" x2="744" y2="658" stroke="#64748b" stroke-width="1.5" stroke-dasharray="6,3"/>
+  <text x="470" y="646" fill="#334155" font-size="9" font-weight="700" text-anchor="middle">Telha Metálica Galvanizada (Barreira RF 2,4 GHz) + Forro Térmico (h = 3,20 m)</text>
+
+  <!-- Vertical Height Scale (Left of barn inside Section B) -->
+  <line x1="176" y1="794" x2="176" y2="598" stroke="#334155" stroke-width="1.3"/>
+  <line x1="171" y1="794" x2="181" y2="794" stroke="#334155" stroke-width="1.2"/>
+  <line x1="171" y1="762" x2="181" y2="762" stroke="#0369a1" stroke-width="1.5"/>
+  <line x1="171" y1="680" x2="181" y2="680" stroke="#dc2626" stroke-width="1.5"/>
+  <line x1="171" y1="652" x2="181" y2="652" stroke="#334155" stroke-width="1.2"/>
+  <line x1="171" y1="598" x2="181" y2="598" stroke="#334155" stroke-width="1.2"/>
+  <text x="167" y="797" fill="#334155" font-size="8.5" text-anchor="end">0,0 m</text>
+  <text x="167" y="765" fill="#0369a1" font-size="8.5" font-weight="700" text-anchor="end">0,40 m</text>
+  <text x="167" y="683" fill="#dc2626" font-size="8.5" font-weight="700" text-anchor="end">2,60 m</text>
+  <text x="167" y="655" fill="#334155" font-size="8.5" text-anchor="end">3,20 m</text>
+  <text x="167" y="601" fill="#334155" font-size="8.5" text-anchor="end">4,50 m</text>
+
+  <!-- External Metallic Silo (Elevation, left) -->
+  <polygon points="74,644 102,610 130,644" fill="#cbd5e1" stroke="#475569" stroke-width="1.6"/>
+  <rect x="74" y="644" width="56" height="82" fill="#e2e8f0" stroke="#475569" stroke-width="1.6"/>
+  <polygon points="74,726 130,726 108,766 96,766" fill="#cbd5e1" stroke="#475569" stroke-width="1.6"/>
+  <line x1="80" y1="726" x2="72" y2="794" stroke="#475569" stroke-width="2"/>
+  <line x1="124" y1="726" x2="132" y2="794" stroke="#475569" stroke-width="2"/>
+  <!-- Feed level inside silo + dead zone -->
+  <polygon points="78,724 126,724 126,690 102,676 78,690" fill="#fbbf24" fill-opacity="0.55" stroke="#b45309" stroke-width="1"/>
+  <rect x="96" y="616" width="12" height="10" fill="#0284c7"/>
+  <line x1="102" y1="626" x2="102" y2="676" stroke="#0284c7" stroke-width="1.3" stroke-dasharray="3,2" marker-end="url(#arrBlue)"/>
+  <text x="102" y="592" fill="#b45309" font-size="8.5" font-weight="700" text-anchor="middle">SILO (h ≈ 5,5 m)</text>
+  <text x="102" y="603" fill="#0284c7" font-size="7.8" text-anchor="middle">JSN-SR04T · Zona morta 25 cm</text>
+
+  <!-- Bird-level RF / Microclimate band (0.0 - 0.50 m) -->
+  <rect x="198" y="748" width="544" height="34" fill="#0284c7" fill-opacity="0.09" stroke="#0284c7" stroke-width="1" stroke-dasharray="4,3"/>
+  <text x="470" y="776" fill="#0369a1" font-size="8.5" font-weight="700" text-anchor="middle">ZONA RESPIRATÓRIA DAS AVES (0,35–0,50 m) — Alta atenuação RF 2,4 GHz por biomassa + umidade</text>
+
+  <!-- Retractable Pulley System: Operational Position (Node 1 & 3) -->
+  <!-- Node in operational position (x=280) -->
+  <circle cx="280" cy="658" r="5" fill="#475569"/>
+  <line x1="280" y1="663" x2="280" y2="742" stroke="#334155" stroke-width="1.6"/>
+  <rect x="262" y="742" width="36" height="24" rx="4" fill="#0369a1" stroke="#0f172a" stroke-width="1.5"/>
+  <rect x="256" y="738" width="48" height="32" rx="4" fill="none" stroke="#64748b" stroke-width="1.2" stroke-dasharray="3,2"/>
+  <text x="280" y="757" fill="#ffffff" font-size="8" font-weight="700" text-anchor="middle">IP65</text>
+  <text x="280" y="726" fill="#0369a1" font-size="8.5" font-weight="700" text-anchor="middle">OPERAÇÃO (Lote)</text>
+  <text x="280" y="735" fill="#475569" font-size="7.5" text-anchor="middle">Gaiola inox + cabo aço</text>
+
+  <!-- Node in Sanitary Downtime / Hoisted Position (x=470) -->
+  <circle cx="470" cy="658" r="5" fill="#dc2626"/>
+  <line x1="470" y1="663" x2="470" y2="674" stroke="#dc2626" stroke-width="1.8"/>
+  <rect x="450" y="674" width="40" height="24" rx="4" fill="#dc2626" stroke="#7f1d1d" stroke-width="1.6"/>
+  <text x="470" y="689" fill="#ffffff" font-size="7.8" font-weight="700" text-anchor="middle">IÇADO</text>
+  <path d="M 470 738 L 470 702" fill="none" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="4,2" marker-end="url(#arrRed)"/>
+  <text x="470" y="716" fill="#b91c1c" font-size="8.5" font-weight="700" text-anchor="middle">VAZIO SANITÁRIO (≥ 2,60 m)</text>
+  <text x="470" y="727" fill="#7f1d1d" font-size="7.8" text-anchor="middle">Tampa estanque encaixada (fora de jato 80–150 bar)</text>
+
+  <!-- Elevated Line-of-Sight Corridor for ESP-NOW 2.4 GHz -->
+  <line x1="280" y1="670" x2="660" y2="670" stroke="#0284c7" stroke-width="1.6" stroke-dasharray="7,4" marker-start="url(#arrBlue)" marker-end="url(#arrBlue)"/>
+  <text x="615" y="684" fill="#0284c7" font-size="8.2" font-weight="700" text-anchor="middle">Corredor LOS ESP-NOW (2,4–2,8 m)</text>
+
+  <!-- External LoRa 915 MHz Mast above Roof Ridge (right side of barn) -->
+  <line x1="782" y1="794" x2="782" y2="584" stroke="#475569" stroke-width="3"/>
+  <line x1="782" y1="584" x2="782" y2="570" stroke="#7c3aed" stroke-width="3.5"/>
+  <circle cx="782" cy="576" r="10" fill="none" stroke="#7c3aed" stroke-width="1.2" stroke-dasharray="3,2"/>
+  <circle cx="782" cy="576" r="17" fill="none" stroke="#7c3aed" stroke-width="1" stroke-dasharray="3,3" stroke-opacity="0.65"/>
+  <text x="782" y="567" fill="#6d28d9" font-size="8.5" font-weight="700" text-anchor="middle">Antena LoRa 5 dBi</text>
+  <text x="782" y="618" fill="#6d28d9" font-size="8" font-weight="700" text-anchor="middle">h = 5,8 m</text>
+  <text x="782" y="629" fill="#475569" font-size="7.5" text-anchor="middle">(Acima da</text>
+  <text x="782" y="639" fill="#475569" font-size="7.5" text-anchor="middle">cumeeira)</text>
+  <!-- Gateway Box on Mast -->
+  <rect x="764" y="704" width="36" height="44" rx="4" fill="#7c3aed" stroke="#4c1d95" stroke-width="1.5"/>
+  <text x="782" y="724" fill="#ffffff" font-size="7.5" font-weight="700" text-anchor="middle">GW</text>
+  <text x="782" y="736" fill="#ede9fe" font-size="7" text-anchor="middle">IP65</text>
+
+  <!-- Bottom note inside Section B -->
+  <text x="44" y="828" fill="#334155" font-size="8.8"><tspan font-weight="700">Diretriz Nunes et al. (RBEAA/SciELO, 2011):</tspan> manter visada direta (LOS) das antenas 2,4 GHz sob o forro (livre de aves e comedouros) e usar sub-GHz (LoRa 915 MHz) acima do telhado metálico.</text>
+
+  <!-- ==================== SECTION C: IP65 ENCLOSURE CUTAWAY DETAIL ==================== -->
+  <rect x="876" y="526" width="504" height="316" rx="10" fill="#ffffff" stroke="#334155" stroke-width="2"/>
+  <rect x="876" y="526" width="504" height="28" rx="10" fill="#1e293b"/>
+  <rect x="876" y="544" width="504" height="10" fill="#1e293b"/>
+  <text x="890" y="545" fill="#ffffff" font-size="13" font-weight="700">C. DETALHE CONSTRUTIVO — INVÓLUCRO IP65 + MEMBRANA ePTFE</text>
+
+  <!-- Enclosure Outer Box (ABS 200x150x100 mm) -->
+  <rect x="920" y="582" width="234" height="168" rx="10" fill="#f1f5f9" stroke="#334155" stroke-width="3.2"/>
+  <!-- EPDM Gasket ring -->
+  <rect x="925" y="587" width="224" height="158" rx="7" fill="none" stroke="#059669" stroke-width="2" stroke-dasharray="6,3"/>
+
+  <!-- Optical Window for BH1750 (Top wall) -->
+  <rect x="954" y="576" width="52" height="10" rx="2" fill="#bae6fd" stroke="#0284c7" stroke-width="1.4"/>
+  <text x="980" y="571" fill="#0369a1" font-size="8.5" font-weight="700" text-anchor="middle">Janela acrílica BH1750</text>
+
+  <!-- Internal PCB (ESP32 + Conformal Coating) -->
+  <rect x="942" y="606" width="118" height="44" rx="4" fill="#1e293b" stroke="#0f172a" stroke-width="1.4"/>
+  <text x="1001" y="625" fill="#ffffff" font-size="9" font-weight="700" text-anchor="middle">ESP32 + PCB</text>
+  <text x="1001" y="639" fill="#94a3b8" font-size="7.8" text-anchor="middle">Verniz conformal acrílico</text>
+
+  <!-- Internal Thermal Barrier (separating MQ heater from BME280) -->
+  <rect x="1068" y="602" width="7" height="136" fill="#f59e0b" stroke="#b45309" stroke-width="1"/>
+  <text x="1071" y="597" fill="#b45309" font-size="7.8" font-weight="700" text-anchor="middle">Barreira térmica ≥ 5 cm</text>
+
+  <!-- Left Lower Chamber: BME280 + ePTFE hydrophobic membrane -->
+  <rect x="942" y="688" width="96" height="46" rx="4" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5"/>
+  <text x="990" y="707" fill="#0c4a6e" font-size="9" font-weight="700" text-anchor="middle">BME280 (I2C)</text>
+  <text x="990" y="721" fill="#0369a1" font-size="7.8" text-anchor="middle">Forced Mode · T/UR/P</text>
+  <!-- ePTFE Membrane Disk on Bottom Wall -->
+  <rect x="962" y="746" width="56" height="9" rx="2" fill="#38bdf8" stroke="#0369a1" stroke-width="1.5"/>
+  <text x="990" y="768" fill="#0369a1" font-size="8.5" font-weight="700" text-anchor="middle">Membrana ePTFE</text>
+  <text x="990" y="779" fill="#475569" font-size="7.5" text-anchor="middle">(poro 0,2–0,45 µm)</text>
+
+  <!-- Right Chamber: MQ-135 / MQ-137 Breathable Chamber + Stainless Mesh -->
+  <rect x="1084" y="656" width="58" height="78" rx="4" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+  <text x="1113" y="678" fill="#92400e" font-size="8.8" font-weight="700" text-anchor="middle">MQ-135</text>
+  <text x="1113" y="691" fill="#92400e" font-size="8.5" font-weight="700" text-anchor="middle">/ MQ-137</text>
+  <text x="1113" y="705" fill="#b45309" font-size="7.5" text-anchor="middle">Aquec. 5 V</text>
+  <text x="1113" y="718" fill="#b45309" font-size="7.5" text-anchor="middle">(~800 mW)</text>
+  <!-- Stainless Mesh + Screw Cap on Bottom -->
+  <rect x="1090" y="746" width="46" height="9" rx="2" fill="#cbd5e1" stroke="#475569" stroke-width="1.4"/>
+  <text x="1113" y="768" fill="#b45309" font-size="8.5" font-weight="700" text-anchor="middle">Tela Inox + Rosca</text>
+  <text x="1113" y="779" fill="#475569" font-size="7.5" text-anchor="middle">(Tampa lavagem)</text>
+
+  <!-- PG9 Cable Gland on Bottom Left + Drip Loop -->
+  <rect x="928" y="746" width="16" height="12" rx="2" fill="#334155"/>
+  <path d="M 936 758 L 936 798 Q 936 814 918 814 Q 900 814 900 794 L 900 784" fill="none" stroke="#0f172a" stroke-width="2.6"/>
+  <text x="904" y="828" fill="#0f172a" font-size="8.2" font-weight="700" text-anchor="start">Prensa-cabo PG9 + Drip Loop (laço gotejamento)</text>
+
+  <!-- Callouts on Right Side of Section C -->
+  <rect x="1170" y="576" width="196" height="248" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.3"/>
+  <text x="1180" y="595" fill="#0f172a" font-size="9.5" font-weight="700">Regras Críticas de Montagem:</text>
+  <text x="1180" y="613" fill="#059669" font-size="8.5" font-weight="700">1. Junta EPDM / Neoprene</text>
+  <text x="1180" y="625" fill="#334155" font-size="8">   PROIBIDO silicone acético</text>
+  <text x="1180" y="636" fill="#334155" font-size="8">   (siloxanos envenenam MOX!).</text>
+  <text x="1180" y="655" fill="#0284c7" font-size="8.5" font-weight="700">2. Membrana ePTFE (BME280)</text>
+  <text x="1180" y="667" fill="#334155" font-size="8">   Passa vapor/ar; bloqueia</text>
+  <text x="1180" y="678" fill="#334155" font-size="8">   poeira de cama e respingos.</text>
+  <text x="1180" y="697" fill="#b45309" font-size="8.5" font-weight="700">3. Isolamento Térmico Interno</text>
+  <text x="1180" y="709" fill="#334155" font-size="8">   Evita erro de +1,5 a +3,0 °C</text>
+  <text x="1180" y="720" fill="#334155" font-size="8">   do aquecedor MQ no BME280.</text>
+  <text x="1180" y="739" fill="#dc2626" font-size="8.5" font-weight="700">4. IP65 ≠ Alta Pressão</text>
+  <text x="1180" y="751" fill="#334155" font-size="8">   IP65 = 12,5 L/min (IEC 60529).</text>
+  <text x="1180" y="762" fill="#334155" font-size="8">   Na lavagem (80–150 bar),</text>
+  <text x="1180" y="773" fill="#334155" font-size="8">   içar ao forro + tampa estanque.</text>
+  <text x="1180" y="792" fill="#475569" font-size="8.5" font-weight="700">5. Entradas só pela Base</text>
+  <text x="1180" y="804" fill="#334155" font-size="8">   PG9 inferior + drip loop evita</text>
+  <text x="1180" y="815" fill="#334155" font-size="8">   infiltração por capilaridade.</text>
+
+  <!-- ==================== SECTION D: TECHNICAL LEGEND & SUMMARY STRIP ==================== -->
+  <rect x="20" y="858" width="1360" height="184" rx="10" fill="#ffffff" stroke="#334155" stroke-width="2"/>
+  <rect x="20" y="858" width="1360" height="26" rx="10" fill="#1e293b"/>
+  <rect x="20" y="874" width="1360" height="10" fill="#1e293b"/>
+  <text x="34" y="876" fill="#ffffff" font-size="12.5" font-weight="700">D. LEGENDA DE SIMBOLOGIA, ORÇAMENTO DE ENLACE (LINK BUDGET) E CRITÉRIOS DE INSTALAÇÃO EM CAMPO</text>
+
+  <!-- Legend Column 1: Symbols -->
+  <text x="38" y="906" fill="#0f172a" font-size="10.5" font-weight="700">Simbologia da Planta:</text>
+  <rect x="38" y="916" width="22" height="12" fill="url(#hatchRF)" stroke="#ef4444" stroke-width="1"/>
+  <text x="68" y="926" fill="#334155" font-size="9.5">Zona de atenuação RF 2,4 GHz (paredes, pilares, silo metálico)</text>
+  <rect x="38" y="936" width="22" height="12" fill="url(#hatchEMI)" stroke="#f59e0b" stroke-width="1"/>
+  <text x="68" y="946" fill="#334155" font-size="9.5">Zona de ruído EMI + massa metálica (exaustores / inversores VFD)</text>
+  <line x1="38" y1="962" x2="60" y2="962" stroke="#0284c7" stroke-width="2.2" stroke-dasharray="5,3"/>
+  <text x="68" y="966" fill="#334155" font-size="9.5">Enlace ESP-NOW 2,4 GHz intra-galpão (≤ 50 m por ramo, LOS sob forro)</text>
+  <line x1="38" y1="982" x2="60" y2="982" stroke="#7c3aed" stroke-width="2.6" stroke-dasharray="7,3"/>
+  <text x="68" y="986" fill="#334155" font-size="9.5">Enlace LoRa 915 MHz AU915 (galpão → sede, 0,5–3 km, SF9 / BW 125 kHz)</text>
+  <line x1="38" y1="1002" x2="60" y2="1002" stroke="#38bdf8" stroke-width="1.8"/>
+  <text x="68" y="1006" fill="#334155" font-size="9.5">Linhas de bebedouros nipple (4×)  |  </text>
+  <line x1="230" y1="1002" x2="252" y2="1002" stroke="#d97706" stroke-width="1.8" stroke-dasharray="5,3"/>
+  <text x="258" y="1006" fill="#334155" font-size="9.5">Linhas de comedouros (3×)  |  </text>
+  <line x1="395" y1="1002" x2="417" y2="1002" stroke="#0284c7" stroke-width="1.8" stroke-dasharray="2,4"/>
+  <text x="423" y="1006" fill="#334155" font-size="9.5">Nebulização</text>
+  <text x="38" y="1028" fill="#64748b" font-size="8.5">*Planta baseada em galpão comercial padrão do Oeste do Paraná (100 m × 12 m · 1.200 m² · 15.600 aves), coerente com Ciclos 04, 12 e 13.</text>
+
+  <!-- Legend Column 2: RF & Height Targets -->
+  <line x1="560" y1="894" x2="560" y2="1032" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="578" y="906" fill="#0f172a" font-size="10.5" font-weight="700">Critérios de Posicionamento e RF (Campo):</text>
+  <text x="578" y="925" fill="#334155" font-size="9.2">• <tspan font-weight="700">Altura sensores ambiência:</tspan> 0,35–0,50 m (nível das aves; acompanha crescimento).</text>
+  <text x="578" y="942" fill="#334155" font-size="9.2">• <tspan font-weight="700">Distância mínima de placas/nebulizadores:</tspan> ≥ 3 m para evitar gotículas diretas.</text>
+  <text x="578" y="959" fill="#334155" font-size="9.2">• <tspan font-weight="700">Gateway no centro (50 m):</tspan> reduz perda de percurso em ~6 dB vs. extremidade.</text>
+  <text x="578" y="976" fill="#334155" font-size="9.2">• <tspan font-weight="700">Meta de comissionamento ESP-NOW:</tspan> RSSI ≥ −78 dBm e perda de pacotes &lt; 1%.</text>
+  <text x="578" y="993" fill="#334155" font-size="9.2">• <tspan font-weight="700">Meta de comissionamento LoRa 915 MHz:</tspan> RSSI ≥ −115 dBm e SNR ≥ −5 dB.</text>
+  <text x="578" y="1010" fill="#334155" font-size="9.2">• <tspan font-weight="700">Alimentação dos nós:</tspan> cabo PP 220 V AC + fonte 5 V 2 A local (evita queda em 5 V DC).</text>
+  <text x="578" y="1027" fill="#334155" font-size="9.2">• <tspan font-weight="700">Proteção rural:</tspan> 2× DPS Classe II 20 kA + malha blindada aterrada em ponto único.</text>
+
+  <!-- Legend Column 3: Normative References -->
+  <line x1="992" y1="894" x2="992" y2="1032" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="1010" y="906" fill="#0f172a" font-size="10.5" font-weight="700">Base Técnica e Normativa:</text>
+  <text x="1010" y="925" fill="#334155" font-size="9.2">• <tspan font-weight="700">ABNT NBR IEC 60529:</tspan> Grau IP65 vs. IP69K.</text>
+  <text x="1010" y="942" fill="#334155" font-size="9.2">• <tspan font-weight="700">ABNT NBR 5410 / 5419:</tspan> DPS, BEP e EMI rural.</text>
+  <text x="1010" y="959" fill="#334155" font-size="9.2">• <tspan font-weight="700">ANATEL Res. 680/2017:</tspan> Faixa AU915 (915–928 MHz).</text>
+  <text x="1010" y="976" fill="#334155" font-size="9.2">• <tspan font-weight="700">Nunes et al. (2011):</tspan> Atenuação 2,4 GHz em aviário.</text>
+  <text x="1010" y="993" fill="#334155" font-size="9.2">• <tspan font-weight="700">Oliveira (USP, 2016):</tspan> Microambientes multiponto.</text>
+  <text x="1010" y="1010" fill="#334155" font-size="9.2">• <tspan font-weight="700">Trujillo (USP, 2024):</tspan> Arquitetura Avi-Sense.</text>
+  <text x="1010" y="1027" fill="#64748b" font-size="8.5">AviSense-OestePR · Ciclo 14/15 · UTFPR Medianeira</text>
+</svg>
