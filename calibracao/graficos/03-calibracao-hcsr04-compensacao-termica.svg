@@ -1,0 +1,180 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 520" width="1120" height="520">
+<style>
+  text { font-family: 'Segoe UI', Arial, Helvetica, sans-serif; fill: #1e293b; }
+  .title { font-size: 18px; font-weight: 700; fill: #0f172a; }
+  .subtitle { font-size: 12px; fill: #475569; }
+  .panel-title { font-size: 14px; font-weight: 700; fill: #0f172a; }
+  .axis-label { font-size: 11.5px; font-weight: 600; fill: #334155; }
+  .tick { font-size: 10.5px; fill: #475569; }
+  .legend { font-size: 11px; fill: #1e293b; }
+  .stat { font-size: 10.8px; font-family: Consolas, 'Courier New', monospace; fill: #0f172a; }
+  .footer { font-size: 10.5px; fill: #64748b; font-style: italic; }
+</style>
+<rect x="0" y="0" width="1120" height="520" fill="#f8fafc" rx="10"/>
+<rect x="12" y="12" width="1096" height="496" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2" rx="8"/>
+<text x="30" y="40" class="title">03. Calibracao do Ultrassom HC-SR04 — Compensacao Termica da Velocidade do Som (TCA29)</text>
+<text x="30" y="58" class="subtitle">Impacto de v_som(T) = 331,3 + 0,606*T em silos metalicos do Oeste PR (15 C inverno a 45 C verao)</text>
+<line x1="28" y1="68" x2="1092" y2="68" stroke="#e2e8f0" stroke-width="1.2"/>
+<text x="82" y="96" class="panel-title">A) Erro Sistematico: Sem Compensacao (343 m/s) vs. Calibrado</text>
+<rect x="82" y="108" width="445" height="325" fill="#fcfdff" stroke="#94a3b8" stroke-width="1.2"/>
+<line x1="82.0" y1="108" x2="82.0" y2="433" stroke="#e2e8f0" stroke-width="1"/>
+<line x1="82.0" y1="433" x2="82.0" y2="438" stroke="#475569" stroke-width="1.2"/>
+<text x="82.0" y="451" text-anchor="middle" class="tick">20</text>
+<line x1="156.2" y1="108" x2="156.2" y2="433" stroke="#e2e8f0" stroke-width="1"/>
+<line x1="156.2" y1="433" x2="156.2" y2="438" stroke="#475569" stroke-width="1.2"/>
+<text x="156.2" y="451" text-anchor="middle" class="tick">60</text>
+<line x1="230.3" y1="108" x2="230.3" y2="433" stroke="#e2e8f0" stroke-width="1"/>
+<line x1="230.3" y1="433" x2="230.3" y2="438" stroke="#475569" stroke-width="1.2"/>
+<text x="230.3" y="451" text-anchor="middle" class="tick">100</text>
+<line x1="304.5" y1="108" x2="304.5" y2="433" stroke="#e2e8f0" stroke-width="1"/>
+<line x1="304.5" y1="433" x2="304.5" y2="438" stroke="#475569" stroke-width="1.2"/>
+<text x="304.5" y="451" text-anchor="middle" class="tick">140</text>
+<line x1="378.7" y1="108" x2="378.7" y2="433" stroke="#e2e8f0" stroke-width="1"/>
+<line x1="378.7" y1="433" x2="378.7" y2="438" stroke="#475569" stroke-width="1.2"/>
+<text x="378.7" y="451" text-anchor="middle" class="tick">180</text>
+<line x1="452.8" y1="108" x2="452.8" y2="433" stroke="#e2e8f0" stroke-width="1"/>
+<line x1="452.8" y1="433" x2="452.8" y2="438" stroke="#475569" stroke-width="1.2"/>
+<text x="452.8" y="451" text-anchor="middle" class="tick">220</text>
+<line x1="527.0" y1="108" x2="527.0" y2="433" stroke="#e2e8f0" stroke-width="1"/>
+<line x1="527.0" y1="433" x2="527.0" y2="438" stroke="#475569" stroke-width="1.2"/>
+<text x="527.0" y="451" text-anchor="middle" class="tick">260</text>
+<line x1="82" y1="433.0" x2="527" y2="433.0" stroke="#e2e8f0" stroke-width="1"/>
+<line x1="77" y1="433.0" x2="82" y2="433.0" stroke="#475569" stroke-width="1.2"/>
+<text x="73" y="436.5" text-anchor="end" class="tick">-14</text>
+<line x1="82" y1="368.0" x2="527" y2="368.0" stroke="#e2e8f0" stroke-width="1"/>
+<line x1="77" y1="368.0" x2="82" y2="368.0" stroke="#475569" stroke-width="1.2"/>
+<text x="73" y="371.5" text-anchor="end" class="tick">-10</text>
+<line x1="82" y1="303.0" x2="527" y2="303.0" stroke="#e2e8f0" stroke-width="1"/>
+<line x1="77" y1="303.0" x2="82" y2="303.0" stroke="#475569" stroke-width="1.2"/>
+<text x="73" y="306.5" text-anchor="end" class="tick">-6</text>
+<line x1="82" y1="238.0" x2="527" y2="238.0" stroke="#e2e8f0" stroke-width="1"/>
+<line x1="77" y1="238.0" x2="82" y2="238.0" stroke="#475569" stroke-width="1.2"/>
+<text x="73" y="241.5" text-anchor="end" class="tick">-2</text>
+<line x1="82" y1="173.0" x2="527" y2="173.0" stroke="#e2e8f0" stroke-width="1"/>
+<line x1="77" y1="173.0" x2="82" y2="173.0" stroke="#475569" stroke-width="1.2"/>
+<text x="73" y="176.5" text-anchor="end" class="tick">2</text>
+<line x1="82" y1="108.0" x2="527" y2="108.0" stroke="#e2e8f0" stroke-width="1"/>
+<line x1="77" y1="108.0" x2="82" y2="108.0" stroke="#475569" stroke-width="1.2"/>
+<text x="73" y="111.5" text-anchor="end" class="tick">6</text>
+<text x="304.5" y="471" text-anchor="middle" class="axis-label">Distancia real no silo (cm)</text>
+<text x="36.0" y="270.5" text-anchor="middle" class="axis-label" transform="rotate(-90 36.0 270.5)">Erro de medicao: d_medido - d_real (cm)</text>
+<line x1="82.0" y1="205.5" x2="527.0" y2="205.5" stroke="#0f172a" stroke-width="1.5" stroke-dasharray="5,4"/>
+<polyline points="119.1,186.3 193.2,179.0 286.0,181.3 397.2,184.5 489.9,162.4" fill="none" stroke="#2563eb" stroke-width="1.8" stroke-dasharray="5,3"/>
+<polyline points="119.1,203.5 193.2,200.9 286.0,209.0 397.2,219.1 489.9,203.0" fill="none" stroke="#2563eb" stroke-width="2.2"/>
+<rect x="115.1" y="182.3" width="8" height="8" fill="#ffffff" stroke="#2563eb" stroke-width="1.7"/>
+<circle cx="119.1" cy="203.5" r="4.5" fill="#2563eb" stroke="#0f172a" stroke-width="1"/>
+<rect x="189.2" y="175.0" width="8" height="8" fill="#ffffff" stroke="#2563eb" stroke-width="1.7"/>
+<circle cx="193.2" cy="200.9" r="4.5" fill="#2563eb" stroke="#0f172a" stroke-width="1"/>
+<rect x="282.0" y="177.3" width="8" height="8" fill="#ffffff" stroke="#2563eb" stroke-width="1.7"/>
+<circle cx="286.0" cy="209.0" r="4.5" fill="#2563eb" stroke="#0f172a" stroke-width="1"/>
+<rect x="393.2" y="180.5" width="8" height="8" fill="#ffffff" stroke="#2563eb" stroke-width="1.7"/>
+<circle cx="397.2" cy="219.1" r="4.5" fill="#2563eb" stroke="#0f172a" stroke-width="1"/>
+<rect x="485.9" y="158.4" width="8" height="8" fill="#ffffff" stroke="#2563eb" stroke-width="1.7"/>
+<circle cx="489.9" cy="203.0" r="4.5" fill="#2563eb" stroke="#0f172a" stroke-width="1"/>
+<polyline points="119.1,195.0 193.2,208.6 286.0,208.8 397.2,227.0 489.9,228.8" fill="none" stroke="#16a34a" stroke-width="1.8" stroke-dasharray="5,3"/>
+<polyline points="119.1,200.5 193.2,207.4 286.0,199.0 397.2,207.2 489.9,200.3" fill="none" stroke="#16a34a" stroke-width="2.2"/>
+<rect x="115.1" y="191.0" width="8" height="8" fill="#ffffff" stroke="#16a34a" stroke-width="1.7"/>
+<circle cx="119.1" cy="200.5" r="4.5" fill="#16a34a" stroke="#0f172a" stroke-width="1"/>
+<rect x="189.2" y="204.6" width="8" height="8" fill="#ffffff" stroke="#16a34a" stroke-width="1.7"/>
+<circle cx="193.2" cy="207.4" r="4.5" fill="#16a34a" stroke="#0f172a" stroke-width="1"/>
+<rect x="282.0" y="204.8" width="8" height="8" fill="#ffffff" stroke="#16a34a" stroke-width="1.7"/>
+<circle cx="286.0" cy="199.0" r="4.5" fill="#16a34a" stroke="#0f172a" stroke-width="1"/>
+<rect x="393.2" y="223.0" width="8" height="8" fill="#ffffff" stroke="#16a34a" stroke-width="1.7"/>
+<circle cx="397.2" cy="207.2" r="4.5" fill="#16a34a" stroke="#0f172a" stroke-width="1"/>
+<rect x="485.9" y="224.8" width="8" height="8" fill="#ffffff" stroke="#16a34a" stroke-width="1.7"/>
+<circle cx="489.9" cy="200.3" r="4.5" fill="#16a34a" stroke="#0f172a" stroke-width="1"/>
+<polyline points="119.1,222.1 193.2,265.4 286.0,279.0 397.2,323.4 489.9,367.6" fill="none" stroke="#ea580c" stroke-width="1.8" stroke-dasharray="5,3"/>
+<polyline points="119.1,205.5 193.2,221.0 286.0,197.9 397.2,199.6 489.9,208.5" fill="none" stroke="#ea580c" stroke-width="2.2"/>
+<rect x="115.1" y="218.1" width="8" height="8" fill="#ffffff" stroke="#ea580c" stroke-width="1.7"/>
+<circle cx="119.1" cy="205.5" r="4.5" fill="#ea580c" stroke="#0f172a" stroke-width="1"/>
+<rect x="189.2" y="261.4" width="8" height="8" fill="#ffffff" stroke="#ea580c" stroke-width="1.7"/>
+<circle cx="193.2" cy="221.0" r="4.5" fill="#ea580c" stroke="#0f172a" stroke-width="1"/>
+<rect x="282.0" y="275.0" width="8" height="8" fill="#ffffff" stroke="#ea580c" stroke-width="1.7"/>
+<circle cx="286.0" cy="197.9" r="4.5" fill="#ea580c" stroke="#0f172a" stroke-width="1"/>
+<rect x="393.2" y="319.4" width="8" height="8" fill="#ffffff" stroke="#ea580c" stroke-width="1.7"/>
+<circle cx="397.2" cy="199.6" r="4.5" fill="#ea580c" stroke="#0f172a" stroke-width="1"/>
+<rect x="485.9" y="363.6" width="8" height="8" fill="#ffffff" stroke="#ea580c" stroke-width="1.7"/>
+<circle cx="489.9" cy="208.5" r="4.5" fill="#ea580c" stroke="#0f172a" stroke-width="1"/>
+<rect x="94" y="326" width="305" height="64" fill="#f8fafc" fill-opacity="0.95" stroke="#ea580c" stroke-width="1.1" rx="5"/>
+<text x="103" y="344" class="stat">Sem comp. (343 m/s): RMSE=3.71 cm | Max=9.98 cm</text>
+<text x="103" y="360" class="stat">Comp. v(T) + offset: RMSE=0.41 cm | Max=0.95 cm</text>
+<text x="103" y="376" class="stat">Reducao do erro maximo: 90.4%</text>
+<text x="628" y="96" class="panel-title">B) Curva Linear Final (Compensacao Termica + Remocao de Offset)</text>
+<rect x="628" y="108" width="445" height="325" fill="#fcfdff" stroke="#94a3b8" stroke-width="1.2"/>
+<line x1="628.0" y1="108" x2="628.0" y2="433" stroke="#e2e8f0" stroke-width="1"/>
+<line x1="628.0" y1="433" x2="628.0" y2="438" stroke="#475569" stroke-width="1.2"/>
+<text x="628.0" y="451" text-anchor="middle" class="tick">20</text>
+<line x1="702.2" y1="108" x2="702.2" y2="433" stroke="#e2e8f0" stroke-width="1"/>
+<line x1="702.2" y1="433" x2="702.2" y2="438" stroke="#475569" stroke-width="1.2"/>
+<text x="702.2" y="451" text-anchor="middle" class="tick">60</text>
+<line x1="776.3" y1="108" x2="776.3" y2="433" stroke="#e2e8f0" stroke-width="1"/>
+<line x1="776.3" y1="433" x2="776.3" y2="438" stroke="#475569" stroke-width="1.2"/>
+<text x="776.3" y="451" text-anchor="middle" class="tick">100</text>
+<line x1="850.5" y1="108" x2="850.5" y2="433" stroke="#e2e8f0" stroke-width="1"/>
+<line x1="850.5" y1="433" x2="850.5" y2="438" stroke="#475569" stroke-width="1.2"/>
+<text x="850.5" y="451" text-anchor="middle" class="tick">140</text>
+<line x1="924.7" y1="108" x2="924.7" y2="433" stroke="#e2e8f0" stroke-width="1"/>
+<line x1="924.7" y1="433" x2="924.7" y2="438" stroke="#475569" stroke-width="1.2"/>
+<text x="924.7" y="451" text-anchor="middle" class="tick">180</text>
+<line x1="998.8" y1="108" x2="998.8" y2="433" stroke="#e2e8f0" stroke-width="1"/>
+<line x1="998.8" y1="433" x2="998.8" y2="438" stroke="#475569" stroke-width="1.2"/>
+<text x="998.8" y="451" text-anchor="middle" class="tick">220</text>
+<line x1="1073.0" y1="108" x2="1073.0" y2="433" stroke="#e2e8f0" stroke-width="1"/>
+<line x1="1073.0" y1="433" x2="1073.0" y2="438" stroke="#475569" stroke-width="1.2"/>
+<text x="1073.0" y="451" text-anchor="middle" class="tick">260</text>
+<line x1="628" y1="433.0" x2="1073" y2="433.0" stroke="#e2e8f0" stroke-width="1"/>
+<line x1="623" y1="433.0" x2="628" y2="433.0" stroke="#475569" stroke-width="1.2"/>
+<text x="619" y="436.5" text-anchor="end" class="tick">20</text>
+<line x1="628" y1="378.8" x2="1073" y2="378.8" stroke="#e2e8f0" stroke-width="1"/>
+<line x1="623" y1="378.8" x2="628" y2="378.8" stroke="#475569" stroke-width="1.2"/>
+<text x="619" y="382.3" text-anchor="end" class="tick">60</text>
+<line x1="628" y1="324.7" x2="1073" y2="324.7" stroke="#e2e8f0" stroke-width="1"/>
+<line x1="623" y1="324.7" x2="628" y2="324.7" stroke="#475569" stroke-width="1.2"/>
+<text x="619" y="328.2" text-anchor="end" class="tick">100</text>
+<line x1="628" y1="270.5" x2="1073" y2="270.5" stroke="#e2e8f0" stroke-width="1"/>
+<line x1="623" y1="270.5" x2="628" y2="270.5" stroke="#475569" stroke-width="1.2"/>
+<text x="619" y="274.0" text-anchor="end" class="tick">140</text>
+<line x1="628" y1="216.3" x2="1073" y2="216.3" stroke="#e2e8f0" stroke-width="1"/>
+<line x1="623" y1="216.3" x2="628" y2="216.3" stroke="#475569" stroke-width="1.2"/>
+<text x="619" y="219.8" text-anchor="end" class="tick">180</text>
+<line x1="628" y1="162.2" x2="1073" y2="162.2" stroke="#e2e8f0" stroke-width="1"/>
+<line x1="623" y1="162.2" x2="628" y2="162.2" stroke="#475569" stroke-width="1.2"/>
+<text x="619" y="165.7" text-anchor="end" class="tick">220</text>
+<line x1="628" y1="108.0" x2="1073" y2="108.0" stroke="#e2e8f0" stroke-width="1"/>
+<line x1="623" y1="108.0" x2="628" y2="108.0" stroke="#475569" stroke-width="1.2"/>
+<text x="619" y="111.5" text-anchor="end" class="tick">260</text>
+<text x="850.5" y="471" text-anchor="middle" class="axis-label">Distancia compensada termicamente d_comp (cm)</text>
+<text x="582.0" y="270.5" text-anchor="middle" class="axis-label" transform="rotate(-90 582.0 270.5)">Distancia real de referencia (cm)</text>
+<line x1="628.0" y1="433.0" x2="1073.0" y2="108.0" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="5,4"/>
+<line x1="655.8" y1="413.7" x2="1050.8" y2="125.1" stroke="#0f766e" stroke-width="2.4"/>
+<circle cx="666.7" cy="405.9" r="4.8" fill="#2563eb" stroke="#0f172a" stroke-width="1"/>
+<circle cx="741.1" cy="351.8" r="4.8" fill="#2563eb" stroke="#0f172a" stroke-width="1"/>
+<circle cx="832.9" cy="284.0" r="4.8" fill="#2563eb" stroke="#0f172a" stroke-width="1"/>
+<circle cx="942.9" cy="202.8" r="4.8" fill="#2563eb" stroke="#0f172a" stroke-width="1"/>
+<circle cx="1037.4" cy="135.1" r="4.8" fill="#2563eb" stroke="#0f172a" stroke-width="1"/>
+<circle cx="667.0" cy="405.9" r="4.8" fill="#16a34a" stroke="#0f172a" stroke-width="1"/>
+<circle cx="740.4" cy="351.8" r="4.8" fill="#16a34a" stroke="#0f172a" stroke-width="1"/>
+<circle cx="834.0" cy="284.0" r="4.8" fill="#16a34a" stroke="#0f172a" stroke-width="1"/>
+<circle cx="944.3" cy="202.8" r="4.8" fill="#16a34a" stroke="#0f172a" stroke-width="1"/>
+<circle cx="1037.7" cy="135.1" r="4.8" fill="#16a34a" stroke="#0f172a" stroke-width="1"/>
+<circle cx="666.5" cy="405.9" r="4.8" fill="#ea580c" stroke="#0f172a" stroke-width="1"/>
+<circle cx="738.8" cy="351.8" r="4.8" fill="#ea580c" stroke="#0f172a" stroke-width="1"/>
+<circle cx="834.1" cy="284.0" r="4.8" fill="#ea580c" stroke="#0f172a" stroke-width="1"/>
+<circle cx="945.1" cy="202.8" r="4.8" fill="#ea580c" stroke="#0f172a" stroke-width="1"/>
+<circle cx="1036.8" cy="135.1" r="4.8" fill="#ea580c" stroke="#0f172a" stroke-width="1"/>
+<rect x="640" y="120" width="295" height="80" fill="#f8fafc" fill-opacity="0.95" stroke="#0f766e" stroke-width="1.1" rx="5"/>
+<text x="649" y="138" class="stat">d_cal = 1.00049 * d_comp -0.769 cm</text>
+<text x="649" y="154" class="stat">Offset mecanico removido: 0.77 cm</text>
+<text x="649" y="170" class="stat">R2 = 0.999968</text>
+<text x="649" y="186" class="stat">MAPE = 0.30% (40 a 240 cm)</text>
+<circle cx="60" cy="478" r="5" fill="#2563eb" stroke="#0f172a" stroke-width="1"/>
+<text x="70" y="482" class="legend">15 C (Inverno, v=340,4 m/s)</text>
+<circle cx="305" cy="478" r="5" fill="#16a34a" stroke="#0f172a" stroke-width="1"/>
+<text x="315" y="482" class="legend">25 C (Padrao, v=346,5 m/s)</text>
+<circle cx="550" cy="478" r="5" fill="#ea580c" stroke="#0f172a" stroke-width="1"/>
+<text x="560" y="482" class="legend">45 C (Silo ao sol, v=358,6 m/s)</text>
+<rect x="805" y="473" width="9" height="9" fill="#ffffff" stroke="#475569" stroke-width="1.6"/>
+<text x="820" y="482" class="legend">Tracejado = 343 m/s fixo</text>
+<text x="30" y="498" class="footer">AVISO: Dados sinteticos de bancada (exemplo) gerados para validacao do pipeline AviSense-OestePR — PPGTCA / TCA29 (UTFPR Medianeira). Barras de erro: +/- 1 desvio-padrao (triplicata, n=3).</text>
+</svg>

@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 520" width="1120" height="520">
+<style>
+  text { font-family: 'Segoe UI', Arial, Helvetica, sans-serif; fill: #1e293b; }
+  .title { font-size: 18px; font-weight: 700; fill: #0f172a; }
+  .subtitle { font-size: 12px; fill: #475569; }
+  .panel-title { font-size: 14px; font-weight: 700; fill: #0f172a; }
+  .axis-label { font-size: 11.5px; font-weight: 600; fill: #334155; }
+  .tick { font-size: 10.5px; fill: #475569; }
+  .legend { font-size: 11px; fill: #1e293b; }
+  .stat { font-size: 10.8px; font-family: Consolas, 'Courier New', monospace; fill: #0f172a; }
+  .footer { font-size: 10.5px; fill: #64748b; font-style: italic; }
+</style>
+<rect x="0" y="0" width="1120" height="520" fill="#f8fafc" rx="10"/>
+<rect x="12" y="12" width="1096" height="496" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2" rx="8"/>
+<text x="30" y="40" class="title">04. Calibracao do No de Manejo — Vazao de Agua (YF-S201) e Balanca de Aves (HX711)</text>
+<text x="30" y="58" class="subtitle">Determinacao gravimetrica do fator K real (YF-S201) e regressao linear com massas-padrao (HX711 24 bits)</text>
+<line x1="28" y1="68" x2="1092" y2="68" stroke="#e2e8f0" stroke-width="1.2"/>
+<text x="82" y="96" class="panel-title">A) Hidrometro YF-S201 (K nominal 7,5 vs. K calibrado)</text>
+<rect x="82" y="108" width="445" height="325" fill="#fcfdff" stroke="#94a3b8" stroke-width="1.2"/>
+<line x1="82.0" y1="108" x2="82.0" y2="433" stroke="#e2e8f0" stroke-width="1"/>
+<line x1="82.0" y1="433" x2="82.0" y2="438" stroke="#475569" stroke-width="1.2"/>
+<text x="82.0" y="451" text-anchor="middle" class="tick">0</text>
+<line x1="171.0" y1="108" x2="171.0" y2="433" stroke="#e2e8f0" stroke-width="1"/>
+<line x1="171.0" y1="433" x2="171.0" y2="438" stroke="#475569" stroke-width="1.2"/>
+<text x="171.0" y="451" text-anchor="middle" class="tick">34</text>
+<line x1="260.0" y1="108" x2="260.0" y2="433" stroke="#e2e8f0" stroke-width="1"/>
+<line x1="260.0" y1="433" x2="260.0" y2="438" stroke="#475569" stroke-width="1.2"/>
+<text x="260.0" y="451" text-anchor="middle" class="tick">68</text>
+<line x1="349.0" y1="108" x2="349.0" y2="433" stroke="#e2e8f0" stroke-width="1"/>
+<line x1="349.0" y1="433" x2="349.0" y2="438" stroke="#475569" stroke-width="1.2"/>
+<text x="349.0" y="451" text-anchor="middle" class="tick">102</text>
+<line x1="438.0" y1="108" x2="438.0" y2="433" stroke="#e2e8f0" stroke-width="1"/>
+<line x1="438.0" y1="433" x2="438.0" y2="438" stroke="#475569" stroke-width="1.2"/>
+<text x="438.0" y="451" text-anchor="middle" class="tick">136</text>
+<line x1="527.0" y1="108" x2="527.0" y2="433" stroke="#e2e8f0" stroke-width="1"/>
+<line x1="527.0" y1="433" x2="527.0" y2="438" stroke="#475569" stroke-width="1.2"/>
+<text x="527.0" y="451" text-anchor="middle" class="tick">170</text>
+<line x1="82" y1="433.0" x2="527" y2="433.0" stroke="#e2e8f0" stroke-width="1"/>
+<line x1="77" y1="433.0" x2="82" y2="433.0" stroke="#475569" stroke-width="1.2"/>
+<text x="73" y="436.5" text-anchor="end" class="tick">0</text>
+<line x1="82" y1="368.0" x2="527" y2="368.0" stroke="#e2e8f0" stroke-width="1"/>
+<line x1="77" y1="368.0" x2="82" y2="368.0" stroke="#475569" stroke-width="1.2"/>
+<text x="73" y="371.5" text-anchor="end" class="tick">5</text>
+<line x1="82" y1="303.0" x2="527" y2="303.0" stroke="#e2e8f0" stroke-width="1"/>
+<line x1="77" y1="303.0" x2="82" y2="303.0" stroke="#475569" stroke-width="1.2"/>
+<text x="73" y="306.5" text-anchor="end" class="tick">10</text>
+<line x1="82" y1="238.0" x2="527" y2="238.0" stroke="#e2e8f0" stroke-width="1"/>
+<line x1="77" y1="238.0" x2="82" y2="238.0" stroke="#475569" stroke-width="1.2"/>
+<text x="73" y="241.5" text-anchor="end" class="tick">15</text>
+<line x1="82" y1="173.0" x2="527" y2="173.0" stroke="#e2e8f0" stroke-width="1"/>
+<line x1="77" y1="173.0" x2="82" y2="173.0" stroke="#475569" stroke-width="1.2"/>
+<text x="73" y="176.5" text-anchor="end" class="tick">20</text>
+<line x1="82" y1="108.0" x2="527" y2="108.0" stroke="#e2e8f0" stroke-width="1"/>
+<line x1="77" y1="108.0" x2="82" y2="108.0" stroke="#475569" stroke-width="1.2"/>
+<text x="73" y="111.5" text-anchor="end" class="tick">25</text>
+<text x="304.5" y="471" text-anchor="middle" class="axis-label">Frequencia de pulsos Hall medida (Hz)</text>
+<text x="36.0" y="270.5" text-anchor="middle" class="axis-label" transform="rotate(-90 36.0 270.5)">Vazao gravimetrica real (L/min)</text>
+<line x1="82.0" y1="433.0" x2="513.9" y2="147.0" stroke="#dc2626" stroke-width="1.7" stroke-dasharray="6,4"/>
+<line x1="95.1" y1="421.8" x2="500.8" y2="133.2" stroke="#0284c7" stroke-width="2.4"/>
+<line x1="116.2" y1="407.0" x2="122.2" y2="407.0" stroke="#0369a1" stroke-width="1.5"/>
+<circle cx="119.2" cy="407.0" r="5" fill="#0ea5e9" stroke="#0c4a6e" stroke-width="1.3"/>
+<line x1="164.4" y1="368.0" x2="170.4" y2="368.0" stroke="#0369a1" stroke-width="1.5"/>
+<circle cx="167.4" cy="368.0" r="5" fill="#0ea5e9" stroke="#0c4a6e" stroke-width="1.3"/>
+<line x1="256.2" y1="303.0" x2="262.2" y2="303.0" stroke="#0369a1" stroke-width="1.5"/>
+<circle cx="259.2" cy="303.0" r="5" fill="#0ea5e9" stroke="#0c4a6e" stroke-width="1.3"/>
+<line x1="354.4" y1="238.0" x2="360.4" y2="238.0" stroke="#0369a1" stroke-width="1.5"/>
+<circle cx="357.4" cy="238.0" r="5" fill="#0ea5e9" stroke="#0c4a6e" stroke-width="1.3"/>
+<line x1="476.5" y1="147.0" x2="484.5" y2="147.0" stroke="#0369a1" stroke-width="1.5"/>
+<circle cx="480.5" cy="147.0" r="5" fill="#0ea5e9" stroke="#0c4a6e" stroke-width="1.3"/>
+<rect x="94" y="120" width="295" height="80" fill="#f8fafc" fill-opacity="0.95" stroke="#0284c7" stroke-width="1.1" rx="5"/>
+<text x="103" y="138" class="stat">K nominal: 7.50 -&gt; K real: 6.98 Hz/(L/min)</text>
+<text x="103" y="154" class="stat">Fator: 419.0 pulsos/L</text>
+<text x="103" y="170" class="stat">RMSE nominal: 1.02 -&gt; cal.: 0.17 L/min</text>
+<text x="103" y="186" class="stat">R2 = 0.99945 | MAPE = 3.20%</text>
+<text x="628" y="96" class="panel-title">B) Balanca Suspensa de Aves (HX711 10 SPS + Celula 5 kg)</text>
+<rect x="628" y="108" width="445" height="325" fill="#fcfdff" stroke="#94a3b8" stroke-width="1.2"/>
+<line x1="628.0" y1="108" x2="628.0" y2="433" stroke="#e2e8f0" stroke-width="1"/>
+<line x1="628.0" y1="433" x2="628.0" y2="438" stroke="#475569" stroke-width="1.2"/>
+<text x="628.0" y="451" text-anchor="middle" class="tick">0</text>
+<line x1="702.2" y1="108" x2="702.2" y2="433" stroke="#e2e8f0" stroke-width="1"/>
+<line x1="702.2" y1="433" x2="702.2" y2="438" stroke="#475569" stroke-width="1.2"/>
+<text x="702.2" y="451" text-anchor="middle" class="tick">300</text>
+<line x1="776.3" y1="108" x2="776.3" y2="433" stroke="#e2e8f0" stroke-width="1"/>
+<line x1="776.3" y1="433" x2="776.3" y2="438" stroke="#475569" stroke-width="1.2"/>
+<text x="776.3" y="451" text-anchor="middle" class="tick">600</text>
+<line x1="850.5" y1="108" x2="850.5" y2="433" stroke="#e2e8f0" stroke-width="1"/>
+<line x1="850.5" y1="433" x2="850.5" y2="438" stroke="#475569" stroke-width="1.2"/>
+<text x="850.5" y="451" text-anchor="middle" class="tick">900</text>
+<line x1="924.7" y1="108" x2="924.7" y2="433" stroke="#e2e8f0" stroke-width="1"/>
+<line x1="924.7" y1="433" x2="924.7" y2="438" stroke="#475569" stroke-width="1.2"/>
+<text x="924.7" y="451" text-anchor="middle" class="tick">1200</text>
+<line x1="998.8" y1="108" x2="998.8" y2="433" stroke="#e2e8f0" stroke-width="1"/>
+<line x1="998.8" y1="433" x2="998.8" y2="438" stroke="#475569" stroke-width="1.2"/>
+<text x="998.8" y="451" text-anchor="middle" class="tick">1500</text>
+<line x1="1073.0" y1="108" x2="1073.0" y2="433" stroke="#e2e8f0" stroke-width="1"/>
+<line x1="1073.0" y1="433" x2="1073.0" y2="438" stroke="#475569" stroke-width="1.2"/>
+<text x="1073.0" y="451" text-anchor="middle" class="tick">1800</text>
+<line x1="628" y1="433.0" x2="1073" y2="433.0" stroke="#e2e8f0" stroke-width="1"/>
+<line x1="623" y1="433.0" x2="628" y2="433.0" stroke="#475569" stroke-width="1.2"/>
+<text x="619" y="436.5" text-anchor="end" class="tick">0</text>
+<line x1="628" y1="368.0" x2="1073" y2="368.0" stroke="#e2e8f0" stroke-width="1"/>
+<line x1="623" y1="368.0" x2="628" y2="368.0" stroke="#475569" stroke-width="1.2"/>
+<text x="619" y="371.5" text-anchor="end" class="tick">900</text>
+<line x1="628" y1="303.0" x2="1073" y2="303.0" stroke="#e2e8f0" stroke-width="1"/>
+<line x1="623" y1="303.0" x2="628" y2="303.0" stroke="#475569" stroke-width="1.2"/>
+<text x="619" y="306.5" text-anchor="end" class="tick">1800</text>
+<line x1="628" y1="238.0" x2="1073" y2="238.0" stroke="#e2e8f0" stroke-width="1"/>
+<line x1="623" y1="238.0" x2="628" y2="238.0" stroke="#475569" stroke-width="1.2"/>
+<text x="619" y="241.5" text-anchor="end" class="tick">2700</text>
+<line x1="628" y1="173.0" x2="1073" y2="173.0" stroke="#e2e8f0" stroke-width="1"/>
+<line x1="623" y1="173.0" x2="628" y2="173.0" stroke="#475569" stroke-width="1.2"/>
+<text x="619" y="176.5" text-anchor="end" class="tick">3600</text>
+<line x1="628" y1="108.0" x2="1073" y2="108.0" stroke="#e2e8f0" stroke-width="1"/>
+<line x1="623" y1="108.0" x2="628" y2="108.0" stroke="#475569" stroke-width="1.2"/>
+<text x="619" y="111.5" text-anchor="end" class="tick">4500</text>
+<text x="850.5" y="471" text-anchor="middle" class="axis-label">Contagem liquida ADC HX711 (x 1.000 counts)</text>
+<text x="582.0" y="270.5" text-anchor="middle" class="axis-label" transform="rotate(-90 582.0 270.5)">Massa-padrao certificada (g)</text>
+<line x1="628.0" y1="433.1" x2="1060.6" y2="138.1" stroke="#7c3aed" stroke-width="2.4"/>
+<circle cx="628.0" cy="433.0" r="5" fill="#8b5cf6" stroke="#4c1d95" stroke-width="1.3"/>
+<circle cx="681.0" cy="396.9" r="5" fill="#8b5cf6" stroke="#4c1d95" stroke-width="1.3"/>
+<circle cx="734.5" cy="360.8" r="5" fill="#8b5cf6" stroke="#4c1d95" stroke-width="1.3"/>
+<circle cx="839.9" cy="288.6" r="5" fill="#8b5cf6" stroke="#4c1d95" stroke-width="1.3"/>
+<circle cx="945.8" cy="216.3" r="5" fill="#8b5cf6" stroke="#4c1d95" stroke-width="1.3"/>
+<circle cx="1051.8" cy="144.1" r="5" fill="#8b5cf6" stroke="#4c1d95" stroke-width="1.3"/>
+<rect x="640" y="120" width="295" height="80" fill="#f8fafc" fill-opacity="0.95" stroke="#7c3aed" stroke-width="1.1" rx="5"/>
+<text x="649" y="138" class="stat">Escala: 428.45 counts/g</text>
+<text x="649" y="154" class="stat">R2 = 0.9999980</text>
+<text x="649" y="170" class="stat">RMSE = 2.11 g (0 a 4.000 g)</text>
+<text x="649" y="186" class="stat">Erro max: 4.50 g (0.09% FE 5 kg)</text>
+<line x1="250" y1="478" x2="285" y2="478" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="6,4"/>
+<text x="292" y="482" class="legend">Curva nominal datasheet YF-S201 (K=7,5)</text>
+<line x1="590" y1="478" x2="625" y2="478" stroke="#0284c7" stroke-width="2.4"/>
+<text x="632" y="482" class="legend">Ajuste calibrado MQO</text>
+<circle cx="805" cy="478" r="4.8" fill="#8b5cf6" stroke="#4c1d95" stroke-width="1.3"/>
+<text x="816" y="482" class="legend">Media de triplicata</text>
+<text x="30" y="498" class="footer">AVISO: Dados sinteticos de bancada (exemplo) gerados para validacao do pipeline AviSense-OestePR — PPGTCA / TCA29 (UTFPR Medianeira). Barras de erro: +/- 1 desvio-padrao (triplicata, n=3).</text>
+</svg>
