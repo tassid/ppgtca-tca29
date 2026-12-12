@@ -41,8 +41,9 @@ flowchart LR
 | [`docs/02-catalogo-sensores.md`](docs/02-catalogo-sensores.md) | Catálogo técnico detalhado de 10 famílias de sensores de baixo custo, princípios físicos, limites, posicionamento no galpão e matriz comparativa |
 | [`docs/03-circuitos-e-implementacao.md`](docs/03-circuitos-e-implementacao.md) | Guia de engenharia elétrica pino a pino, condicionamento $5\text{ V}\to 3{,}3\text{ V}$, proteção EMI/Snubber/Flyback, isolamento `JD-VCC` e roteiro de montagem |
 | [`circuitos/`](circuitos/) | **4 esquemas elétricos vetoriais em SVG:** nó de ambiência, módulo de atuadores (relés + MOSFET PWM/VFD), nó silo/água/balança e topologia rural `ESP-NOW`/`LoRa 915 MHz` |
+| [`docs/04-custos-bom-viabilidade.md`](docs/04-custos-bom-viabilidade.md) | Levantamento de custos (BOM em 3 níveis), OPEX/TCO por ave, comparativo com controladores comerciais e análise VPL/TIR/*payback* (base Embrapa CIAS PR) |
+| [`dados/bom_custos.csv`](dados/bom_custos.csv) | Planilha estruturada com 51 itens cotados no mercado brasileiro (mínimo, médio e máximo) nos 3 níveis de implantação |
 | [`docs/index.html`](docs/index.html) | Dashboard IoT interativo de monitoramento avícola (compatível com GitHub Pages) |
-| `docs/04-custos-bom-viabilidade.md` | *(Ciclo 4)* BOM realista em 3 níveis, preços no Brasil e payback frente a controladores comerciais |
 | `calibracao/` | *(Ciclo 5)* Protocolos de calibração, scripts Python (regressão linear, $R^2$, compensação T/UR) e gráficos |
 | `docs/06-regioes-oeste-parana.md` | *(Ciclo 6)* Estudo geográfico, climático e agroindustrial de implantação no Oeste do PR |
 | `firmware/` | *(Ciclo 7)* Código ESP32 modular (I2C/ADC/PWM/ESP-NOW/MQTT) + `diagram.json` Wokwi |
@@ -59,7 +60,7 @@ flowchart LR
 | **01** | Fundação, Arquitetura 5 Camadas, 11 Referências e Base do Dashboard IoT | Concluído | [#1](https://github.com/tassid/ppgtca-tca29/pull/1) |
 | **02** | Catálogo Técnico Completo de Sensores de Baixo Custo na Avicultura | Concluído | [#2](https://github.com/tassid/ppgtca-tca29/pull/2) |
 | **03** | Esquemas Elétricos e Circuitos Desenhados em SVG (Pino a Pino + EMI) | Concluído | [#3](https://github.com/tassid/ppgtca-tca29/pull/3) |
-| **04** | Levantamento de Custos (BOM em 3 Tiers) e Análise de Viabilidade/Payback | Pendente | — |
+| **04** | Levantamento de Custos (BOM em 3 Tiers) e Análise de Viabilidade/Payback | Concluído | [#4](https://github.com/tassid/ppgtca-tca29/pull/4) |
 | **05** | Metodologia de Calibração, Compensação T/UR, Scripts Python e Validação | Pendente | — |
 | **06** | Estudo de Implantação no Oeste do Paraná (Municípios, Clima e Cooperativas) | Pendente | — |
 | **07** | Firmware ESP32 Completo + Controle Malha Fechada + Simulação Wokwi | Pendente | — |
