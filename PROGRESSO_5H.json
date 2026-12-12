@@ -6,8 +6,8 @@
   "duracao_total_horas": 5,
   "intervalo_minutos": 30,
   "total_ciclos": 10,
-  "ciclo_atual": 4,
-  "proximo_ciclo": 5,
+  "ciclo_atual": 5,
+  "proximo_ciclo": 6,
   "concluido": false,
   "ciclos": [
     {
@@ -69,13 +69,19 @@
       "numero": 5,
       "titulo": "Metodologia de Calibração, Compensação T/UR, Scripts Python e Validação",
       "branch": "ciclo-05-calibracao-validacao",
-      "status": "pendente",
-      "pr": null,
+      "status": "concluido",
+      "pr": 5,
       "entregas": [
         "docs/05-metodologia-calibracao-validacao.md",
         "calibracao/calibracao_sensores.py",
         "calibracao/dados_bancada_exemplo.csv",
-        "calibracao/graficos/"
+        "calibracao/relatorio_calibracao_exemplo.json",
+        "calibracao/graficos/01-calibracao-bme280-temp-ur.svg",
+        "calibracao/graficos/02-calibracao-mq135-compensacao-tur.svg",
+        "calibracao/graficos/03-calibracao-hcsr04-compensacao-termica.svg",
+        "calibracao/graficos/04-calibracao-manejo-yfs201-hx711.svg",
+        "README.md",
+        "PROGRESSO_5H.json"
       ]
     },
     {

@@ -1,0 +1,59 @@
+sensor,grandeza,unidade_ref,valor_ref,unidade_medida,rep1,rep2,rep3,temp_amb_c,ur_amb_pct,condicao_ensaio,origem_dados,observacao
+BME280_T,Temperatura do ar,C,10.00,C,10.5749,10.5082,10.5189,10.0,60.0,Banho/Camara termostatizada,SINTETICO_EXEMPLO_BANCADA,Triplicata vs termometro digital calibrado
+BME280_T,Temperatura do ar,C,18.00,C,18.9303,18.6868,18.7886,18.0,60.0,Banho/Camara termostatizada,SINTETICO_EXEMPLO_BANCADA,Triplicata vs termometro digital calibrado
+BME280_T,Temperatura do ar,C,25.00,C,25.9040,26.1035,25.9521,25.0,60.0,Banho/Camara termostatizada,SINTETICO_EXEMPLO_BANCADA,Triplicata vs termometro digital calibrado
+BME280_T,Temperatura do ar,C,32.00,C,32.6893,32.9071,33.0010,32.0,60.0,Banho/Camara termostatizada,SINTETICO_EXEMPLO_BANCADA,Triplicata vs termometro digital calibrado
+BME280_T,Temperatura do ar,C,38.00,C,38.5088,38.5188,38.7839,38.0,60.0,Banho/Camara termostatizada,SINTETICO_EXEMPLO_BANCADA,Triplicata vs termometro digital calibrado
+BME280_T,Temperatura do ar,C,44.00,C,45.3274,45.2143,45.2499,44.0,60.0,Banho/Camara termostatizada,SINTETICO_EXEMPLO_BANCADA,Triplicata vs termometro digital calibrado
+BME280_UR,Umidade relativa,%UR,32.80,%UR,29.2681,31.1795,30.6107,25.0,32.8,Solucao saturada MgCl2 (ASTM E104),SINTETICO_EXEMPLO_BANCADA,Equilibrio higrometrico 60 min a 25 C
+BME280_UR,Umidade relativa,%UR,43.20,%UR,41.4018,40.5003,40.4395,25.0,43.2,Solucao saturada K2CO3 (ASTM E104),SINTETICO_EXEMPLO_BANCADA,Equilibrio higrometrico 60 min a 25 C
+BME280_UR,Umidade relativa,%UR,52.90,%UR,50.6509,50.0152,51.1122,25.0,52.9,Solucao saturada Mg(NO3)2 (ASTM E104),SINTETICO_EXEMPLO_BANCADA,Equilibrio higrometrico 60 min a 25 C
+BME280_UR,Umidade relativa,%UR,75.30,%UR,70.6865,71.6884,71.0511,25.0,75.3,Solucao saturada NaCl (ASTM E104),SINTETICO_EXEMPLO_BANCADA,Equilibrio higrometrico 60 min a 25 C
+BME280_UR,Umidade relativa,%UR,84.30,%UR,80.1121,80.4333,80.1346,25.0,84.3,Solucao saturada KCl (ASTM E104),SINTETICO_EXEMPLO_BANCADA,Equilibrio higrometrico 60 min a 25 C
+BME280_UR,Umidade relativa,%UR,93.60,%UR,89.7947,88.7205,89.7497,25.0,93.6,Solucao saturada KNO3 (ASTM E104),SINTETICO_EXEMPLO_BANCADA,Equilibrio higrometrico 60 min a 25 C
+MQ135_NH3,Concentracao NH3,ppm,5.00,V_ADC,0.2568,0.2450,0.2411,15.0,45.0,Frio/Seco (15 C / 45% UR),SINTETICO_EXEMPLO_BANCADA,Divisor 10k/15k (k=0.60) RL=20kOhm R0=76.5kOhm pos burn-in 48h
+MQ135_NH3,Concentracao NH3,ppm,10.00,V_ADC,0.3223,0.2997,0.2945,15.0,45.0,Frio/Seco (15 C / 45% UR),SINTETICO_EXEMPLO_BANCADA,Divisor 10k/15k (k=0.60) RL=20kOhm R0=76.5kOhm pos burn-in 48h
+MQ135_NH3,Concentracao NH3,ppm,20.00,V_ADC,0.3903,0.3792,0.3925,15.0,45.0,Frio/Seco (15 C / 45% UR),SINTETICO_EXEMPLO_BANCADA,Divisor 10k/15k (k=0.60) RL=20kOhm R0=76.5kOhm pos burn-in 48h
+MQ135_NH3,Concentracao NH3,ppm,35.00,V_ADC,0.5191,0.5019,0.5088,15.0,45.0,Frio/Seco (15 C / 45% UR),SINTETICO_EXEMPLO_BANCADA,Divisor 10k/15k (k=0.60) RL=20kOhm R0=76.5kOhm pos burn-in 48h
+MQ135_NH3,Concentracao NH3,ppm,50.00,V_ADC,0.5624,0.5498,0.5629,15.0,45.0,Frio/Seco (15 C / 45% UR),SINTETICO_EXEMPLO_BANCADA,Divisor 10k/15k (k=0.60) RL=20kOhm R0=76.5kOhm pos burn-in 48h
+MQ135_NH3,Concentracao NH3,ppm,5.00,V_ADC,0.3103,0.3062,0.2932,15.0,80.0,Frio/Umido (15 C / 80% UR),SINTETICO_EXEMPLO_BANCADA,Divisor 10k/15k (k=0.60) RL=20kOhm R0=76.5kOhm pos burn-in 48h
+MQ135_NH3,Concentracao NH3,ppm,10.00,V_ADC,0.3787,0.3829,0.3800,15.0,80.0,Frio/Umido (15 C / 80% UR),SINTETICO_EXEMPLO_BANCADA,Divisor 10k/15k (k=0.60) RL=20kOhm R0=76.5kOhm pos burn-in 48h
+MQ135_NH3,Concentracao NH3,ppm,20.00,V_ADC,0.4851,0.4788,0.5048,15.0,80.0,Frio/Umido (15 C / 80% UR),SINTETICO_EXEMPLO_BANCADA,Divisor 10k/15k (k=0.60) RL=20kOhm R0=76.5kOhm pos burn-in 48h
+MQ135_NH3,Concentracao NH3,ppm,35.00,V_ADC,0.5894,0.5860,0.5961,15.0,80.0,Frio/Umido (15 C / 80% UR),SINTETICO_EXEMPLO_BANCADA,Divisor 10k/15k (k=0.60) RL=20kOhm R0=76.5kOhm pos burn-in 48h
+MQ135_NH3,Concentracao NH3,ppm,50.00,V_ADC,0.6843,0.6823,0.6757,15.0,80.0,Frio/Umido (15 C / 80% UR),SINTETICO_EXEMPLO_BANCADA,Divisor 10k/15k (k=0.60) RL=20kOhm R0=76.5kOhm pos burn-in 48h
+MQ135_NH3,Concentracao NH3,ppm,5.00,V_ADC,0.3063,0.3023,0.3128,34.0,45.0,Quente/Seco (34 C / 45% UR),SINTETICO_EXEMPLO_BANCADA,Divisor 10k/15k (k=0.60) RL=20kOhm R0=76.5kOhm pos burn-in 48h
+MQ135_NH3,Concentracao NH3,ppm,10.00,V_ADC,0.4039,0.3854,0.3906,34.0,45.0,Quente/Seco (34 C / 45% UR),SINTETICO_EXEMPLO_BANCADA,Divisor 10k/15k (k=0.60) RL=20kOhm R0=76.5kOhm pos burn-in 48h
+MQ135_NH3,Concentracao NH3,ppm,20.00,V_ADC,0.5092,0.5136,0.5234,34.0,45.0,Quente/Seco (34 C / 45% UR),SINTETICO_EXEMPLO_BANCADA,Divisor 10k/15k (k=0.60) RL=20kOhm R0=76.5kOhm pos burn-in 48h
+MQ135_NH3,Concentracao NH3,ppm,35.00,V_ADC,0.6191,0.6166,0.6282,34.0,45.0,Quente/Seco (34 C / 45% UR),SINTETICO_EXEMPLO_BANCADA,Divisor 10k/15k (k=0.60) RL=20kOhm R0=76.5kOhm pos burn-in 48h
+MQ135_NH3,Concentracao NH3,ppm,50.00,V_ADC,0.6447,0.6620,0.6808,34.0,45.0,Quente/Seco (34 C / 45% UR),SINTETICO_EXEMPLO_BANCADA,Divisor 10k/15k (k=0.60) RL=20kOhm R0=76.5kOhm pos burn-in 48h
+MQ135_NH3,Concentracao NH3,ppm,5.00,V_ADC,0.3865,0.3895,0.4074,34.0,85.0,Quente/Umido (34 C / 85% UR),SINTETICO_EXEMPLO_BANCADA,Divisor 10k/15k (k=0.60) RL=20kOhm R0=76.5kOhm pos burn-in 48h
+MQ135_NH3,Concentracao NH3,ppm,10.00,V_ADC,0.5361,0.5009,0.5102,34.0,85.0,Quente/Umido (34 C / 85% UR),SINTETICO_EXEMPLO_BANCADA,Divisor 10k/15k (k=0.60) RL=20kOhm R0=76.5kOhm pos burn-in 48h
+MQ135_NH3,Concentracao NH3,ppm,20.00,V_ADC,0.6441,0.6321,0.6377,34.0,85.0,Quente/Umido (34 C / 85% UR),SINTETICO_EXEMPLO_BANCADA,Divisor 10k/15k (k=0.60) RL=20kOhm R0=76.5kOhm pos burn-in 48h
+MQ135_NH3,Concentracao NH3,ppm,35.00,V_ADC,0.7254,0.7537,0.7093,34.0,85.0,Quente/Umido (34 C / 85% UR),SINTETICO_EXEMPLO_BANCADA,Divisor 10k/15k (k=0.60) RL=20kOhm R0=76.5kOhm pos burn-in 48h
+MQ135_NH3,Concentracao NH3,ppm,50.00,V_ADC,0.8488,0.8374,0.8315,34.0,85.0,Quente/Umido (34 C / 85% UR),SINTETICO_EXEMPLO_BANCADA,Divisor 10k/15k (k=0.60) RL=20kOhm R0=76.5kOhm pos burn-in 48h
+HCSR04_DIST,Distancia (nivel silo),cm,40.00,us,2421.2410,2377.1496,2405.8775,15.0,60.0,Silo inverno matinal (15 C),SINTETICO_EXEMPLO_BANCADA,Tempo de voo ECHO via divisor rapido 2.2k/3.3k
+HCSR04_DIST,Distancia (nivel silo),cm,80.00,us,4781.9683,4745.3124,4752.6033,15.0,60.0,Silo inverno matinal (15 C),SINTETICO_EXEMPLO_BANCADA,Tempo de voo ECHO via divisor rapido 2.2k/3.3k
+HCSR04_DIST,Distancia (nivel silo),cm,130.00,us,7700.6894,7655.9561,7644.7259,15.0,60.0,Silo inverno matinal (15 C),SINTETICO_EXEMPLO_BANCADA,Tempo de voo ECHO via divisor rapido 2.2k/3.3k
+HCSR04_DIST,Distancia (nivel silo),cm,190.00,us,11137.7876,11171.9989,11152.4831,15.0,60.0,Silo inverno matinal (15 C),SINTETICO_EXEMPLO_BANCADA,Tempo de voo ECHO via divisor rapido 2.2k/3.3k
+HCSR04_DIST,Distancia (nivel silo),cm,240.00,us,14149.6193,14158.7532,14138.2876,15.0,60.0,Silo inverno matinal (15 C),SINTETICO_EXEMPLO_BANCADA,Tempo de voo ECHO via divisor rapido 2.2k/3.3k
+HCSR04_DIST,Distancia (nivel silo),cm,40.00,us,2376.9586,2378.9798,2354.5802,25.0,60.0,Bancada padrao (25 C),SINTETICO_EXEMPLO_BANCADA,Tempo de voo ECHO via divisor rapido 2.2k/3.3k
+HCSR04_DIST,Distancia (nivel silo),cm,80.00,us,4681.1912,4645.6501,4634.4281,25.0,60.0,Bancada padrao (25 C),SINTETICO_EXEMPLO_BANCADA,Tempo de voo ECHO via divisor rapido 2.2k/3.3k
+HCSR04_DIST,Distancia (nivel silo),cm,130.00,us,7583.2475,7544.2639,7577.6033,25.0,60.0,Bancada padrao (25 C),SINTETICO_EXEMPLO_BANCADA,Tempo de voo ECHO via divisor rapido 2.2k/3.3k
+HCSR04_DIST,Distancia (nivel silo),cm,190.00,us,11019.2390,10985.4448,10999.6000,25.0,60.0,Bancada padrao (25 C),SINTETICO_EXEMPLO_BANCADA,Tempo de voo ECHO via divisor rapido 2.2k/3.3k
+HCSR04_DIST,Distancia (nivel silo),cm,240.00,us,13906.2498,13919.9237,13906.0354,25.0,60.0,Bancada padrao (25 C),SINTETICO_EXEMPLO_BANCADA,Tempo de voo ECHO via divisor rapido 2.2k/3.3k
+HCSR04_DIST,Distancia (nivel silo),cm,40.00,us,2278.9978,2265.7846,2273.7417,45.0,60.0,Topo de silo metalico ao sol (45 C),SINTETICO_EXEMPLO_BANCADA,Tempo de voo ECHO via divisor rapido 2.2k/3.3k
+HCSR04_DIST,Distancia (nivel silo),cm,80.00,us,4451.4604,4468.7178,4428.7775,45.0,60.0,Topo de silo metalico ao sol (45 C),SINTETICO_EXEMPLO_BANCADA,Tempo de voo ECHO via divisor rapido 2.2k/3.3k
+HCSR04_DIST,Distancia (nivel silo),cm,130.00,us,7312.5921,7318.2592,7318.3709,45.0,60.0,Topo de silo metalico ao sol (45 C),SINTETICO_EXEMPLO_BANCADA,Tempo de voo ECHO via divisor rapido 2.2k/3.3k
+HCSR04_DIST,Distancia (nivel silo),cm,190.00,us,10657.9929,10658.8809,10650.0256,45.0,60.0,Topo de silo metalico ao sol (45 C),SINTETICO_EXEMPLO_BANCADA,Tempo de voo ECHO via divisor rapido 2.2k/3.3k
+HCSR04_DIST,Distancia (nivel silo),cm,240.00,us,13399.3414,13430.1579,13407.9779,45.0,60.0,Topo de silo metalico ao sol (45 C),SINTETICO_EXEMPLO_BANCADA,Tempo de voo ECHO via divisor rapido 2.2k/3.3k
+YFS201_VAZAO,Vazao volumetrica,L/min,2.00,Hz,14.2043,15.0134,13.4578,22.0,65.0,Metodo gravimetrico (balanca + cronometro),SINTETICO_EXEMPLO_BANCADA,K_nominal=7.5 Hz/(L/min); calibracao de linha principal
+YFS201_VAZAO,Vazao volumetrica,L/min,5.00,Hz,32.5638,33.3588,31.9869,22.0,65.0,Metodo gravimetrico (balanca + cronometro),SINTETICO_EXEMPLO_BANCADA,K_nominal=7.5 Hz/(L/min); calibracao de linha principal
+YFS201_VAZAO,Vazao volumetrica,L/min,10.00,Hz,67.0952,68.9411,67.0810,22.0,65.0,Metodo gravimetrico (balanca + cronometro),SINTETICO_EXEMPLO_BANCADA,K_nominal=7.5 Hz/(L/min); calibracao de linha principal
+YFS201_VAZAO,Vazao volumetrica,L/min,15.00,Hz,104.8576,105.7281,105.0435,22.0,65.0,Metodo gravimetrico (balanca + cronometro),SINTETICO_EXEMPLO_BANCADA,K_nominal=7.5 Hz/(L/min); calibracao de linha principal
+YFS201_VAZAO,Vazao volumetrica,L/min,22.00,Hz,152.8958,150.4814,153.3159,22.0,65.0,Metodo gravimetrico (balanca + cronometro),SINTETICO_EXEMPLO_BANCADA,K_nominal=7.5 Hz/(L/min); calibracao de linha principal
+HX711_PESO,Massa (balanca aves),g,0.00,counts,-149.7462,597.1108,-567.7236,24.0,60.0,Massas-padrao certificadas (10 SPS),SINTETICO_EXEMPLO_BANCADA,Celula 5 kg + HX711 ganho 128x pos-tara
+HX711_PESO,Massa (balanca aves),g,500.00,counts,214611.8608,214887.9480,213593.2899,24.0,60.0,Massas-padrao certificadas (10 SPS),SINTETICO_EXEMPLO_BANCADA,Celula 5 kg + HX711 ganho 128x pos-tara
+HX711_PESO,Massa (balanca aves),g,1000.00,counts,430592.5540,431265.5251,431007.5114,24.0,60.0,Massas-padrao certificadas (10 SPS),SINTETICO_EXEMPLO_BANCADA,Celula 5 kg + HX711 ganho 128x pos-tara
+HX711_PESO,Massa (balanca aves),g,2000.00,counts,856430.1327,856809.7732,857678.5826,24.0,60.0,Massas-padrao certificadas (10 SPS),SINTETICO_EXEMPLO_BANCADA,Celula 5 kg + HX711 ganho 128x pos-tara
+HX711_PESO,Massa (balanca aves),g,3000.00,counts,1285174.6570,1285541.2138,1285145.7315,24.0,60.0,Massas-padrao certificadas (10 SPS),SINTETICO_EXEMPLO_BANCADA,Celula 5 kg + HX711 ganho 128x pos-tara
+HX711_PESO,Massa (balanca aves),g,4000.00,counts,1713889.2053,1714766.2578,1714497.5237,24.0,60.0,Massas-padrao certificadas (10 SPS),SINTETICO_EXEMPLO_BANCADA,Celula 5 kg + HX711 ganho 128x pos-tara

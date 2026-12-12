@@ -1,0 +1,179 @@
+{
+  "projeto": "AviSense-OestePR",
+  "disciplina": "TCA29 — PPGTCA / UTFPR Medianeira",
+  "origem_dados": "SINTETICO_EXEMPLO_BANCADA (validacao do pipeline analitico)",
+  "arquivo_entrada": "dados_bancada_exemplo.csv",
+  "bme280": {
+    "temperatura": {
+      "antes_calibracao": {
+        "n": 6,
+        "r2": 0.994268,
+        "rmse": 0.8768,
+        "mae": 0.8427,
+        "erro_max_abs": 1.2639,
+        "mape_pct": 3.485
+      },
+      "apos_calibracao": {
+        "a": 0.987483,
+        "b": -0.483724,
+        "se_a": 0.008226,
+        "se_b": 0.254856,
+        "n": 6,
+        "r2": 0.999722,
+        "rmse": 0.1929,
+        "mae": 0.158,
+        "erro_max_abs": 0.3631,
+        "mape_pct": 0.586
+      },
+      "equacao_firmware": "T_cal = 0.98748 * T_bme + (-0.4837)"
+    },
+    "umidade_relativa": {
+      "antes_calibracao": {
+        "n": 6,
+        "r2": 0.976735,
+        "rmse": 3.379,
+        "mae": 3.2639,
+        "erro_max_abs": 4.1784,
+        "mape_pct": 5.374
+      },
+      "apos_calibracao": {
+        "a": 1.037547,
+        "b": 0.995346,
+        "se_a": 0.008173,
+        "se_b": 0.52373,
+        "n": 6,
+        "r2": 0.999752,
+        "rmse": 0.349,
+        "mae": 0.2898,
+        "erro_max_abs": 0.5877,
+        "mape_pct": 0.538
+      },
+      "equacao_firmware": "UR_cal = 1.03755 * UR_bme + (+0.9953)"
+    },
+    "impacto_itu_verao_32c_75ur": {
+      "itu_referencia": 85.25,
+      "itu_sem_calibracao": 85.83,
+      "erro_itu_sem_calibracao": 0.58,
+      "itu_com_calibracao": 85.12,
+      "erro_itu_com_calibracao": -0.13
+    }
+  },
+  "mq135_nh3": {
+    "hardware": {
+      "vc_v": 5.0,
+      "rl_kohm": 20.0,
+      "k_divisor": 0.6,
+      "r0_kohm": 76.5,
+      "t_ref_c": 20.0,
+      "ur_ref_pct": 65.0
+    },
+    "sem_compensacao": {
+      "a": 31.4548,
+      "b": -1.8493,
+      "r2_loglog": 0.756801,
+      "metricas_ppm": {
+        "n": 20,
+        "r2": 0.629161,
+        "rmse": 10.0802,
+        "mae": 7.646,
+        "erro_max_abs": 25.4488,
+        "mape_pct": 36.28
+      }
+    },
+    "com_compensacao_tur": {
+      "k_temp_por_c": -0.014089,
+      "k_ur_por_pct": -0.006843,
+      "a": 43.025,
+      "b": -2.4296,
+      "r2_loglog": 0.994285,
+      "metricas_ppm": {
+        "n": 20,
+        "r2": 0.985884,
+        "rmse": 1.9667,
+        "mae": 1.358,
+        "erro_max_abs": 4.8648,
+        "mape_pct": 5.246
+      },
+      "equacao_firmware": "k_tur = exp(-0.01409*(T-20) + (-0.00684)*(UR-65)); NH3_ppm = 43.025 * pow((Rs/R0)/k_tur, -2.4296)"
+    }
+  },
+  "hcsr04_ultrassom": {
+    "sem_compensacao_343ms": {
+      "n": 15,
+      "r2": 0.997364,
+      "rmse": 3.7111,
+      "mae": 2.5677,
+      "erro_max_abs": 9.9758,
+      "mape_pct": 1.991
+    },
+    "com_compensacao_termica_pura": {
+      "n": 15,
+      "r2": 0.999873,
+      "rmse": 0.815,
+      "mae": 0.754,
+      "erro_max_abs": 1.1722,
+      "mape_pct": 0.867
+    },
+    "com_compensacao_e_regressao_offset": {
+      "a": 1.000488,
+      "b": -0.769091,
+      "se_a": 0.001581,
+      "se_b": 0.244461,
+      "n": 15,
+      "r2": 0.999968,
+      "rmse": 0.4118,
+      "mae": 0.3219,
+      "erro_max_abs": 0.9546,
+      "mape_pct": 0.304
+    },
+    "equacao_firmware": "v = 331.3 + 0.606*T; d_cm = 1.00049 * (v*dt_us/20000.0) + (-0.7691)"
+  },
+  "yfs201_vazao": {
+    "k_nominal_hz_lmin": 7.5,
+    "k_calibrado_hz_lmin": 6.9828,
+    "pulsos_por_litro_calibrado": 419.0,
+    "com_k_nominal": {
+      "n": 5,
+      "r2": 0.979511,
+      "rmse": 1.0218,
+      "mae": 0.8798,
+      "erro_max_abs": 1.7025,
+      "mape_pct": 8.416
+    },
+    "apos_calibracao": {
+      "a": 0.14321,
+      "b": 0.144922,
+      "se_a": 0.001933,
+      "se_b": 0.173062,
+      "n": 5,
+      "r2": 0.999454,
+      "rmse": 0.1668,
+      "mae": 0.1577,
+      "erro_max_abs": 0.212,
+      "mape_pct": 3.196
+    },
+    "equacao_firmware": "Q_lmin = 0.14321 * freq_Hz + (+0.1449)"
+  },
+  "hx711_balanca": {
+    "fator_escala_counts_por_g": 428.449,
+    "apos_calibracao": {
+      "a": 0.002334,
+      "b": -1.491164,
+      "se_a": 2e-06,
+      "se_b": 1.683918,
+      "n": 6,
+      "r2": 0.999998,
+      "rmse": 2.109,
+      "mae": 1.6448,
+      "erro_max_abs": 4.4977,
+      "mape_pct": 0.154
+    },
+    "equacao_firmware": "massa_g = (counts - (638.9)) / 428.449"
+  },
+  "graficos_svg_gerados": [
+    "calibracao/graficos/01-calibracao-bme280-temp-ur.svg",
+    "calibracao/graficos/02-calibracao-mq135-compensacao-tur.svg",
+    "calibracao/graficos/03-calibracao-hcsr04-compensacao-termica.svg",
+    "calibracao/graficos/04-calibracao-manejo-yfs201-hx711.svg"
+  ]
+}
