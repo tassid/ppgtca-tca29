@@ -1,384 +1,356 @@
 # Roteiro de Apresentação — Disciplina TCA29 (PPGTCA / UTFPR Medianeira)
 
-> **Projeto:** **AviSense-OestePR** — Sensores de Baixo Custo, Calibração Instrumental e Controle Automático IoT para Ambiência Avícola no Oeste do Paraná  
+> **Projeto:** **AviSense-OestePR** — Sensores de Baixo Custo, Calibração Instrumental, TinyML e Controle Automático IoT para Ambiência Avícola no Oeste do Paraná  
 > **Disciplina:** TCA29 — Métodos Analíticos Instrumentais e Sensores Aplicados ao Monitoramento Agroambiental  
 > **Programa:** PPGTCA — Programa de Pós-Graduação em Tecnologias Computacionais para o Agronegócio (UTFPR — Câmpus Medianeira)  
-> **Marco do Projeto:** Consolidação da **Fase 1 (Ciclos 01 a 10)** — Preparado para evolução final com os módulos da Fase 2 no Ciclo 15  
-> **Tempo-Alvo:** **22 minutos** de exposição (incluindo 4 min de demonstração ao vivo) + **10 minutos** de arguição da banca/professores *(ver guia de adaptação para 15 minutos na Seção 5)*
+> **Marco do Projeto:** **Consolidação Definitiva — Fases 1 e 2 Concluídas (15/15 Ciclos • 7h30 • 100%)**  
+> **Tempo-Alvo:** **25 minutos** de exposição (incluindo 4,5 min de demonstração ao vivo do **Dashboard IoT v2.0**) + **10 minutos** de arguição da banca *(ver guia de adaptação para 15 minutos na Seção 5)*
 
 ---
 
-## 1. Estrutura Geral e Cronograma dos 18 Slides
+## 1. Estrutura Geral e Cronograma dos 20 Slides
 
 | Bloco Narrativo | Slides | Duração | Foco Acadêmico (TCA29 / PPGTCA) |
 | :--- | :---: | :---: | :--- |
-| **A. Contextualização & Problema** | Slides 01–03 | 3 min | Motivação agroindustrial no Oeste PR, gargalo metrológico e síntese das 11 obras |
-| **B. Arquitetura, Sensores & Circuitos** | Slides 04–07 | 5 min | 5 camadas, seleção de transdutores, condicionamento de sinal, EMI e topologia rural |
-| **C. Calibração & Validação Metrológica** | Slides 08–09 | 3 min | ASTM E104, MQO linear/multivariado, compensação $T$/$UR$ (`MQ-135`) e $v_{\text{som}}(T)$ (`HC-SR04`) |
-| **D. Firmware, Controle & Demo ao Vivo** | Slides 10–12 | 5 min | Máquina de estados (1ª–6ª sem.), PWM, *fail-safe* e demonstração interativa do Dashboard IoT |
-| **E. Viabilidade Econômica & Oeste PR** | Slides 13–14 | 2,5 min | BOM 3 níveis, OPEX/TCO, payback Embrapa CIAS e 3 ondas de implantação (11 municípios) |
-| **F. Análise Crítica, FMEA & Fechamento** | Slides 15–18 | 3,5 min | Limitações reais, Matriz FMEA (16 modos), manutenção no vazio sanitário e agenda Fase 2 |
-| **Total da Exposição** | **18 slides** | **22 min** | **+ 10 min reservados para arguição (12 perguntas preparadas na Seção 4)** |
+| **A. Contextualização & Estado da Arte** | Slides 01–03 | 3,0 min | Peso avícola do Oeste PR, gargalo metrológico e síntese das 11 obras |
+| **B. Arquitetura, Sensores & Engenharia de Campo** | Slides 04–07 | 5,0 min | 5 camadas, 10 famílias de sensores, EMI/`JD-VCC`, planta baixa `100 m × 12 m` e IP65/ePTFE |
+| **C. Calibração & Validação Metrológica** | Slides 08–09 | 3,0 min | ASTM E104, MQO linear/multivariado, compensação $T$/$UR$ (`MQ-135`) e $v_{\text{som}}(T)$ (`HC-SR04`) |
+| **D. Firmware, TinyML, Simulação 42d & Edge IoT** | Slides 10–13 | 5,5 min | Malha fechada ESP32, **TinyML MLP 4–8–3**, **Simulação 42d AC vs. ANC** e **Docker Mosquitto + Node-RED** |
+| **E. Demonstração ao Vivo (Dashboard IoT v2.0)** | Slides 14–15 | 4,5 min | Visão das 8 abas zero-CDN + roteiro cronometrado (TinyML, 42d, Planta 100 m e Calibração) |
+| **F. Viabilidade, Oeste PR, FMEA & Fechamento** | Slides 16–20 | 4,0 min | BOM 3 níveis, TCO/payback, 3 ondas, limitações/FMEA (`227,1 → 32,2`), Artigo ABNT e Onda 1 |
+| **Total da Exposição** | **20 slides** | **25 min** | **+ 10 min reservados para arguição (14 perguntas preparadas na Seção 4)** |
 
 ---
 
-## 2. Roteiro Detalhado Slide a Slide (18 Slides)
+## 2. Roteiro Detalhado Slide a Slide (20 Slides)
 
 ### Slide 01 — Capa e Identificação do Trabalho *(0,5 min)*
-- **Visual sugerido:** Título limpo com fundo escuro industrial (mesma identidade visual do [`docs/index.html`](index.html)), logotipo institucional da UTFPR/PPGTCA, subtítulo da disciplina TCA29 e QR Code apontando para `https://github.com/tassid/ppgtca-tca29`.
+- **Visual sugerido:** Capa escura industrial alinhada ao [`docs/index.html`](index.html), logotipo UTFPR/PPGTCA, subtítulo TCA29 e QR Code para `https://github.com/tassid/ppgtca-tca29`.
 - **Conteúdo do slide:**
-  - **AviSense-OestePR:** Arquitetura Aberta de Sensoriamento de Baixo Custo, Calibração Instrumental e Controle Automático IoT para Aviários no Oeste do Paraná
+  - **AviSense-OestePR:** Arquitetura Aberta de Sensoriamento de Baixo Custo, Calibração Instrumental, TinyML e Controle Automático IoT para Aviários no Oeste do Paraná
   - Disciplina: **TCA29** — Métodos Analíticos Instrumentais e Sensores Aplicados ao Monitoramento Agroambiental
-  - Programa: **PPGTCA** — UTFPR Câmpus Medianeira
-  - Repositório aberto: `github.com/tassid/ppgtca-tca29`
+  - Programa: **PPGTCA** — UTFPR Câmpus Medianeira • Artigo consolidado: [`docs/15-artigo-tecnico-ppgtca.md`](15-artigo-tecnico-ppgtca.md)
 - **Fala sugerida:**
-  > *"Boa noite/bom dia, professores e colegas. Apresento o **AviSense-OestePR**, um projeto de pesquisa aplicada e engenharia instrumental desenvolvido para a disciplina TCA29 no PPGTCA da UTFPR Medianeira. Nosso objetivo não foi montar mais um protótipo de protoboard que mede temperatura no laboratório, mas projetar, especificar, calibrar e criticar uma arquitetura aberta e replicável de ambiência avícola de baixo custo, pensada especificamente para o clima e o ecossistema cooperativo do Oeste do Paraná."*
+  > *"Boa noite/bom dia, professores e colegas. Apresento o **AviSense-OestePR**, projeto completo de engenharia instrumental, computação embarcada e IoT desenvolvido para a disciplina TCA29 no PPGTCA da UTFPR Medianeira. Ao longo de 15 ciclos integrados, projetamos, calibramos, simulamos e criticamos uma arquitetura aberta para ambiência avícola de baixo custo sob medida para o clima e as cooperativas do Oeste do Paraná."*
 
 ---
 
 ### Slide 02 — O Problema Real na Avicultura e a Relevância do Oeste do Paraná *(1,5 min)*
-- **Visual sugerido:** Dois cartões laterais: à esquerda, indicadores oficiais **ABPA / SEAB-PR / IBGE** ([`docs/06-regioes-oeste-parana.md`](06-regioes-oeste-parana.md)); à direita, tabela resumida das variáveis críticas de um lote de 42 dias ([`docs/01-arquitetura-e-escopo.md`](01-arquitetura-e-escopo.md)).
+- **Visual sugerido:** Indicadores oficiais **ABPA / SEAB-PR / IBGE** ([`docs/06-regioes-oeste-parana.md`](06-regioes-oeste-parana.md)) + tabela de variáveis críticas de 42 dias ([`docs/01-arquitetura-e-escopo.md`](01-arquitetura-e-escopo.md)).
 - **Conteúdo do slide:**
-  - **Peso econômico:** Paraná produz **~5,0 mi t/ano** (>30% do Brasil, >41% das exportações); **VBP de frango de corte ~R$ 31,8 bilhões** — o **Oeste do Paraná concentra ~34%** em 50 municípios.
-  - **Vulnerabilidade biológica:** galpões de ~19.500 aves operam em ciclos de 42–43 dias; desvios térmicos ($32\,^\circ\text{C} \to 20{,}5\,^\circ\text{C}$) ou acúmulo de $\text{NH}_3 \ge 20\text{ ppm}$ e $\text{CO}_2 \ge 3.000\text{ ppm}$ reduzem conversão alimentar e provocam mortalidade aguda em menos de 40 minutos.
-  - **Lacuna de mercado:** controladores *Dark House* fechados custam **R$ 15 mil a R$ 40 mil+**, deixando pequenos e médios aviários convencionais/túneis antigos sem medição multiponto de gases, silo ou água.
+  - **Peso econômico:** Brasil produz **15,29 mi t/ano** (ABPA 2025); Paraná lidera com **~5,0 mi t/ano** (~34,4% abates, >41% exportações) e **VBP de frango de corte ~R$ 31,8 bi** — o **Oeste PR concentra ~34%** em 50 municípios.
+  - **Vulnerabilidade biológica:** galpões de ~15.600–19.500 aves em ciclos de 42 dias; $T_{\text{alvo}}$ cai de $32\,^\circ\text{C} \to 20{,}5\,^\circ\text{C}$; desvios térmicos ou gases ($\text{NH}_3 \ge 20\text{ ppm}$, $\text{CO}_2 \ge 3.000\text{ ppm}$) degradam conversão alimentar e causam mortalidade aguda em minutos.
+  - **Lacuna de mercado:** controladores *Dark House* fechados custam **R$ 15 mil a R$ 40 mil+**, deixando galpões convencionais e túneis antigos sem medição multiponto de gases, silo ou água.
 - **Fala sugerida:**
-  > *"A UTFPR Medianeira está no coração de um dos maiores polos avícolas do planeta: o Paraná responde por mais de 41% das exportações brasileiras de carne de frango, e cerca de um terço do Valor Bruto da Produção estadual está aqui nos 50 municípios do Oeste. Dentro de um galpão com quase 20 mil aves, a margem de erro ambiental é mínima: no verão úmido, uma parada de exaustão gera mortalidade em massa em minutos; no inverno frio, fechar demais as cortinas acumula amônia e dióxido de carbono. Sistemas proprietários top-tier custam dezenas de milhares de reais e são fechados. Daí nasce a pergunta do projeto: até onde conseguimos ir com sensores de baixo custo, aplicando rigor metrológico de TCA29?"*
+  > *"A UTFPR Medianeira está no epicentro da avicultura brasileira. Um terço do VBP de frango do Paraná está nos 50 municípios do Oeste. Dentro de um galpão com quase 20 mil aves, no verão úmido uma parada de exaustão gera mortalidade em massa em menos de 40 minutos; no inverno frio, fechar cortinas acumula amônia e CO₂ tóxicos. Nosso desafio em TCA29 foi provar até onde sensores de baixo custo chegam quando combinados a rigor metrológico e engenharia de campo séria."*
 
 ---
 
 ### Slide 03 — Estado da Arte: Síntese Crítica das 11 Obras Brasileiras *(1,0 min)*
-- **Visual sugerido:** Versão compacta da Matriz de Capacidades Comparativas de [`docs/09-analise-critica-limitacoes.md`](09-analise-critica-limitacoes.md) destacando a referência principal (*Avi-Sense ViewFarm*, USP 2024) e os três trabalhos da própria **UTFPR**.
+- **Visual sugerido:** Matriz de capacidades das 11 obras verificadas ([`docs/09-analise-critica-limitacoes.md`](09-analise-critica-limitacoes.md) e Tabela 1 de [`docs/15-artigo-tecnico-ppgtca.md`](15-artigo-tecnico-ppgtca.md)).
 - **Conteúdo do slide:**
   - **11 obras verificadas** (USP/FZEA, UNESP/FCA, **3 TCCs da UTFPR**, UFSC, IFMG, UFMT e SciELO/Agriambi).
-  - **Referência âncora:** *Avi-Sense ViewFarm* (Trujillo, USP/FZEA, 2024) — `BME280` + `MQ-135` calibrado + `ESP-NOW` + TinyML (92%) + PWM + protocolo **AC vs. ANC** (postura).
-  - **Lacunas recorrentes encontradas na literatura:**
-    - Uso de `DHT11` de baixa exatidão ou `MQ-135` sem compensação $T$/$UR$ nem sensor NDIR para $\text{CO}_2$;
-    - Ausência de projeto elétrico formal contra EMI/surtos (`JD-VCC`, snubber, DPS) e *fail-safe* físico;
-    - Estudos fragmentados: quem monitora gases não integra manejo (ração/água) nem enlace rural `LoRa` de longo alcance.
+  - **Referência âncora:** *Avi-Sense ViewFarm* (Trujillo, USP/FZEA, 2024) — `BME280` + `MQ-135` calibrado + `ESP-NOW` + TinyML (92%) + PWM + Node-RED + protocolo **AC vs. ANC**.
+  - **Lacunas superadas pelo *AviSense-OestePR*:** compensação multivariada formal $T$/$UR$, par dedicado `MQ-137` + `MH-Z19B` (`ABC OFF`), isolação galvânica `JD-VCC` + DPS Classe II, proteção IP65/ePTFE para vazio sanitário e enlace `LoRa 915 MHz`.
 - **Fala sugerida:**
-  > *"Em vez de partir do zero, levantamos 11 trabalhos brasileiros verificados — incluindo a dissertação Avi-Sense ViewFarm da USP como âncora e três trabalhos recentes da própria UTFPR. Ao cruzar as capacidades, vimos um padrão claro: cada trabalho resolvia muito bem uma fatia — ventilação mínima, fotoperíodo, propagação RF ou manejo alimentar — mas quase nenhum fechava o ciclo completo com compensação multivariada de gases, proteção elétrica contra EMI de contatores e autonomia offline para granjas reais."*
+  > *"Revisamos 11 trabalhos acadêmicos brasileiros verificados — incluindo o Avi-Sense ViewFarm da USP como referência principal e três TCCs recentes da própria UTFPR. Cada obra resolvia muito bem uma peça do quebra-cabeça, mas faltava integrar compensação metrológica de gases, proteção contra EMI de motores trifásicos, sobrevivência à lavagem de campo e autonomia offline em uma única arquitetura aberta."*
 
 ---
 
-### Slide 04 — Arquitetura em 5 Camadas e Requisitos do AviSense-OestePR *(1,0 min)*
-- **Visual sugerido:** Diagrama de blocos das 5 camadas ([`README.md`](../README.md)) + quadro lateral de requisitos RF01–RF03, RA01 e RNF01–RNF02 ([`docs/01-arquitetura-e-escopo.md`](01-arquitetura-e-escopo.md)).
+### Slide 04 — Arquitetura em 5 Camadas e Princípio *Safety-First* *(1,0 min)*
+- **Visual sugerido:** Diagrama das 5 camadas ([`README.md`](../README.md)) + requisitos RF01–RNF02.
 - **Conteúdo do slide:**
-  1. **Sensoriamento e Condicionamento:** 4 nós distribuídos (Entrada, Centro Crítico, Saída/Atuação e Silo/Água/Balança).
-  2. **Processamento Embarcado (`ESP32`):** filtragem digital, curvas de calibração, compensação $T$/$UR$, cálculo de ITU e máquina de estados (semanas 1–6).
-  3. **Atuação & *Fail-Safe*:** relés optoacoplados isolados (`JD-VCC`), PWM 25 kHz (`0–10 V` VFD) e travas mecânicas (termostato $38\,^\circ\text{C}$, chave `M/0/A`).
-  4. **Comunicação Rural Híbrida:** `ESP-NOW` intra-galpão + `LoRa 915 MHz (AU915)` Galpão → Sede + Wi-Fi/MQTT local.
-  5. **Camada Analítica & Dashboard:** calibração em Python, persistência `MicroSD` offline e Dashboard Web zero-CDN (`docs/index.html`).
+  1. **Sensoriamento e Condicionamento:** 10 famílias de transdutores distribuídas em 4 nós ao longo do galpão (`100 m × 12 m`).
+  2. **Processamento Embarcado (`ESP32`):** filtragem digital, curvas calibradas, ITU, máquina de estados (1ª–6ª semana) e **TinyML MLP 4–8–3**.
+  3. **Atuação & *Fail-Safe*:** 4 relés isolados (`JD-VCC`), PWM 25 kHz (`0–10 V` VFD), termostato bimetálico $38\,^\circ\text{C}$ em série e chaves `M/0/A`.
+  4. **Comunicação Rural Híbrida:** `ESP-NOW` intra-galpão ($\le 42\text{ m}$) + `LoRa 915 MHz (AU915)` Galpão → Sede + `MicroSD`/`RTC`.
+  5. **Borda, Analítica & Dashboard:** Docker (`Mosquitto + Node-RED`), JSON Schema, pipelines Python e **Dashboard IoT v2.0 zero-CDN**.
 - **Fala sugerida:**
-  > *"Nossa resposta foi uma arquitetura modular em 5 camadas com dois princípios inegociáveis: **soberania local de controle** — o nó atuador no galpão nunca depende da internet rural para proteger as aves — e **rigor analítico**, exigindo $R^2 \ge 0{,}90$ nos protocolos de calibração e tratamento explícito de variáveis interferentes."*
+  > *"Estruturamos cinco camadas sob uma regra inegociável: soberania local de controle. O nó controlador do galpão nunca depende da internet rural nem da nuvem para manter as aves vivas."*
 
 ---
 
-### Slide 05 — Catálogo Instrumental: Seleção de 10 Famílias de Sensores *(1,5 min)*
-- **Visual sugerido:** Tabela comparativa enxuta extraída de [`docs/02-catalogo-sensores.md`](02-catalogo-sensores.md) com colunas: Variável, Transdutor Escolhido, Princípio Físico, Interface e Por que substituiu a alternativa comum.
+### Slide 05 — Catálogo Instrumental: 10 Famílias de Sensores de Baixo Custo *(1,25 min)*
+- **Visual sugerido:** Tabela comparativa enxuta de [`docs/02-catalogo-sensores.md`](02-catalogo-sensores.md).
 - **Conteúdo do slide:**
-  - **Temperatura / UR / Pressão:** `BME280` (I2C, MEMS capacitivo/piezorresistivo, $\pm 0{,}5\,^\circ\text{C}$ / $\pm 3\%\text{ UR}$) em **Forced Mode** → substitui `DHT11` ($\pm 2\,^\circ\text{C}$, faixa curta, deriva rápida); checagem obrigatória `chip_id == 0x60` contra falsificação (`BMP280`).
-  - **Temperatura de Cama / Globo / Silo:** `DS18B20` IP68 (1-Wire, 12 bits, $\pm 0{,}5\,^\circ\text{C}$).
-  - **Amônia ($\text{NH}_3$):** `MQ-135` (bancada/nós auxiliares) e **`MQ-137`** (Nó 2 — maior seletividade $\text{NH}_3$ a partir de $5\text{ ppm}$), semicondutor MOX ($\text{SnO}_2$), resistor $R_L$ corrigido de $1\text{ k}\Omega$ para $20\text{–}47\text{ k}\Omega$.
-  - **Dióxido de Carbono ($\text{CO}_2$):** **`MH-Z19B`** (espectroscopia **NDIR** $4{,}26\,\mu\text{m}$, UART, 0–5.000 ppm) — imune à sensibilidade cruzada do `MQ-135`, com **`ABC OFF`** obrigatório no inverno.
-  - **Luminosidade:** `BH1750` (I2C, 1–65.535 lux direto) vs. `LDR` (contraste didático de não linearidade).
-  - **Manejo (Nó 4):** `HC-SR04` (bancada) / **`JSN-SR04T` IP66** (silo), `YF-S201` (efeito Hall, vazão de água) e `HX711` (ADC 24 bits, ponte de Wheatstone) para balança.
+  - **`BME280`** (I2C, MEMS, *Forced Mode*, `chip_id == 0x60` contra `BMP280` falso) → substitui `DHT11`;
+  - **`DS18B20` IP68** (1-Wire, 12 bits) → cama, silo e opção de globo negro;
+  - **`MQ-135` / `MQ-137`** (MOX $\text{SnO}_2$, $R_L = 20\text{–}47\text{ k}\Omega$, *burn-in* 48 h) → amônia ($\text{NH}_3$) compensada por $T$/$UR$;
+  - **`MH-Z19B`** (espectroscopia **NDIR** $4{,}26\,\mu\text{m}$, UART2, **`ABC OFF`** obrigatório no inverno) → $\text{CO}_2$ sem sensibilidade cruzada;
+  - **`BH1750`** (I2C, lux direto) + manejo (**`JSN-SR04T` IP66** silo, **`YF-S201`** + Filtro Y água, **`HX711`** 24 bits balança).
 - **Fala sugerida:**
-  > *"Na ótica de TCA29, escolher um sensor significa entender o seu princípio físico e os seus modos de erro. Trocamos o DHT11 pelo BME280 em Forced Mode para evitar autoaquecimento e incluímos a checagem do chip ID `0x60` no firmware, porque no mercado brasileiro vendem BMP280 sem umidade como se fosse BME280. Para gases, reconhecemos que o MQ-135 sozinho sofre forte interferência cruzada: por isso, no nó central crítico especificamos MQ-137 dedicado a amônia e um sensor óptico NDIR MH-Z19B para CO₂, que mede absorção infravermelha específica em 4,26 micrômetros."*
+  > *"Em TCA29, selecionar sensor é dominar princípio físico e modo de falha: trocamos o DHT11 pelo BME280 em Forced Mode com verificação de chip ID 0x60, corrigimos o resistor de carga dos sensores MOX e dedicamos um sensor óptico NDIR MH-Z19B para CO₂ com o algoritmo ABC desligado para não distorcer a leitura no inverno."*
 
 ---
 
-### Slide 06 — Engenharia Elétrica: Condicionamento de Sinal e Proteção EMI *(1,5 min)*
-- **Visual sugerido:** Imagens vetoriais lado a lado de [`circuitos/01-no-sensor-esp32-ambiencia.svg`](../circuitos/01-no-sensor-esp32-ambiencia.svg) e [`circuitos/02-modulo-atuadores-rele-pwm.svg`](../circuitos/02-modulo-atuadores-rele-pwm.svg) (zoom nos blocos de condicionamento e isolação).
+### Slide 06 — Engenharia Elétrica: Condicionamento de Sinal e Proteção EMI/DPS *(1,25 min)*
+- **Visual sugerido:** [`circuitos/01-no-sensor-esp32-ambiencia.svg`](../circuitos/01-no-sensor-esp32-ambiencia.svg) + [`circuitos/02-modulo-atuadores-rele-pwm.svg`](../circuitos/02-modulo-atuadores-rele-pwm.svg).
 - **Conteúdo do slide:**
-  - **Proteção do ADC do ESP32 (`3,3 V` max):** saída $0\text{–}5\text{ V}$ do `MQ-135`/`MQ-137` condicionada por **divisor resistivo $10\text{ k}\Omega / 15\text{ k}\Omega$ ($k = 0{,}60$)** + capacitor passa-baixas $100\text{ nF}$ ligado exclusivamente em **`ADC1` (`GPIO34`)** (pois `ADC2` conflita com Wi-Fi/ESP-NOW).
-  - **Barramentos digitais:** pull-ups externos `4,7 kΩ` no I2C (`GPIO21/22`, 100 kHz) e 1-Wire (`GPIO4`); divisor rápido `2,2 kΩ / 3,3 kΩ` no `ECHO` do ultrassom e pulsos do `YF-S201`.
-  - **Isolação galvânica real nos atuadores:** remoção do **jumper `JD-VCC`** com **segunda fonte `5 V` isolada** para as bobinas dos relés optoacoplados (`PC817`), evitando que o ruído de contatores trifásicos resete o ESP32.
-  - **Supressão de transientes e *fail-safe* físico:** Snubbers RC + varistores MOV nas cargas indutivas, TVS `SMBJ5.0A` + PTC `1,5 A`, MOSFET `IRLZ44N` / interface `PWM → 0–10 V` (inversor VFD), **termostato bimetálico $38\,^\circ\text{C}$ em série com o aquecimento** e chave `Manual / 0 / Automático`.
+  - **Condicionamento $5\text{ V} \to 3{,}3\text{ V}$:** divisor `10 kΩ / 15 kΩ` ($k = 0{,}60$) + filtro `100 nF` em **`ADC1` (`GPIO34`)** (evita conflito de `ADC2` com Wi-Fi); divisor rápido `2,2 kΩ / 3,3 kΩ` no `ECHO` e `YF-S201`; pull-ups `4,7 kΩ` em I2C e 1-Wire.
+  - **Isolação galvânica verdadeira:** remoção do **jumper `JD-VCC`** com segunda fonte $5\text{ V}$ isolada + Snubbers RC (`100 Ω + 100 nF X2`) e MOV `275 V` nos contatores.
+  - **Proteção rural 3 estágios (ABNT NBR 5410/5419):** **2× DPS Classe II (`275 V / 20 kA`)** no quadro, fonte local `5 V 2 A` em cada nó (elimina queda de `1,31 V` de cabo longo), PTC `1,5 A` + TVS `SMBJ5.0A`, termostato $38\,^\circ\text{C}$ em série e chave `M/0/A`.
 - **Fala sugerida:**
-  > *"Muitos protótipos acadêmicos travam no primeiro dia de campo quando um exaustor trifásico desliga. Nos quatro esquemas vetoriais desenhados pino a pino, atacamos isso na raiz: condicionamos todo sinal 5 V para 3,3 V com divisores calculados, usamos apenas ADC1 para não conflitar com o rádio do ESP32 e aplicamos isolação galvânica verdadeira removendo o jumper JD-VCC com segunda fonte dedicada. Além disso, o aquecimento passa fisicamente em série por um termostato bimetálico de 38 °C — impossível de ser burlado por qualquer bug de software."*
+  > *"Nos quatro circuitos desenhados pino a pino, resolvemos o que costuma derrubar protótipos em campo: isolamos as bobinas dos relés removendo o jumper JD-VCC, suprimimos ruído de contatores com snubbers e MOVs, especificamos DPS Classe II contra raios e alimentamos cada nó com fonte local para evitar reset por queda de tensão ao longo de 100 metros."*
 
 ---
 
-### Slide 07 — Topologia de Rede Rural e Manejo Integrado (Nó 4 + LoRa 915 MHz) *(1,0 min)*
-- **Visual sugerido:** Diagrama vetorial [`circuitos/04-topologia-rede-rural-lora-espnow.svg`](../circuitos/04-topologia-rede-rural-lora-espnow.svg) + detalhe do [`circuitos/03-no-racao-agua-ultrassom-fluxo.svg`](../circuitos/03-no-racao-agua-ultrassom-fluxo.svg).
+### Slide 07 — Projeto de Campo: Planta Baixa (`100 m × 12 m`), IP65/ePTFE e RF *(1,5 min)*
+- **Visual sugerido:** Planta baixa em escala [`circuitos/05-planta-baixa-posicionamento-galpao.svg`](../circuitos/05-planta-baixa-posicionamento-galpao.svg) (Ciclo 14).
 - **Conteúdo do slide:**
-  - **Por que multiponto?** Oliveira (USP, 2016) demonstrou microambientes heterogêneos ao longo de galpões de 100 m → posicionamos 3 nós térmicos/gasosos (Entrada, Centro Crítico, Exaustão) + Nó 4 (Silo, Hidrômetro, Balança).
-  - **Lição de propagação RF (Nunes et al., SciELO 2011):** telhas metálicas e massa de aves atenuam severamente $2{,}4\text{ GHz}$.
-  - **Solução híbrida:**
-    - **Intra-galpão:** `ESP-NOW` ($2{,}4\text{ GHz}$, sem roteador, Gateway no centro geométrico — máx. 50 m por lado);
-    - **Galpão → Sede (300 m a 2,5 km):** **`LoRa SX1276 915 MHz (AU915 — ANATEL Res. 680/2017)`** com antena 5 dBi acima da cumeeira, vencendo o relevo do Terceiro Planalto Paranaense;
-    - **Resiliência local:** Gateway com `MicroSD` + `RTC DS3231` + `OLED` + **Nobreak 600 VA** + **Sirene 120 dB**.
+  - **4 nós longitudinais ao nível das aves ($z = 0{,}40\text{ m}$):** `NO-01` (`12 m`, placas evaporativas), `NO-02` (`33 m`, pinteiro), `NO-03` (`67 m`, `MQ-137` + `MH-Z19B` + balança `HX711`), `NO-04` (`92 m`, exaustão + quadro de atuadores externo em `103 m`).
+  - **Propagação RF (Nunes et al., SciELO 2011):** Gateway no **centro geométrico ($x = 50\text{ m}$)** limita `ESP-NOW` a $\le 42\text{ m}$ (*fade margin* estimado `+23,3 dB`), enquanto a antena **`LoRa 915 MHz AU915`** ($5\text{ dBi}$, $h = 5{,}8\text{ m}$ acima da cumeeira) atinge a sede a $2\text{ km}$ (*fade margin* `+34,3 dB`).
+  - **Invólucro IP65 (IEC 60529) & Vazio Sanitário:** O-ring EPDM (**proibição absoluta de silicone/siloxanos**), **membrana hidrofóbica ePTFE** no `BME280` com barreira térmica $\ge 5\text{ cm}$ frente ao `MQ`, *conformal coating*, prensa-cabos `PG9` inferiores com *drip loop* e **içamento ao forro ($z \ge 2{,}6\text{ m}$) + tampa estanque** antes da lavagem de `80–150 bar` + checklist de **20 itens de comissionamento**.
 - **Fala sugerida:**
-  > *"Na zona rural do Oeste do Paraná, os aviários frequentemente ficam em cotas mais baixas que a sede da propriedade, onde o Wi-Fi não chega e a internet oscila. Baseados no estudo de propagação RF de Nunes et al., mantivemos o ESP-NOW apenas em visada curta sob o forro interno e adotamos LoRa 915 MHz na faixa legal brasileira AU915 para cruzar telhados e mata até a sede — sempre com gravação offline em MicroSD e sirene local de 120 dB."*
+  > *"Esta planta baixa em escala mostra a engenharia real de campo em um galpão de 100 por 12 metros: sensores descem por roldana até 40 cm da cama onde as aves respiram e sobem ao forro com tampa estanque na lavagem de alta pressão do vazio sanitário — porque IP65 sozinho não suporta 150 bar. Também proibimos silicone acético porque siloxanos envenenam permanentemente o MQ-135/137."*
 
 ---
 
-### Slide 08 — Metodologia de Calibração Instrumental e Validação em Python *(1,5 min)*
-- **Visual sugerido:** Fluxo metodológico de [`docs/05-metodologia-calibracao-validacao.md`](05-metodologia-calibracao-validacao.md) + gráfico [`calibracao/graficos/01-calibracao-bme280-temp-ur.svg`](../calibracao/graficos/01-calibracao-bme280-temp-ur.svg).
+### Slide 08 — Metodologia de Calibração Instrumental e Pipeline Python *(1,25 min)*
+- **Visual sugerido:** Fluxo ASTM E104 + gráfico [`calibracao/graficos/01-calibracao-bme280-temp-ur.svg`](../calibracao/graficos/01-calibracao-bme280-temp-ur.svg).
 - **Conteúdo do slide:**
-  - **Protocolos de bancada rastreáveis:**
-    - `BME280`: câmara climática/banho comparativo ($T$) e **soluções salinas saturadas ASTM E104** ($\text{MgCl}_2$ `32,8%`, $\text{NaCl}$ `75,3%`, $\text{K}_2\text{SO}_4$ `97,3%`) para $UR$;
-    - `MQ-135` / `MQ-137`: *burn-in* obrigatório de **48 h** + câmara selada com padrão de $\text{NH}_3$ sob variações controladas de $T$ e $UR$;
-    - `YF-S201` e `HX711`: calibração gravimétrica (cronômetro + proveta/balança) e massas padrão conhecidas.
-  - **Pipeline reproduzível:** [`calibracao/calibracao_sensores.py`](../calibracao/calibracao_sensores.py) (Python puro, zero dependências externas) — ajusta MQO linear e multivariado, calcula $R^2$, RMSE, MAE, MAPE e gera automaticamente os gráficos SVG e o JSON com as equações prontas para o `config_setpoints.h`.
-  - **Transparência metodológica:** os resultados numéricos da Fase 1 validam o pipeline com um **dataset sintético de bancada explicitamente rotulado** (`dados_bancada_exemplo.csv`), pronto para receber os dados reais da UTFPR Medianeira na Onda 1.
+  - **Padrões rastreáveis:** soluções salinas saturadas **ASTM E104** ($\text{MgCl}_2$ `32,8%`, $\text{NaCl}$ `75,3%`, $\text{K}_2\text{SO}_4$ `97,3%`), câmara de gás $\text{NH}_3$ sob variações $T$/$UR$, gravimetria (`YF-S201`) e massas padrão (`HX711`).
+  - **Pipeline `calibracao/calibracao_sensores.py` (Python puro, zero libs externas):** ajusta MQO linear e multivariado, calcula $R^2$, RMSE, MAE e MAPE, desenha 4 gráficos SVG e exporta equações direto para o firmware.
+  - **Transparência:** validado sobre **dataset sintético de bancada** explicitamente rotulado (`dados_bancada_exemplo.csv`), pronto para receber os ensaios físicos da UTFPR Medianeira na Onda 1.
 - **Fala sugerida:**
-  > *"Este é o coração da disciplina TCA29. Em vez de confiar cegamente no valor cru da biblioteca do sensor, estruturamos um protocolo completo de calibração — incluindo pontos fixos de umidade por sais saturados conforme a norma ASTM E104 e um pipeline reproduzível em Python puro que calcula regressão, métricas de erro e exporta as equações direto para o firmware. Faço questão de deixar transparente: os números que apresento a seguir foram obtidos em um conjunto sintético de bancada criado para validar o algoritmo e o fluxo metrológico, ainda antes dos ensaios físicos em laboratório."*
+  > *"No coração de TCA29, estruturamos protocolos rastreáveis — incluindo pontos fixos de sais saturados ASTM E104 — e um pipeline reproduzível em Python puro. Deixamos transparente desde o início que os números a seguir validam o pipeline sobre dados sintéticos de bancada antes da coleta física."*
 
 ---
 
-### Slide 09 — Resultados do Pipeline de Compensação: Ganhos de Exatidão *(1,5 min)*
-- **Visual sugerido:** Gráficos [`calibracao/graficos/02-calibracao-mq135-compensacao-tur.svg`](../calibracao/graficos/02-calibracao-mq135-compensacao-tur.svg) e [`calibracao/graficos/03-calibracao-hcsr04-compensacao-termica.svg`](../calibracao/graficos/03-calibracao-hcsr04-compensacao-termica.svg) + tabela consolidada de [`calibracao/relatorio_calibracao_exemplo.json`](../calibracao/relatorio_calibracao_exemplo.json).
-- **Conteúdo do slide *(dados sintéticos de bancada — validação do pipeline)*:**
+### Slide 09 — Resultados do Pipeline de Compensação Metrológica *(1,75 min)*
+- **Visual sugerido:** [`calibracao/graficos/02-calibracao-mq135-compensacao-tur.svg`](../calibracao/graficos/02-calibracao-mq135-compensacao-tur.svg) + [`03-calibracao-hcsr04-compensacao-termica.svg`](../calibracao/graficos/03-calibracao-hcsr04-compensacao-termica.svg) + tabela consolidada.
+- **Conteúdo do slide *(bancada sintética — Ciclo 05)*:**
 
 | Sensor / Grandeza | Antes ($R^2$ / RMSE) | Depois ($R^2$ / RMSE) | Redução RMSE | Modelo Embarcado no Firmware |
 | :--- | :---: | :---: | :---: | :--- |
 | **`BME280` — Temperatura** | `0,9943` / `0,88 °C` | **`0,9997` / `0,19 °C`** | **−78,0%** | $T_{\text{cal}} = 0{,}98748\,T - 0{,}4837$ |
 | **`BME280` — Umidade** | `0,9767` / `3,38 %` | **`0,9998` / `0,35 %`** | **−89,7%** | $UR_{\text{cal}} = 1{,}03755\,UR + 0{,}9953$ |
-| **`MQ-135` — $\text{NH}_3$ (comp. $T$/$UR$)** | `0,6292` / `10,08 ppm` | **`0,9859` / `1,97 ppm`** | **−80,5%** | $k_{T/UR} = e^{-0{,}01409(T-20)-0{,}00684(UR-65)}$ |
+| **`MQ-135` — $\text{NH}_3$ (Comp. $T$/$UR$)** | `0,6292` / `10,08 ppm` | **`0,9859` / `1,97 ppm`** | **−80,5%** | $k_{T/UR} = e^{-0{,}01409\Delta T - 0{,}00684\Delta UR}$ |
 | **`HC-SR04` — Silo ($v_{\text{som}}(T)$)** | `0,9974` / `3,71 cm` | **`0,99997` / `0,41 cm`** | **−88,9%** | $v = 331{,}3 + 0{,}606\,T$ + ajuste offset |
 | **`YF-S201` — Vazão Água** | `0,9795` / `1,02 L/min` | **`0,9995` / `0,17 L/min`** | **−83,7%** | $Q = 0{,}14321\,f + 0{,}1449$ (`419 pls/L`) |
 | **`HX711` — Balança** | — | **`0,999998` / `2,11 g`** | MAPE `0,15%` | $m = (\text{counts} - 638{,}9)/428{,}449$ |
 
-- **Destaque de impacto prático:** no verão (`32 °C / 75% UR`), a calibração do `BME280` reduz o erro no **ITU** de `+0,58` para `−0,13`; no `MQ-135`, ignorar temperatura e umidade gera erro médio de **36,3%** (falso alarme ou omissão de ventilação).
 - **Fala sugerida:**
-  > *"Os gráficos mostram por que a compensação de interferentes muda completamente o comportamento de sensores baratos. No MQ-135, sem compensar temperatura e umidade, o $R^2$ cai para 0,63 e o erro médio ultrapassa 36% — o que tornaria o acionamento de ventilação inviável. Ao introduzir a correção exponencial multivariada $k_{T/UR}$ usando os dados do BME280 ao lado, o RMSE cai mais de 80% no ensaio sintético. O mesmo vale para o ultrassom no topo de um silo metálico a 45 °C no verão do Oeste do Paraná: corrigir a velocidade do som pela temperatura elimina quase 10 cm de erro máximo."*
+  > *"Compensar interferentes transforma sensores de baixo custo: sem corrigir T e UR, o MQ-135 apresenta R² de 0,63 e erro médio de 36%; com a correção exponencial multivariada usando o BME280 local, o R² sobe para 0,986 e o RMSE cai 80,5%. No silo metálico a 45 °C, compensar a velocidade do som corta quase 89% do erro."*
 
 ---
 
-### Slide 10 — Firmware ESP32 e Controle Automático em Malha Fechada *(1,5 min)*
-- **Visual sugerido:** Diagrama da máquina de estados + tabela resumida de `SETPOINTS_SEMANA` ([`firmware/avisense_oestepr/config_setpoints.h`](../firmware/avisense_oestepr/config_setpoints.h)) + captura do circuito no Wokwi ([`firmware/wokwi/README.md`](../firmware/wokwi/README.md)).
+### Slide 10 — Firmware ESP32, Controle Malha Fechada e Wokwi *(1,25 min)*
+- **Visual sugerido:** Máquina de estados + tabela `SETPOINTS_SEMANA` (`config_setpoints.h`) + circuito Wokwi (`firmware/wokwi/README.md`).
 - **Conteúdo do slide:**
-  - **Tabela zootécnica (1ª a 6ª semana):** $T_{\text{alvo}}$ cai progressivamente de **`32,0 °C` (Sem. 1)** para **`20,5 °C` (Sem. 6)**; fotoperíodo evolui (`23 h → 20 h → 18 h → 20 h`); ventilação mínima cresce de `45 s/300 s` para `180 s/300 s`.
-  - **Regras de controle e proteção embarcada (`avisense_oestepr.ino`):**
-    - Média móvel (10 amostras ADC) + mediana de 5 pings no ultrassom;
-    - **Exaustão gradual PWM (`LEDC 25 kHz`, 30%–100%)** em vez de liga-desliga brusco;
-    - **Histerese** (`0,8 °C`, `5% UR`, `3 ppm NH3`) + anti-curto-ciclo (`15 s`) nos relés;
-    - **Nebulização pulsada (`20 s ON / 40 s OFF`)**, **bloqueada automaticamente nas semanas 1–2** (risco de hipotermia) e quando **`UR ≥ 80%`** (evita cama encharcada);
-    - **Watchdog de hardware (`15 s`)** + **`ESTADO_FAIL_SAFE`** automático após 3 leituras inválidas consecutivas;
-    - Pronto para simulação online no **Wokwi** (`AVISENSE_WOKWI_MODE 1`) e validado localmente via compilação C++17 com *mocks* determinísticos.
+  - **Curva zootécnica 1ª–6ª semana:** $T_{\text{alvo}}$ de `32,0 °C → 20,5 °C`; fotoperíodo `23h → 18h → 20h`; ventilação mínima `45 s → 180 s / 300 s`.
+  - **Proteções embarcadas (`avisense_oestepr.ino`):** PWM `LEDC 25 kHz` (30%–100%), histerese (`0,8 °C`, `5% UR`, `3 ppm NH3`), anti-curto-ciclo (`15 s`), **nebulização pulsada bloqueada nas semanas 1–2 e em $UR \ge 80\%$**, *Watchdog* `15 s` e **`ESTADO_FAIL_SAFE`** após 3 leituras inválidas.
+  - **Validação local:** compilado em C++17 com *mocks* determinísticos e pronto para 6 ensaios interativos no **Wokwi** (`AVISENSE_WOKWI_MODE 1`).
 - **Fala sugerida:**
-  > *"Todo esse conhecimento metrológico e zootécnico foi traduzido em firmware C++ modular para o ESP32. Em vez de um único limiar fixo, a máquina de estados acompanha as seis semanas de vida do frango de corte com travas críticas: bloqueia a nebulização para pintainhos nas duas primeiras semanas e também acima de 80% de umidade relativa — onde molhar o ar só piora a sensação térmica. O firmware ainda inclui um modo Wokwi que permite simular todos os cenários sem hardware físico."*
+  > *"Traduzimos todo o manejo das seis semanas em firmware modular C++ para o ESP32, incluindo travas psicrométricas — como o bloqueio de nebulização acima de 80% de umidade — e entrada automática em modo Fail-Safe se o BME280 falhar."*
 
 ---
 
-### Slide 11 — Arquitetura do Dashboard IoT Interativo (Zero CDN) *(0,5 min)*
-- **Visual sugerido:** Captura limpa da tela principal do [`docs/index.html`](index.html) apontando as 6 abas e os controles de simulação.
+### Slide 11 — TinyML Embarcado: Classificador Neural `MLP 4–8–3` no ESP32 *(1,5 min)*
+- **Visual sugerido:** Gráfico vetorial [`tinyml/graficos/matriz-confusao-tinyml.svg`](../tinyml/graficos/matriz-confusao-tinyml.svg) + esquema da arquitetura `4 → 8 (ReLU) → 3 (Softmax)`.
+- **Conteúdo do slide *(dataset sintético `n=3.600`, divisão 80%/20% — Ciclo 11)*:**
+  - **Engenharia de atributo invariante à idade:** $\mathbf{x} = [\Delta T = T - T_{\text{alvo}}(\text{sem}),\; UR,\; \text{NH}_3,\; \text{CO}_2]$ padronizado por *Z-score*.
+  - **Resultados na validação (`n = 720`):** acurácia **`94,86%`** (`683/720`), **`Macro-F1 = 0,9487`**, **zero erros graves** (`Confortável ↔ Crítico`), consistência de **`94,17%–95,83%`** nas 6 semanas e **`94,86%`** mantidos em quantização `INT8` simulada.
+  - **Pegada ultraleve (`firmware/avisense_oestepr/modelo_tinyml.h`):** apenas **67 parâmetros (`268 B` Flash)**, **56 MACs (`~12–25 µs` no ESP32)**, zero *heap* e paridade numérica Python ↔ C++ ↔ JS de **`4,72 × 10⁻⁷`**.
+  - **Arquitetura híbrida:** o TinyML fornece alerta multivariado antecipatório, mas **nunca sobrepõe as travas determinísticas de segurança**.
+- **Fala sugerida:**
+  > *"Na Fase 2, embarcamos uma rede neural MLP 4–8–3 inspirada no Avi-Sense ViewFarm. Ao trocar a temperatura bruta pelo desvio térmico ΔT relativo à semana do lote, uma única rede de apenas 268 bytes classifica conforto com 94,86% de acurácia sintética nas 6 semanas, zero erros graves e execução abaixo de 25 microssegundos no ESP32 — sempre subordinada ao Fail-Safe determinístico."*
+
+---
+
+### Slide 12 — Simulação Dinâmica de Lote Completo (42 Dias): AC vs. ANC *(1,5 min)*
+- **Visual sugerido:** Painel vetorial [`simulacao/graficos/comparativo-ac-vs-anc-42d.svg`](../simulacao/graficos/comparativo-ac-vs-anc-42d.svg) (Ciclo 12).
+- **Conteúdo do slide *(simulação físico-zootécnica 15.600 aves, `dt = 5 min`, `SEED = 20260512`)*:**
+  - **Conforto térmico (1.008 h):** AC ganha **+24,41 p.p.** no Verão (`57,7%` vs `33,3%`) e **+29,37 p.p.** no Inverno (**`97,9%`** vs `68,6%`), ambos com $p < 10^{-12}$.
+  - **Qualidade do ar (Gases):** AC zera **100% das horas críticas** — no inverno elimina **`175 h` de $\text{NH}_3 \ge 20\text{ ppm}$** (pico `59,2 ppm` no ANC) e **`154 h` de $\text{CO}_2 \ge 3.000\text{ ppm}$** (pico `5.334 ppm`).
+  - **Energia e água:** modulação **PWM/VFD** reduz em **−27,3% (Verão)** a **−60,0% (Inverno)** o consumo elétrico de ventilação vs. ON/OFF mesma vazão (**`R$ 4.836,76/ano`** em 6,28 lotes); economia direta AC vs. ANC (**`R$ 549,53/ano`**) já cobre 125% do OPEX; **−65% a −80,5%** de água de nebulização (`−193,6 m³` no verão).
+  - **Honestidade termodinâmica:** expõe o limite de bulbo úmido na 5ª–6ª semana do verão *Cfa* (importância do *wind-chill*) e o *trade-off* de biomassa no inverno para renovar ar frio sem sufocar as aves.
+- **Fala sugerida:**
+  > *"Simulamos dois lotes inteiros de 42 dias no clima Cfa do Oeste PR. Os números deixam claro por que os sensores de gases se pagam no inverno — eliminando 175 horas de amônia tóxica — e por que o conversor PWM para inversor VFD de R$ 35 poupa quase R$ 5 mil por ano pela lei de afinidade dos ventiladores."*
+
+---
+
+### Slide 13 — Infraestrutura *Edge IoT* Pronta para Deploy (`MQTT + Node-RED`) *(1,25 min)*
+- **Visual sugerido:** Arquitetura de dados [`docs/13-infraestrutura-iot-mqtt-nodered.md`](13-infraestrutura-iot-mqtt-nodered.md) + diagrama `Docker Mosquitto → Node-RED → CSV/SQLite/API`.
 - **Conteúdo do slide:**
-  - **100% nativo (HTML5 + CSS3 + JS + SVG):** sem bibliotecas externas nem CDN — abre offline em qualquer computador da granja ou laboratório UTFPR e pode ser publicado direto no GitHub Pages.
-  - **6 módulos integrados:**
-    1. *Telemetria & Controle 24h* (9 KPIs, gráficos SVG interativos, atuadores e payload JSON MQTT);
-    2. *Circuitos SVG & Pinagem* (4 esquemas ampliáveis + mapa de GPIOs);
-    3. *Calibração & Compensação* (tabela de métricas + **2 calculadoras interativas** `MQ-135` e `HC-SR04`);
-    4. *Custos BOM & Payback* (3 tiers + simulador financeiro VPL/TIR);
-    5. *Oeste do Paraná (Cfa)* (mapa vetorial georreferenciado + filtro das 3 ondas);
-    6. *Progresso (15 Ciclos)*.
+  - **Stack *Local-First* (`iot/docker-compose.yml`):** `Eclipse Mosquitto 2.0.20` (128 MiB) + `Node-RED 4.0.9` (512 MiB) — consumo real **< 260 MB RAM** (roda em Raspberry Pi 4 na sede da granja).
+  - **Contrato formal (`iot/schema-telemetria.json`):** JSON Schema Draft 2020-12 com validação estrita dos 4 nós e flag `simulado`.
+  - **Fluxo `iot/nodered-flow-avisense.json`:** **30 nós exclusivamente nativos** (validador, motor de regras com anti-spam, persistência CSV/JSONL/SQLite, *watchdog* LWT `60 s` e API REST `/api/avisense/estado`).
+  - **Validação E2E:** `iot/simulador_nos_mqtt.py --dry-run --validate-schema` aprovou **40/40 pacotes sintéticos** nos 5 cenários operacionais; dimensionamento para 42 dias: `1,45 milhão` de mensagens (~`270 MB` CSV bruto / `25 MB` `.gz`).
 - **Fala sugerida:**
-  > *"Antes de entrar nos custos e na análise crítica, vamos fazer uma demonstração rápida ao vivo do Dashboard IoT que construímos com a mesma lógica de controle do firmware ESP32."*
+  > *"Da placa até o banco de dados na sede da granja, deixamos a infraestrutura pronta em um único comando Docker Compose — com contrato JSON Schema, fluxo Node-RED sem pacotes externos frágeis e simulador de 4 nós já testado de ponta a ponta."*
 
 ---
 
-### Slide 12 — Demonstração ao Vivo: Dashboard IoT (+ Opcional Wokwi) *(3,5 min)*
-- **Visual sugerido:** Troca de janela para o navegador com [`docs/index.html`](index.html) aberto localmente (ou via GitHub Pages). *(Seguir exatamente o roteiro passo a passo da Seção 3 abaixo).*
-- **Ações-chave ao vivo (4 cenas em 3,5 minutos):**
-  1. **Cena 1 — Onda de Calor Úmida (Verão Santa Helena, 5ª/4ª Sem., 14:00):** mostrar exaustão indo a `100% PWM` e **nebulização travada** quando $UR \ge 80\%$ + JSON MQTT pronto para broker;
-  2. **Cena 2 — Acúmulo de Gases no Inverno (Cascavel/Céu Azul):** mostrar $\text{NH}_3$/$\text{CO}_2$ sobrepondo o conforto térmico para forçar ventilação mínima/exaustão;
-  3. **Cena 3 — Falha do `BME280` → `ESTADO_FAIL_SAFE`:** provar visualmente que o sistema corta aquecimento/nebulização e mantém ventilação segura (`60% PWM`);
-  4. **Cena 4 — Aba *Calibração* (Calculadora `MQ-135` T/UR) + Aba *Circuitos SVG* (Zoom no esquema do nó).**
-- **Fala sugerida:**
-  > *"Observem aqui na aba de Telemetria: estamos no verão do Oeste do Paraná às 14h. Ao injetar uma Onda de Calor Úmida com umidade acima de 80%, o controlador leva o exaustor PWM a 100%, mas bloqueia deliberadamente a nebulização para não encharcar a cama. Agora, se simularmos três falhas seguidas no BME280, o sistema entra imediatamente em modo Fail-Safe: corta cargas perigosas e garante ventilação de sobrevivência. E aqui na aba de Calibração, movimentando apenas temperatura e umidade no slider do MQ-135, vemos na hora o tamanho do erro que existiria sem a compensação multivariada."*
-
----
-
-### Slide 13 — Levantamento de Custos (BOM 3 Níveis), TCO e Viabilidade Financeira *(1,5 min)*
-- **Visual sugerido:** Gráfico de barras da Anatomia do CAPEX Nível 3 + tabela de cenários de Payback/VPL ([`docs/04-custos-bom-viabilidade.md`](04-custos-bom-viabilidade.md)).
+### Slide 14 — Dashboard IoT Interativo v2.0 (8 Abas • Zero CDN) *(0,5 min)*
+- **Visual sugerido:** Captura de tela do [`docs/index.html`](index.html) v2.0 destacando as 8 abas e o card de inferência TinyML em tempo real.
 - **Conteúdo do slide:**
-  - **3 Níveis de Implantação (51 itens cotados no Brasil, 2025/2026):**
-    - **Nível 1 — Bancada Didática TCA29:** **R$ 271,00** (R$ 199,50–389,00)
-    - **Nível 2 — Nó Piloto de Campo (IP65 + EMI + Relés + PWM):** **R$ 575,00** *(upgrade gases `MQ-137` + `MH-Z19B`: **R$ 902,00**)*
-    - **Nível 3 — Galpão Comercial 100 m (4 nós + Gateway LoRa + Nobreak + DPS):** **R$ 3.198,00** (R$ 2.374–4.317)
-  - **Achado central de engenharia de custos:** **63,0% do Nível 3 (R$ 2.014)** vai para **confiabilidade rural** (NBR 5410, nobreak, DPS, IP65/ePTFE, EMI, LoRa) e apenas **37,0% (R$ 1.184)** para sensores/MCUs.
-  - **Comparativo comercial:** **−51%** vs. nacional avançado (R$ 6.500) e **−87%** vs. *Dark House* top-tier (R$ 25.000).
-  - **OPEX & TCO (Embrapa CIAS PR — 19.500 aves, 6,28 lotes/ano):** OPEX = **R$ 439,15/ano** (inclui troca bienal dos MOX e bateria trienal) → **TCO = R$ 0,0123/ave (1,23 centavo por frango)**.
-  - **Retorno *(cenários simulados de sensibilidade, TMA 12% a.a., 3 anos)*:**
-    - **C1 Conservador (Produtor):** Payback **14,3 meses** | VPL **+R$ 3.248** | TIR **65,4% a.a.**
-    - **C3 Cooperativa (Cadeia):** Payback **2,0 meses (~1,1 lote)** | VPL **+R$ 42.710** | TIR **595,9% a.a.**
-    - **C4 Evento Agudo (evitar perda de 3% = 585 aves numa tarde):** economiza **R$ 6.728** na cadeia (**2,1× o CAPEX total em um único evento**).
+  - **100% nativo (HTML5 + CSS3 + JS + SVG):** zero CDN externa, abre offline direto do repositório ou via GitHub Pages.
+  - **8 módulos unificados:** (1) *Telemetria & Controle 24h + TinyML Live*, (2) *TinyML 4–8–3 (Sandbox + 6 Casos de Paridade)*, (3) *Simulação 42d (AC vs. ANC Verão/Inverno)*, (4) *Planta Baixa 100 m × 12 m Interativa & Circuitos SVG*, (5) *Calibração & 2 Calculadoras*, (6) *Custos BOM & Payback*, (7) *Oeste do Paraná (Cfa)* e (8) *Progresso 15/15 & Artigo PPGTCA*.
 - **Fala sugerida:**
-  > *"Um erro frequente em projetos IoT é orçar apenas placa e sensor em protoboard por R$ 60. Quando fazemos a engenharia séria para um galpão de 100 metros, o CAPEX médio chega a R$ 3.198 — sendo 63% investidos em proteção elétrica, IP65, nobreak e rádio LoRa. Mesmo incluindo a reposição bienal dos sensores químicos no OPEX, o custo total cai para apenas 1,23 centavo por ave produzida. Sob a ótica de uma cooperativa que arca com ração e pintainhos, os cenários simulados na base da Embrapa CIAS apontam retorno próximo de um único lote."*
+  > *"Tudo o que construímos nas Fases 1 e 2 converge agora no Dashboard IoT v2.0. Vamos alternar para o navegador e demonstrar ao vivo em quatro minutos."*
 
 ---
 
-### Slide 14 — Estratégia de Implantação no Oeste do Paraná (Clima Cfa e 3 Ondas) *(1,0 min)*
-- **Visual sugerido:** Mapa georreferenciado [`docs/img/mapa-oeste-parana-avicultura.svg`](img/mapa-oeste-parana-avicultura.svg) ocupando 60% do slide + quadro das 3 ondas ([`docs/06-regioes-oeste-parana.md`](06-regioes-oeste-parana.md)).
+### Slide 15 — Demonstração ao Vivo: Dashboard IoT v2.0 *(4,0 min)*
+- **Visual sugerido:** Navegador aberto localmente em [`docs/index.html`](index.html) seguindo o roteiro cronometrado da **Seção 3**.
+- **5 cenas ao vivo (4 minutos):**
+  1. **Cena 1 (Aba 1):** Injetar *Onda de Calor Úmida* → ver `PWM 100%`, **nebulização travada (`UR ≥ 80%`)**, **TinyML Live mudando para `ALERTA CRÍTICO (100%)`** e bloco `tinyml` no JSON MQTT;
+  2. **Cena 2 (Aba 1):** Injetar *Falha Sensor BME280* → ver `ESTADO_FAIL_SAFE` sobrepondo o TinyML (`INFERÊNCIA SUSPENSA — Soberania Fail-Safe`);
+  3. **Cena 3 (Aba 2 — TinyML):** Clicar nos presets dos 6 casos de paridade e observar neurônios `H0..H7` (ReLU) e Softmax idênticos ao C++;
+  4. **Cena 4 (Aba 3 — Simulação 42d):** Alternar **☀ Verão ↔ ❄ Inverno** para contrastar `97,9%` de conforto, `0 h` de gases e economia PWM/VFD;
+  5. **Cena 5 (Aba 4 + Aba 5):** Clicar nos nós da **Planta Baixa 100 m × 12 m** (`NO-01` → `NO-04` → `Gateway LoRa`) e arrastar o slider da **Calculadora `MQ-135` T/UR**.
+- **Fala sugerida:**
+  > *"Observem o TinyML real rodando em JavaScript com os mesmos 67 pesos do ESP32: numa onda de calor úmida ele marca Alerta Crítico, mas se injetarmos falha no BME280, o Fail-Safe determinístico suspende a rede neural e garante 60% de ventilação. Na aba de 42 dias alternamos Verão e Inverno em um clique, e na planta baixa de 100 metros inspecionamos o gradiente longitudinal e o orçamento RF de cada nó."*
+
+---
+
+### Slide 16 — Custos (BOM 3 Níveis), TCO e Viabilidade Financeira *(1,25 min)*
+- **Visual sugerido:** Anatomia do CAPEX Nível 3 + tabela de sensibilidade Embrapa CIAS ([`docs/04-custos-bom-viabilidade.md`](04-custos-bom-viabilidade.md)).
 - **Conteúdo do slide:**
-  - **Desnível altitudinal de 523 m** em clima **Köppen *Cfa*** (`19–21 °C`, `1.600–1.900 mm/ano`):
-    - **Extremo quente/úmido:** Santa Helena (`258 m`), São Miguel (`312 m`), Palotina (`338 m`) → estresse de bulbo úmido;
-    - **Extremo frio/geadas (mPa):** Céu Azul (`620 m`) e Cascavel (`781 m`) → risco de condensação e $\text{NH}_3$/$\text{CO}_2$ no inverno.
-  - **Ecossistema cooperativo:** Lar (sede Medianeira, >1 mi aves/dia), C.Vale (Palotina, 600–650 mil/dia), Copacol (Cafelândia, 360–400 mil/dia), Frimesa, Coopavel, Copagril e BRF.
-  - **Escalonamento multicritério (11 municípios em 12 meses):**
-    - **Onda 1 (Meses 1–4, 0–18 km UTFPR):** Medianeira (`4,60`), Matelândia (`4,45`), São Miguel do Iguaçu (`4,40`) — bancada + 2 galpões pareados AC vs. ANC;
-    - **Onda 2 (Meses 5–8, contraste *Cfa*):** Cascavel (`4,20`), Toledo (`4,20`), Santa Helena (`4,15`), Céu Azul (`3,90`);
-    - **Onda 3 (Meses 9–12, escala cooperativa):** Palotina (`3,80`), Marechal Cândido Rondon (`3,70`), Assis Chateaubriand (`3,60`), Nova Aurora (`3,55`).
+  - **51 itens cotados no Brasil:** **Nível 1 (Bancada): R$ 271** • **Nível 2 (Piloto IP65): R$ 575** • **Nível 3 (Galpão 100 m completo): R$ 3.198** (**−51% a −87%** vs. comerciais).
+  - **Achado central:** **63,0% do Nível 3 (`R$ 2.014`)** estão em **confiabilidade rural** (NBR 5410, nobreak, DPS, IP65/ePTFE, EMI, LoRa); apenas 37% em sensores/MCUs.
+  - **OPEX & TCO:** `R$ 439,15/ano` → **TCO = `1,23 centavo/ave`** (3 anos).
+  - **Payback simulado (Embrapa CIAS PR, 19.500 aves, 6,28 lotes/ano, TMA 12%):** **14,3 meses** (C1 produtor) a **2,0 meses / 1,1 lote** (C3 cooperativa); evitar 1 evento agudo de 3% de mortalidade poupa **R$ 6.728** (`2,1×` o CAPEX).
 - **Fala sugerida:**
-  > *"Usando o câmpus Medianeira como hub, desenhamos um plano em três ondas sobre 11 municípios que cobrem mais de 500 metros de desnível altitudinal. Começamos na Onda 1 a menos de 20 minutos da UTFPR — Medianeira, Matelândia e São Miguel — para acompanhar calibração semanalmente; depois levamos o sistema para os dois extremos térmicos na Onda 2 — calor úmido às margens do Lago de Itaipu em Santa Helena e inverno frio em Cascavel e Céu Azul — antes da transferência às cooperativas na Onda 3."*
+  > *"Fugimos do orçamento ilusório de R$ 60 em protoboard. Mesmo alocando 63% do CAPEX em confiabilidade rural e incluindo troca bienal dos sensores químicos no OPEX, o custo cai para 1,23 centavo por ave, com retorno simulado próximo de um único lote na ótica cooperativa."*
 
 ---
 
-### Slide 15 — Análise Crítica Honesta: Limitações Instrumentais e de Escopo *(1,0 min)*
-- **Visual sugerido:** Lista estruturada em 4 blocos de risco real extraída da Seção 2 de [`docs/09-analise-critica-limitacoes.md`](09-analise-critica-limitacoes.md).
+### Slide 17 — Estratégia de Implantação no Oeste do Paraná (3 Ondas) *(0,75 min)*
+- **Visual sugerido:** Mapa vetorial georreferenciado [`docs/img/mapa-oeste-parana-avicultura.svg`](img/mapa-oeste-parana-avicultura.svg).
 - **Conteúdo do slide:**
-  - **Química MOX (`MQ-135`/`137`):** sensibilidade cruzada ($\text{H}_2\text{S}$, fumaça, desinfetantes), **envenenamento irreversível por siloxanos (silicone acético proibido!)** e incerteza real em campo estimada em **$\pm 15\text{–}25\%$** → uso operacional, **não** substitui analisador eletroquímico para laudo legal.
-  - **Armadilhas específicas:** `MH-Z19B` subestima até `−800 ppm` se o **`ABC`** ficar ligado no inverno; `BH1750` segue curva fotópica humana ($555\text{ nm}$), não a visão tetracromática das aves (*gallilux*); `YF-S201` acumula biofilme e perde partida em baixa vazão na 1ª semana; cone/funil de ração gera $\pm 8\text{–}15\%$ no silo.
-  - **Bioclimatologia e eletrônica:** ITU (Thom, 1959) ignora velocidade do ar (*wind-chill*) e radiação (evolução futura: **ITGU** + sensor diferencial de pressão); ADC 12 bits do ESP32 exige `eFuse` e média móvel (ou `ADS1115` externo).
-  - **Estágio atual:** engenharia detalhada + simulação + bancada sintética → **validação em lote vivo de 42 dias é etapa da Onda 1**; posicionamento comercial realista em ***retrofit* de galpões convencionais** e **auditoria paralela em *Dark Houses*** (sem violar garantia).
+  - **Desnível `258–781 m` em clima *Cfa***: calor úmido (Santa Helena/Palotina) vs. frio/geadas (Cascavel/Céu Azul).
+  - **Escalonamento multicritério (11 municípios em 12 meses, hub UTFPR Medianeira):**
+    - **Onda 1 (Meses 1–4, 0–18 km):** Medianeira (`4,60`), Matelândia (`4,45`), São Miguel do Iguaçu (`4,40`) — bancada + 2 galpões pareados AC vs. ANC;
+    - **Onda 2 (Meses 5–8, contraste *Cfa*):** Cascavel, Toledo, Santa Helena, Céu Azul;
+    - **Onda 3 (Meses 9–12, cooperativas):** Palotina, Marechal Cândido Rondon, Assis Chateaubriand, Nova Aurora (Lar, C.Vale, Copacol, Frimesa, Coopavel, Copagril, BRF).
 - **Fala sugerida:**
-  > *"Em pós-graduação, declarar os limites do sistema é tão importante quanto mostrar o que funciona. Nosso sensor MOX tem incerteza de campo na casa de 15 a 25% e serve para controle operacional, não para laudo ambiental. Proibimos silicone acético na vedação porque siloxanos envenenam irreversivelmente a camada de SnO₂. Também reconhecemos que o ITU clássico não captura o efeito do vento de um galpão túnel e que, até o momento, nossa validação é sintética e simulada — faltando o ensaio em aves vivas na Onda 1."*
+  > *"Partindo da UTFPR Medianeira, escalonamos em três ondas: primeiro validamos bancada e dois galpões pareados a menos de 20 minutos do câmpus; depois testamos os dois extremos altitudinais do Oeste PR antes da transferência às equipes técnicas das cooperativas."*
 
 ---
 
-### Slide 16 — Engenharia de Confiabilidade: Matriz FMEA de Campo (16 Modos) *(1,0 min)*
-- **Visual sugerido:** Gráfico comparativo **RPN Inicial vs. RPN Residual** (Top 10 modos) + destaques dos 5 maiores riscos de [`docs/09-analise-critica-limitacoes.md`](09-analise-critica-limitacoes.md).
+### Slide 18 — Análise Crítica Honesta: Limitações Instrumentais e de Escopo *(0,75 min)*
+- **Visual sugerido:** 4 blocos de limitações declaradas ([`docs/09-analise-critica-limitacoes.md`](09-analise-critica-limitacoes.md)).
 - **Conteúdo do slide:**
-  - **Avaliação IEC 60812 (16 modos de falha, $\text{RPN} = S \times O \times D$ — *design FMEA*):**
-    - **Antes das mitigações:** **8 Críticos** ($\ge 200$) + **8 Altos**; **RPN médio = `227,1`**;
-    - **Após mitigações do AviSense-OestePR:** **0 Críticos**, **0 Altos**, **2 Moderados** (`F01 Energia = 63` e `F06 MQ-135 = 60`), **14 Baixos**; **RPN médio = `32,2` (−85,8%)**.
-  - **Top 4 reduções mais críticas:**
-    - `F01` Queda de energia rural: `420 → 63` (−85,0%) via Nobreak + Sirene 120 dB + LoRa;
-    - `F07` `MH-Z19B` `ABC ON` no inverno: `343 → 30` (−91,3%) via comando `0x79 0x00` no boot;
-    - `F06` Deriva/erro `MQ-135`: `336 → 60` (−82,1%) via $R_L$ correto + comp. $T$/$UR$ + `MQ-137` + troca bienal;
-    - `F02` Relé de aquecimento colado: `320 → 24` (−92,5%) via termostato bimetálico $38\,^\circ\text{C}$ em série.
+  - **MOX (`MQ-135`/`137`):** incerteza de campo estimada em **$\pm 15\text{–}25\%$** (uso operacional, **não** laudo ambiental/legal); proibição estrita de siloxanos.
+  - **Espectro e psicrometria:** `BH1750` mede curva humana ($555\text{ nm}$), não *gallilux*; ITU (Thom, 1959) ignora *wind-chill* (evolução futura: **ITGU** + pressão estática).
+  - **Estágio científico:** validação atual 100% **sintética/simulada/computacional**; posicionamento comercial realista em ***retrofit* de galpões convencionais** e **auditoria paralela em *Dark Houses***.
 - **Fala sugerida:**
-  > *"Aplicamos uma matriz FMEA de projeto com 16 modos de falha reais do Oeste do Paraná. Sem mitigações, tínhamos 8 modos críticos — liderados por queda de energia rural, erro silencioso do ABC do sensor de CO₂ e travamento do relé de aquecimento. As proteções elétricas, metrológicas e de firmware reduziram o RPN médio em 85,8%, eliminando todos os modos críticos e altos e deixando em evidência os dois riscos que exigem vigilância contínua: energia rural e deriva química MOX."*
+  > *"Declarar limites com honestidade é marca de rigor científico: nossos sensores MOX têm incerteza operacional de 15 a 25% e não substituem células eletroquímicas para laudo legal, e nossa validação até aqui é computacional — exigindo o ensaio em aves vivas na Onda 1."*
 
 ---
 
-### Slide 17 — Manutenção no Vazio Sanitário e Segurança IoT em Camadas *(0,75 min)*
-- **Visual sugerido:** Fluxograma de **Defesa em Profundidade (Camadas 0 a 4)** + linha do tempo do ciclo `43 dias de lote + 10–14 dias de vazio sanitário` ([`docs/09-analise-critica-limitacoes.md`](09-analise-critica-limitacoes.md)).
+### Slide 19 — Engenharia de Confiabilidade: FMEA (16 Modos) & Segurança IoT *(0,75 min)*
+- **Visual sugerido:** Comparativo RPN Inicial vs. Residual (`227,1 → 32,2`) + Defesa em Profundidade (Camadas 0–4).
 - **Conteúdo do slide:**
-  - **Manutenção sincronizada ao vazio sanitário (~6,28 lotes/ano):**
-    - *Pré-lavagem:* içar nós ao forro e encaixar **tampas estanques** (zero jato de alta pressão ou desinfetante nos sensores);
-    - *Pós-desinfecção (48 h antes do alojamento):* limpar `BH1750`, inspecionar membrana **ePTFE**, *burn-in* + `CAL_R0`, zero manual `400 ppm` do `MH-Z19B`, tara `HX711`, teste da chave `M/0/A`, nobreak e sirene;
-    - *Semestral / Bienal / Trienal:* filtro Y + gravimetria `YF-S201` (3 lotes); troca `MQ-135`/`137` (2 anos); bateria nobreak (3 anos).
-  - **Segurança cibernética *Safety-First* (5 camadas):**
-    - **Nuvem/Dashboard estritamente somente leitura** (jamais comanda relés pela internet);
-    - **OTA proibido durante lote ativo** (somente vazio sanitário com *rollback*);
-    - `ESP-NOW` com criptografia CCMP + lista branca MAC; `Mosquitto` com `allow_anonymous false`, ACL por tópico e TLS `8883` + VLAN IoT isolada.
+  - **Matriz FMEA IEC 60812 (16 modos):** **8 Críticos + 8 Altos → 0 Críticos + 0 Altos**; RPN médio reduzido em **−85,8% (`227,1 → 32,2`)**; maiores reduções em `F01 Energia` (`420 → 63`), `F07 MH-Z19B ABC` (`343 → 30`), `F06 MQ-135` (`336 → 60`) e `F02 Relé colado` (`320 → 24`).
+  - **Segurança cibernética *Safety-First*:** **nuvem/dashboard estritamente somente leitura**, **OTA proibido durante lote ativo**, `ESP-NOW` CCMP + MAC whitelist e `Mosquitto` TLS `8883` + ACL por nó.
 - **Fala sugerida:**
-  > *"Um sistema só sobrevive na granja se respeitar a rotina do produtor. Por isso, amarramos toda a manutenção ao vazio sanitário entre lotes — com proteção estanque antes da lavagem e recalibração rápida antes do novo alojamento. Na segurança cibernética, adotamos uma regra de ouro: a nuvem apenas observa e alerta; ninguém pela internet pode desligar um exaustor ou ligar um aquecedor sobre 19 mil aves."*
+  > *"A FMEA sobre 16 falhas reais de campo derrubou o risco médio em 85,8% e zerou falhas críticas residuais. Na cibersegurança, a nuvem apenas observa: nenhum ataque externo pode desligar um exaustor ou ligar um aquecedor."*
 
 ---
 
-### Slide 18 — Síntese da Fase 1 e Próximos Passos (Fase 2 + Onda 1 UTFPR) *(0,75 min)*
-- **Visual sugerido:** Linha do tempo dividida em **Entregue na Fase 1 (Ciclos 01–10)** à esquerda e **Em Desenvolvimento na Fase 2 (Ciclos 11–15) + Validação Presencial** à direita.
+### Slide 20 — Consolidação Final (15/15 Ciclos), Artigo PPGTCA e Próximo Passo Experimental *(0,5 min)*
+- **Visual sugerido:** Resumo visual das entregas dos **15 ciclos (7h30)** + QR Code para o Artigo Técnico-Científico ([`docs/15-artigo-tecnico-ppgtca.md`](15-artigo-tecnico-ppgtca.md)).
 - **Conteúdo do slide:**
-  - **Consolidado na Fase 1 (Ciclos 01–10):** 9 documentos técnicos completos, 4 circuitos SVG pino a pino, 4 gráficos de calibração SVG + script Python, mapa georreferenciado SVG, BOM 51 itens (CSV), firmware ESP32 + Wokwi, Dashboard IoT zero-CDN e roteiro de defesa.
-  - **Agenda imediata — Fase 2 (Ciclos 11–15):**
-    - **Ciclo 11:** **TinyML embarcado (MLP 4–8–3)** em Python + exportação C++ (`modelo_tinyml.h`);
-    - **Ciclo 12:** **Simulação dinâmica de lote completo (42 dias)** — AC vs. ANC no clima *Cfa* (energia/água);
-    - **Ciclo 13:** **Infraestrutura IoT pronta para deploy** (`Docker` Mosquitto + Node-RED + JSON Schema + simulador);
-    - **Ciclo 14:** **Projeto mecânico de campo** (Enclosure IP65, ePTFE, DPS e **Planta Baixa 100 m × 12 m**);
-    - **Ciclo 15:** **Dashboard IoT v2.0** + **Artigo Técnico-Científico PPGTCA (ABNT)**.
-  - **Etapa experimental presencial:** bancada física na UTFPR Medianeira (Nível 1, R$ 271) seguida da **Onda 1** em galpões pareados (AC vs. ANC) em Medianeira/Matelândia.
+  - **Projeto 100% consolidado (15/15 ciclos, 16 PRs mergeados):** 15 documentos técnicos + **Artigo Científico PPGTCA (ABNT)**, **12 diagramas vetoriais SVG**, 4 pipelines Python zero-dependência, firmware ESP32 + Wokwi + TinyML C++, stack Docker MQTT/Node-RED e **Dashboard IoT v2.0**.
+  - **Próximo passo presencial (Dissertação / Onda 1 UTFPR Medianeira):** bancada física Nível 1 (`R$ 271`) com padrões RBC/ASTM E104 seguida de ensaio pareado **AC vs. ANC** (verão + inverno) em aviários integrados de Medianeira/Matelândia para retreinamento do TinyML com dados reais.
 - **Fala sugerida:**
-  > *"Encerramos a Fase 1 com uma base de engenharia totalmente aberta, documentada e auditável no GitHub. Nas próximas rodadas da Fase 2 avançaremos para TinyML embarcado no ESP32, simulação térmica de 42 dias, stack Docker MQTT/Node-RED, planta baixa de instalação de campo e a redação do artigo técnico no padrão do PPGTCA — deixando o terreno pronto para a validação física em bancada aqui na UTFPR Medianeira. Muito obrigado e fico à disposição para as perguntas da banca."*
+  > *"Encerramos todos os 15 ciclos com um repositório aberto, reproduzível, acompanhado de artigo científico em padrão ABNT e pronto para a bancada física na UTFPR Medianeira e a Onda 1 em campo. Muito obrigado e fico à disposição da banca."*
 
 ---
 
-## 3. Roteiro Passo a Passo de Demonstração ao Vivo (3,5 a 5 Minutos)
+## 3. Roteiro Passo a Passo de Demonstração ao Vivo (Dashboard IoT v2.0 — 4 Minutos)
 
-### 3.1 Preparação Pré-Apresentação (5 minutos antes da aula)
-1. Abrir [`docs/index.html`](index.html) **diretamente de uma pasta local clonada** no navegador (Chrome/Edge/Firefox) — elimina 100% do risco de queda da internet do auditório, pois o dashboard tem **zero dependências externas/CDN**.
-2. Manter uma segunda aba opcional pronta com o projeto no **Wokwi** (`AVISENSE_WOKWI_MODE 1`, conforme [`firmware/wokwi/README.md`](../firmware/wokwi/README.md)) caso algum professor peça para ver o código C++ executando em tempo real.
-3. Ajustar o zoom do navegador para **90% ou 100%** (resolução projetor 1920×1080 ou 1366×768) e testar o botão `Copiar JSON` e o modal de zoom dos SVGs.
+### 3.1 Preparação Pré-Apresentação
+1. Abrir [`docs/index.html`](index.html) **diretamente da cópia local clonada** no navegador (zero CDN externa, imune à queda de internet da sala).
+2. Opcionalmente deixar aberta uma segunda aba no **Wokwi** (`AVISENSE_WOKWI_MODE 1`, conforme [`firmware/wokwi/README.md`](../firmware/wokwi/README.md)).
 
-### 3.2 Sequência Exata de Cliques no Dashboard IoT (`docs/index.html`)
+### 3.2 Sequência Cronometrada de Cliques
 
-| Passo | Aba / Controle Exato no Dashboard | O que Mostrar à Banca | Mensagem Técnica de TCA29 |
+| Passo | Aba / Controle Exato no Dashboard v2.0 | O que Mostrar à Banca | Mensagem Técnica de TCA29 / PPGTCA |
 | :---: | :--- | :--- | :--- |
-| **1** | Aba **`Telemetria & Controle 24h`** → `Semana = 4ª Semana`, `Estação = Verão Quente/Úmido`, `Hora = 14:00` | Mostrar os 9 cards KPI, a banda verde de termoneutralidade (`22,5–26,0 °C`) nos gráficos SVG 24h e o estado nominal dos atuadores. | Apresentar a integração multiparâmetro ($T$, $UR$, ITU, $\text{NH}_3$, $\text{CO}_2$, lux, silo, água) espelhando `config_setpoints.h`. |
-| **2** | Em `Evento / Falha Injetada`, selecionar **`Onda de Calor Úmida (+7,5 °C • UR ≥ 81%)`** | Apontar imediatamente o badge vermelho no topo, **Exaustor PWM em `100%`** e **Nebulização `BLOQUEADA (UR ≥ 80%)`** no painel de atuadores + alerta no Log. | Demonstrar decisão baseada em psicrometria real do Oeste PR (Lago de Itaipu): nebulizar com $UR > 80\%$ encharca a cama e piora o conforto. |
-| **3** | Trocar `Estação = Inverno Frio / mPa` e selecionar **`Acúmulo de Gases Inverno (+16 ppm NH₃ • +1350 ppm CO₂)`** | Mostrar que, mesmo com temperatura controlada/fria, o controlador sobrepõe a malha térmica e força **ventilação/exaustão por demanda gasosa**. | Conectar diretamente ao problema de Timbola (UTFPR, 2026) no inverno de Cascavel/Céu Azul. |
-| **4** | Selecionar **`Falha Sensor BME280 (3 leituras inválidas → FAIL-SAFE)`** | Mostrar o estado **`FAIL-SAFE`**: Aquecimento `OFF`, Nebulização `OFF`, Ventilação Mínima `ON` + PWM `60%` + payload JSON MQTT com `"fail_safe": true`. | Comprovar a arquitetura *Safety-First* do firmware antes de qualquer dependência de rede ou nuvem. |
-| **5** | Clicar em **`↺ Resetar Normal`** e abrir a aba **`Calibração & Compensação`** | Movimentar os sliders da **Calculadora Interativa `MQ-135`** (`T = 36 °C`, `UR = 85%`, `Rs/R0 = 1,05`) e da **Calculadora `HC-SR04`** (`T_silo = 48 °C`). | Tornar tangível o ganho analítico do Ciclo 05 (redução de ~80% no RMSE) em menos de 30 segundos. |
-| **6** | Passagem rápida (15 s cada) pelas abas **`Circuitos SVG & Pinagem`** (clicar em um SVG para abrir o modal ampliado), **`Custos BOM & Payback`** (alternar `C1` → `C3`) e **`Oeste do Paraná (Cfa)`** (filtrar `Onda 1`). | Evidenciar que engenharia elétrica, economia (Embrapa CIAS) e geografia regional estão integradas em um único artefato aberto. | Fechar a demonstração com credibilidade interdisciplinar (computação + instrumentação + agronegócio). |
-
-### 3.3 Bônus Opcional na Arguição: Demonstração Wokwi (1 minuto)
-Se a banca perguntar pelo código embarcado rodando:
-- Abrir a aba do Wokwi com `avisense_oestepr.ino` + `config_setpoints.h` (`AVISENSE_WOKWI_MODE 1`) + `diagram.json`;
-- Enviar `SEM=1` no Serial Monitor e baixar o `dht_ambiencia` para `28 °C` → `relay_aquec` liga;
-- Subir para `35,5 °C` → `led_pwm_exaustor` acende gradualmente, enquanto `relay_nebuliz` permanece desligado (`nebulizacao_permitida = false`);
-- Enviar `SEM=5` e subir `pot_mq135` acima de `70%` → `ESTADO_EMERGENCIA_GAS` no JSON Serial.
+| **1** | Aba **`Telemetria & Controle 24h`** → `4ª Semana`, `Verão`, `14:00` → selecionar **`Onda de Calor Úmida`** | Badge vermelho, `PWM 100%`, **Nebulização `BLOQUEADA (UR ≥ 80%)`**, card **TinyML Live = `ALERTA CRÍTICO`** e bloco `tinyml` no JSON MQTT. | Integração entre psicrometria real, controle em malha fechada e inferência neural embarcada. |
+| **2** | Ainda na Aba 1 → selecionar **`Falha Sensor BME280 (→ FAIL-SAFE)`** | Mostrar **`ESTADO_FAIL_SAFE`** (60% PWM, aquecimento/nebulização cortados) e card TinyML exibindo **`INFERÊNCIA SUSPENSA (Soberania Fail-Safe)`**. | Prova visual de segurança determinística acima de IA e acima da nuvem. |
+| **3** | Aba **`TinyML 4–8–3 (Tempo Real)`** → clicar em **`Caso 1`** e depois **`Caso 6`** | Mostrar vetor Z-score, ativações dos 8 neurônios ReLU (`H0..H7`), Softmax idêntico ao C++ (`erro ≤ 4,7×10⁻⁷`), matriz de confusão (`0` erros graves) e acurácia por semana. | Demonstrar que IA embarcada cabe em 268 bytes no ESP32 mantendo transparência matemática. |
+| **4** | Aba **`Simulação 42d (AC vs. ANC)`** → alternar **`☀ Verão`** ↔ **`❄ Inverno`** | Mostrar salto de conforto para `97,9%` no inverno, `0 h` vs `175 h` de $\text{NH}_3$ crítico, economia PWM/VFD (−27% a −60%) e tabela de testes $t$ pareados. | Evidenciar o valor físico e econômico dos sensores de gases e do controle PWM/VFD. |
+| **5** | Aba **`Planta 100 m & Circuitos SVG`** → clicar em `NO-01`, `NO-03`, `NO-04` e `Gateway LoRa` + ampliar a planta SVG | Mostrar coordenadas `(x,y,z)`, gradiente longitudinal, margem RF (`+23,3 dB` / `+34,3 dB`) e regras IP65/ePTFE/vazio sanitário. | Mostrar que a instrumentação foi projetada para sobreviver a um galpão comercial real. |
+| **6** | Passagem rápida (30 s): Aba **`Calibração`** (slider `MQ-135` T/UR) e Aba **`Custos`** (`C1 → C3`) | Comprovar o erro de ~36% sem compensação $T$/$UR$ e o *payback* cooperativo de ~1,1 lote. | Fechar a demonstração conectando metrologia, computação e agronegócio. |
 
 ---
 
-## 4. Banco de Respostas a Perguntas Prováveis da Banca / Professores (12 Q&As)
+## 4. Banco de Respostas a Perguntas Prováveis da Banca (14 Q&As)
 
-### Q1. *“Sensores da família MQ (`MQ-135`/`MQ-137`) têm alta deriva e sensibilidade cruzada. Eles são realmente confiáveis para um aviário?”*
-**Resposta objetiva:** Não são confiáveis se usados de forma ingênua (com resistor $R_L = 1\text{ k}\Omega$ de fábrica, sem *burn-in* e sem compensação de $T$/$UR$), onde o erro facilmente passa de 35–100%. No *AviSense-OestePR*, reduzimos esse problema com cinco camadas: (1) troca de $R_L$ para $20\text{–}47\text{ k}\Omega$ e *burn-in* de 48 h; (2) compensação multivariada $k_{T/UR}$ usando o `BME280` local; (3) uso do **`MQ-137`** (mais seletivo a $\text{NH}_3$) no nó central crítico junto a um **`MH-Z19B` NDIR** dedicado para $\text{CO}_2$; (4) recalibração de $R_0$ no vazio sanitário e troca bienal já prevista no OPEX (R$ 93/ano). Mesmo assim, declaramos honestamente no Doc 09 uma incerteza de campo estimada em **$\pm 15\text{–}25\%$**: o sistema é adequado para **tendência operacional e disparo de ventilação mínima**, mas **não substitui** células eletroquímicas calibradas para laudos ambientais/legais.
+### Q1. *“Sensores da família MQ (`MQ-135`/`MQ-137`) têm alta deriva e sensibilidade cruzada. Eles são confiáveis para um aviário?”*
+**Resposta objetiva:** Não sem engenharia instrumental. Reduzimos o erro com cinco barreiras: (1) $R_L = 20\text{–}47\text{ k}\Omega$ + *burn-in* de 48 h; (2) compensação exponencial $k_{T/UR}$ usando o `BME280` local; (3) **`MQ-137`** dedicado a $\text{NH}_3$ no nó crítico + **`MH-Z19B` NDIR** para $\text{CO}_2$; (4) proibição de siloxanos e recalibração de $R_0$ no vazio sanitário; e (5) troca bienal já prevista no OPEX. Ainda assim, declaramos incerteza de campo de **$\pm 15\text{–}25\%$**: adequado para controle operacional de ventilação, não para laudo ambiental legal.
 
-### Q2. *“Os resultados de calibração do Ciclo 05 (redução de 80% no RMSE) são de experimentos reais em laboratório?”*
-**Resposta objetiva:** Não — e fazemos questão de rotular isso explicitamente em todos os arquivos (`dados_bancada_exemplo.csv`, JSON, gráficos SVG e dashboard). O conjunto atual é um **dataset sintético de bancada** construído a partir dos modelos físicos e dos *datasheets* dos sensores para **desenvolver, depurar e validar matematicamente o pipeline Python (`calibracao_sensores.py`)** e a integração dos coeficientes no firmware C++. A coleta experimental real com soluções salinas ASTM E104 e instrumentos de referência rastreáveis RBC/Inmetro está planejada exatamente como primeira atividade da **Onda 1** na UTFPR Medianeira (bancada Nível 1 de R$ 271).
+### Q2. *“Os resultados de calibração (Ciclo 05), TinyML (Ciclo 11) e simulação 42 dias (Ciclo 12) vêm de medições físicas reais?”*
+**Resposta objetiva:** Não — e rotulamos isso explicitamente em todos os CSVs, JSONs, gráficos SVG, no Dashboard v2.0 e no Artigo PPGTCA. Eles são **datasets sintéticos e modelos físico-zootécnicos determinísticos** criados para desenvolver, depurar e validar matematicamente todo o software embarcado, os scripts de calibração e a arquitetura de controle antes de mobilizar uma granja comercial. A coleta física rastreável RBC/ASTM E104 e o ensaio pareado AC vs. ANC em aves vivas constituem a **Onda 1** presencial na UTFPR Medianeira.
 
-### Q3. *“Por que vocês usaram o ITU de Thom (1959) se em galpões túnel a velocidade do ar (*wind-chill*) e a radiação do telhado alteram muito a sensação térmica?”*
-**Resposta objetiva:** Excelente observação — essa é uma das limitações que registramos explicitamente na Seção 2.2 do Doc 09. Adotamos o ITU de Thom nesta primeira arquitetura por ser amplamente padronizado na literatura avícola (incluindo nossa referência âncora USP/2024) e calculável diretamente a partir de $T$ e $UR$ do `BME280` sem encarecer o nó básico. Reconhecemos que a $2{,}5\text{ m/s}$ de vento a sensação térmica pode ser $4\text{–}6\,^\circ\text{C}$ menor. Como evolução natural sem alterar a arquitetura, o `DS18B20` já cabeado no projeto pode operar dentro de um globo negro de $15\text{ cm}$ para computar o **ITGU**, somado a um sensor diferencial de pressão estática (`SDP810` / `MPXV7002DP`) para estimar a velocidade do ar.
+### Q3. *“Por que usar o ITU de Thom (1959) se em galpões túnel a velocidade do ar (*wind-chill*) altera a sensação térmica?”*
+**Resposta objetiva:** Adotamos o ITU nesta versão base por ser o padrão direto com `BME280` ($T$ e $UR$) e comparável ao *Avi-Sense ViewFarm* (USP, 2024). Reconhecemos na Seção 5 do Artigo e na simulação de verão (semanas 5–6) que o ITU não captura o resfriamento convectivo de $4\text{–}6\,^\circ\text{C}$ a $2{,}5\text{ m/s}$. Como evolução sem alterar a placa, o `DS18B20` já cabeado pode operar em globo negro (**ITGU**) somado a um sensor diferencial de pressão estática (`SDP810`/`MPXV7002DP`).
 
-### Q4. *“O projeto se diz de baixo custo, mas o Nível 3 custa R$ 3.198. Por que não ficou em R$ 300?”*
-**Resposta objetiva:** Porque R$ 271 é o custo da **bancada didática (Nível 1)** para laboratório, onde não há poeira de cama, amônia corrosiva, lavagem com jato de alta pressão, ruído eletromagnético de motores trifásicos nem distância de 100 metros + 1 km até a sede. No **Nível 3** (galpão comercial completo com 4 nós distribuídos), **63% do CAPEX (R$ 2.014)** vai para confiabilidade de campo — nobreak 600 VA, 2× DPS Classe II, caixas IP65 + membrana ePTFE, fontes isoladas, proteções EMI e rádio LoRa 915 MHz. Ainda assim, R$ 3.198 é **51% mais barato** que um controlador nacional intermediário e **87% mais barato** que um *Dark House* top-tier, resultando em um TCO de apenas **1,23 centavo por ave**.
+### Q4. *“Por que o sistema de baixo custo Nível 3 chegou a R$ 3.198 e não R$ 300?”*
+**Resposta objetiva:** Porque R$ 271 é o kit didático de bancada (Nível 1). Para sobreviver em um galpão comercial de 100 m, **63% do CAPEX (`R$ 2.014`)** correspondem a confiabilidade rural (Nobreak 600 VA, 2× DPS Classe II, 4× IP65 + ePTFE, fontes isoladas, EMI e ponte LoRa 915 MHz). Ainda assim, é **51% a 87% mais barato** que equivalentes comerciais, resultando em TCO de **1,23 centavo por ave**.
 
-### Q5. *“Qual é o risco específico do sensor NDIR `MH-Z19B` no inverno do Oeste do Paraná?”*
-**Resposta objetiva:** O `MH-Z19B` sai de fábrica com o algoritmo **`ABC` (*Automatic Baseline Correction*)** ativado, que assume que o menor valor lido em 24 horas equivale a `400 ppm` (ar externo). Em um galpão fechado durante uma frente fria em Cascavel ou Céu Azul, o $\text{CO}_2$ pode ficar continuamente acima de `1.200 ppm` por dias; com o `ABC` ligado, o sensor desloca o zero interno e passa a subestimar o gás em até **`−800 ppm`** de forma silenciosa (`F07` na nossa FMEA, RPN inicial `343`). Nossa mitigação é obrigatória no firmware: enviar o comando UART `0x79 0x00` (`ABC OFF`) em todo boot e fazer calibração manual de zero (`400 ppm`) no vazio sanitário com o galpão aberto.
+### Q5. *“Qual o risco específico do sensor `MH-Z19B` no inverno do Oeste do Paraná?”*
+**Resposta objetiva:** O algoritmo de fábrica **`ABC`** (*Automatic Baseline Correction*) assume que a mínima diária equivale a `400 ppm`. Em galpões fechados sob massa polar no Oeste PR, o $\text{CO}_2$ permanece alto por dias e o `ABC` introduz subestimação silenciosa de até `−800 ppm` (FMEA `F07`, RPN inicial `343`). Nossa mitigação obrigatória envia `0x79 0x00` (`ABC OFF`) em todo boot e faz calibração manual de zero no vazio sanitário.
 
-### Q6. *“O que acontece se o ESP32 travar, o sensor `BME280` falhar ou a internet cair durante uma onda de calor de 38 °C em Santa Helena?”*
-**Resposta objetiva:** O projeto segue o princípio *Safety-First* em camadas: (1) o controle local no Nó 3 **nunca depende de Wi-Fi, MQTT ou nuvem**; (2) se o `BME280` retornar 3 leituras inválidas ou fora de faixa (`-5..60 °C`, `5..100% UR`), o firmware entra em **`ESTADO_FAIL_SAFE`**, cortando aquecimento/nebulização e fixando ventilação segura (`60% PWM`); (3) se o ESP32 travar, o **Watchdog de hardware (15 s)** reinicia a placa com relés em estado seguro; (4) no pior cenário físico, o aquecimento tem um **termostato bimetálico mecânico de 38 °C em série**, o painel tem chave física **`Manual / 0 / Automático`** e o Gateway alimentado por **Nobreak 600 VA** dispara **sirene local de 120 dB** e alerta via **`LoRa 915 MHz`** até a sede.
+### Q6. *“O que acontece se o ESP32 travar, o `BME280` falhar ou a energia/internet cair numa onda de calor?”*
+**Resposta objetiva:** Operação *Safety-First* em 5 camadas: (1) controle local 100% independente de internet/nuvem; (2) 3 leituras inválidas do `BME280` disparam **`ESTADO_FAIL_SAFE`** (60% PWM, aquecimento/nebulização desligados, TinyML suspenso); (3) *Watchdog* de hardware de `15 s`; (4) **termostato bimetálico de $38\,^\circ\text{C}$ em série** e chaves manuais **`M/0/A`**; e (5) **Nobreak 600 VA + Sirene 120 dB + alerta LoRa 915 MHz** para a sede.
 
-### Q7. *“Como os sensores eletrônicos sobrevivem à lavagem com alta pressão e aos desinfetantes do vazio sanitário?”*
-**Resposta objetiva:** Sensores abertos não sobrevivem — esse é o modo de falha `F05` da nossa FMEA (`RPN 240`). Por isso combinamos projeto mecânico (caixa **IP65**, prensa-cabos `PG9` na face inferior com *drip loop*, verniz *conformal coating* na PCB e **membrana hidrofóbica ePTFE** sobre o `BME280`) com um procedimento operacional obrigatório no vazio sanitário: antes da retirada da cama e lavagem, o produtor **iça os nós ao forro** pelo cabo de aço e encaixa **tampas estanques** sobre as câmaras de sensores, removendo-as somente após a secagem e ventilação total do galpão (48 h antes do próximo alojamento).
+### Q7. *“Como os sensores sobrevivem à lavagem com lavadora de alta pressão e desinfetantes no vazio sanitário?”*
+**Resposta objetiva:** Explicitamos no Ciclo 14 (IEC 60529) que **IP65 não suporta jato de 80–150 bar**. Por isso adotamos solução mecânica + operacional de baixo custo: caixa IP65 + O-ring EPDM + membrana **ePTFE** + *conformal coating* durante o lote, combinada ao **içamento rápido dos nós ao forro ($z \ge 2{,}6\text{ m}$)** com encaixe de **tampas estanques** antes da lavagem e desinfecção, retornando após secagem e ventilação total.
 
-### Q8. *“Por que o `BME280` precisa de `Forced Mode` e de verificação do `chip_id`?”*
-**Resposta objetiva:** Dois motivos práticos de instrumentação: primeiro, em *Normal Mode* contínuo de alta taxa, o próprio circuito interno do `BME280` sofre **autoaquecimento**, introduzindo viés positivo de $+0{,}5\text{ a }+1{,}5\,^\circ\text{C}$ (e reduzindo artificialmente a UR medida); o *Forced Mode* desperta o sensor apenas na janela de amostragem de 5 s e o coloca em *sleep* no restante do tempo. Segundo, há forte incidência no mercado brasileiro de módulos vendidos como `BME280` que na verdade trazem o **`BMP280`** (sem umidade); verificar `chip_id == 0x60` (`BMP280` retorna `0x58`) impede erro silencioso na montagem.
+### Q8. *“Por que o `BME280` precisa de `Forced Mode`, membrana ePTFE e barreira térmica de 5 cm?”*
+**Resposta objetiva:** Em *Normal Mode* contínuo o próprio chip se autoaquece; além disso, o aquecedor do `MQ-135`/`137` dissipa ~`800 mW`, podendo elevar o `BME280` em $+1{,}5\text{ a }+3{,}5\,^\circ\text{C}$ na mesma cavidade. *Forced Mode* + divisória térmica $\ge 5\text{ cm}$ eliminam esse viés, enquanto a membrana hidrofóbica **ePTFE** ($0{,}2\text{–}0{,}45\,\mu\text{m}$) bloqueia poeira e gotículas aumentando $\tau_{63}$ para apenas `15–45 s` (desprezível frente à inércia de 5–15 min do galpão).
 
-### Q9. *“O sensor `BH1750` mede adequadamente a iluminação percebida por frangos de corte?”*
-**Resposta objetiva:** Parcialmente — e isso também está documentado no Doc 09. O `BH1750` é calibrado para a curva fotópica do olho humano $V(\lambda)$ (pico em $555\text{ nm}$), enquanto as aves possuem visão tetracromática com maior sensibilidade no azul/UV próximo e no vermelho (*gallilux* / *clux*). Portanto, o `BH1750` não serve para comparar espectros de lâmpadas diferentes como se fosse um espectrorradiômetro, mas é plenamente válido e muito superior ao `LDR` para **garantir repetibilidade de fotoperíodo e intensidade operacional** mantendo-se o mesmo modelo de luminária LED no galpão.
+### Q9. *“O `BH1750` mede a iluminação como as aves enxergam?”*
+**Resposta objetiva:** Não integralmente: o `BH1750` segue a curva fotópica humana ($555\text{ nm}$), enquanto aves têm visão tetracromática (*gallilux*). Por isso o utilizamos para garantir repetibilidade do fotoperíodo e intensidade operacional mantendo o mesmo modelo de luminária LED.
 
-### Q10. *“Por que uma cooperativa como Lar, C.Vale ou Copacol aceitaria testar um sistema acadêmico sem homologação industrial?”*
-**Resposta objetiva:** Porque não propomos substituir o controlador comercial de um *Dark House* recém-financiado (o que violaria garantias e assistência 24 h). Propomos dois nichos de entrada sem atrito: (1) ***retrofit* de baixo custo em galpões convencionais e túneis mais antigos** de pequenos/médios integrados que hoje têm apenas termostato simples; e (2) **camada paralela e não invasiva de auditoria multiponto** (gases $\text{NH}_3$/$\text{CO}_2$, gradiente longitudinal, silo e água) em *Dark Houses* para pesquisa PPGTCA/extensão. Além disso, sob a ótica da cooperativa (que financia ração e pintainhos), o *payback* simulado de ~1,1 lote viabiliza projetos-piloto assistidos junto à UTFPR Medianeira.
+### Q10. *“Por que uma cooperativa aceitaria testar uma arquitetura aberta sem homologação industrial?”*
+**Resposta objetiva:** Não propomos substituir o controlador de garantia de um *Dark House* novo, mas atuar em dois nichos sem atrito: (1) ***retrofit* de galpões convencionais/túneis antigos**; e (2) **camada paralela não invasiva de auditoria multiponto** (gases, gradiente longitudinal, silo e água) em pesquisa PPGTCA/extensão.
 
-### Q11. *“Por que usar `ESP-NOW` dentro do galpão e `LoRa 915 MHz` para fora, em vez de usar apenas Wi-Fi ou apenas LoRa em tudo?”*
-**Resposta objetiva:** Por otimização de custo e física de propagação RF. Usar `LoRa` em todos os 4 nós internos encareceria a BOM em ~R$ 400–500 sem necessidade, já que o `ESP-NOW` vem embutido no próprio `ESP32` a custo zero, com baixa latência e sem precisar de roteador Wi-Fi no galpão. Por outro lado, o artigo clássico de Nunes et al. (SciELO, 2011) mostrou forte atenuação de $2{,}4\text{ GHz}$ em galpões avícolas; por isso limitamos o `ESP-NOW` ao corredor interno (máx. 50 m até o Gateway central) e usamos um único par **`LoRa 915 MHz (AU915)`** para o salto externo de 300 m a 2,5 km até a sede da fazenda.
+### Q11. *“Por que combinar `ESP-NOW 2,4 GHz` e `LoRa 915 MHz` em vez de usar uma só tecnologia?”*
+**Resposta objetiva:** Otimização de custo e física RF (Nunes et al., SciELO 2011): `ESP-NOW` já está embutido no ESP32 a custo zero e opera com margem `+23,3 dB` até `42 m` graças ao Gateway no centro ($x = 50\text{ m}$); já o salto externo até a sede (`0,5–3 km` sobre telhados e relevo do Oeste PR) usa um único par **`LoRa 915 MHz AU915`** (margem `+34,3 dB`), evitando encarecer os 4 nós internos.
 
-### Q12. *“O que falta para este projeto evoluir de trabalho de disciplina para uma dissertação ou artigo científico do PPGTCA?”*
-**Resposta objetiva:** Dividimos a evolução em duas etapas claras. No curto prazo (já em andamento na **Fase 2 — Ciclos 11 a 15**), estamos adicionando o **TinyML embarcado (MLP 4–8–3)** em C++, a **simulação dinâmica de 42 dias (AC vs. ANC)** no clima *Cfa*, a **infraestrutura Docker MQTT/Node-RED**, a **planta baixa de engenharia de campo (100 m × 12 m)** e o **manuscrito técnico-científico em padrão ABNT/PPGTCA**. No passo experimental presencial para dissertação, entra a **Onda 1**: calibração física dos sensores na UTFPR Medianeira contra padrões rastreáveis e ensaio pareado **AC vs. ANC** ao longo de pelo menos 2 ciclos completos (verão e inverno) em aviários integrados de Medianeira/Matelândia, permitindo validar estatisticamente mortalidade, CA, IEP e deriva real de campo.
+### Q12. *“Por que uma rede neural TinyML `MLP 4–8–3` em vez de apenas regras `if/else`, e não há risco de caixa-preta?”*
+**Resposta objetiva:** Regras `if/else` univariadas avaliam limiares isolados e não capturam bem zonas de transição multivariadas (por exemplo, temperatura levemente elevada somada a umidade e amônia simultaneamente perto do limite). Nossa MLP 4–8–3 captura fronteiras não lineares combinadas em apenas `268 bytes` (`< 25 µs`), sem risco de caixa-preta porque: (1) todos os 67 pesos são abertos e auditáveis; (2) o erro grave `0↔2` foi zero; e (3) as travas determinísticas e o `ESTADO_FAIL_SAFE` sempre têm precedência absoluta no firmware.
+
+### Q13. *“Por que na simulação de 42 dias o Ambiente Controlado consumiu mais energia térmica (biomassa/lenha) no inverno do que o ANC?”*
+**Resposta objetiva:** Esse é um *trade-off* físico real e propositalmente exposto no Ciclo 12: o ANC consome menos lenha porque fecha o galpão e deixa os pintinhos passarem frio noturno (`24,99 °C` na 2ª semana) enquanto acumula `175 h` de amônia tóxica (pico `59,2 ppm`) e `154 h` de $\text{CO}_2$ crítico (`5.334 ppm`). Para renovar esse ar frio e manter `97,9%` de conforto térmico com `0 h` de gases críticos, o AC precisa aquecer o ar admitido — custo de biomassa amplamente superado em campo pela menor mortalidade, melhor conversão alimentar e redução de condenações respiratórias no abatedouro.
+
+### Q14. *“O que falta agora, após concluir os 15 ciclos, para transformar o projeto em dissertação ou artigo publicado do PPGTCA?”*
+**Resposta objetiva:** A engenharia completa, o software embarcado, a infraestrutura Docker, o Dashboard v2.0 e o manuscrito ABNT já estão prontos. O próximo marco é puramente experimental (**Onda 1**): montar a bancada física Nível 1 (`R$ 271`) na UTFPR Medianeira para calibração real (ASTM E104 + gás padrão $\text{NH}_3$ + RBC/Inmetro), seguido do ensaio pareado **AC vs. ANC** durante 2 lotes reais (verão e inverno) em aviários integrados de Medianeira/Matelândia, permitindo retreinar o TinyML com dados de campo e publicar resultados experimentais com significância zootécnica real.
 
 ---
 
-## 5. Guia Rápido de Adaptação de Tempo e Checklist Final
+## 5. Guia Rápido de Adaptação de Tempo (Slot de 15 Minutos) e Checklist Final
 
-### Adaptação para Tempo Reduzido (Slot de 15 Minutos)
-Se a aula disponibilizar apenas **15 minutos** de apresentação:
-- **Fundir Slides 02 + 03** (2 min: peso do Oeste PR + lacuna das 11 obras);
-- **Fundir Slides 06 + 07** (2 min: mostrar o SVG 01 + SVG 04 destacando `ADC1`, `JD-VCC` e `LoRa 915 MHz`);
-- **Condensar Demo ao Vivo (Slide 12)** para **2 minutos** (apenas *Onda de Calor Úmida* + *Falha BME280 → FAIL-SAFE* + slider do `MQ-135`);
-- **Fundir Slides 15 + 16 + 17** (2,5 min: top limitações + gráfico FMEA `227,1 → 32,2` + regra nuvem somente leitura);
-- Manter integralmente os **Slides 05, 08, 09, 10 e 13** (núcleo avaliativo de sensores, calibração, firmware e viabilidade).
+### Adaptação para 15 Minutos
+- **Fundir Slides 02 + 03** (1,5 min) e **Slides 06 + 07** (2,0 min: mostrar Planta 100 m + `JD-VCC`/DPS);
+- **Compactar Slides 11 + 12 + 13** (3,0 min: destaques TinyML `94,86% / 268 B`, Simulação 42d `97,9% / 0 h gases / −60% PWM` e stack Docker);
+- **Condensar Demo ao Vivo (Slide 15)** para **2,5 min** (*Onda de Calor* + *FAIL-SAFE* + toggle *Verão/Inverno 42d* + slider `MQ-135`);
+- **Fundir Slides 18 + 19 + 20** (2,0 min: limitações + FMEA `−85,8%` + Onda 1);
+- Preservar integralmente os **Slides 05, 08, 09, 10 e 16**.
 
 ### Checklist Pré-Apresentação
-- [ ] Repositório clonado localmente e [`docs/index.html`](index.html) testado offline no navegador da sala;
-- [ ] Todos os 9 SVGs renderizando nítidos (4 circuitos em `circuitos/`, 4 gráficos em `calibracao/graficos/` e 1 mapa em `docs/img/`);
-- [ ] Aviso verbal ensaiado de que o dataset de bancada do Ciclo 05 e os cenários de sensibilidade do Ciclo 04 são **exemplos sintéticos/simulados** (rigor científico PPGTCA);
-- [ ] Valores-chave decorados para arguição rápida: **R$ 271 / R$ 575 / R$ 3.198**, **63% confiabilidade**, **1,23 centavo/ave**, **RMSE `MQ-135` −80,5%**, **FMEA `227,1 → 32,2` (−85,8%)**, **523 m de desnível Oeste PR** (`258–781 m`).
+- [ ] Repositório clonado localmente e [`docs/index.html`](index.html) v2.0 testado offline (todas as 8 abas);
+- [ ] Todos os **12 SVGs** renderizando nítidos (4 circuitos, 1 planta baixa `100 m × 12 m`, 4 calibração, 1 mapa Oeste PR, 1 matriz TinyML e 1 painel 42d);
+- [ ] Aviso metodológico claro de que calibração, TinyML, simulação 42d, MQTT e sensibilidade financeira são **dados sintéticos/simulados**;
+- [ ] Números-chave na ponta da língua: **R$ 271 / R$ 575 / R$ 3.198**, **63% confiabilidade**, **1,23 ¢/ave**, **RMSE `MQ-135` −80,5%**, **TinyML `94,86%` / 268 B / 0 erros graves**, **42d `97,9%` inverno / `0 h` gases / `−60%` PWM**, **FMEA `227,1 → 32,2` (−85,8%)**.
 
 ---
 
-## 6. Índice de Artefatos da Fase 1 Referenciados nesta Apresentação
+## 6. Índice Completo dos Artefatos Consolidados (Ciclos 01 a 15)
 
-- **Arquitetura e 11 Referências:** [`docs/01-arquitetura-e-escopo.md`](01-arquitetura-e-escopo.md)
-- **Catálogo de 10 Famílias de Sensores:** [`docs/02-catalogo-sensores.md`](02-catalogo-sensores.md)
-- **Circuitos Elétricos e 4 SVGs Pino a Pino:** [`docs/03-circuitos-e-implementacao.md`](03-circuitos-e-implementacao.md) | [`circuitos/`](../circuitos/)
-- **Custos BOM (51 Itens) e Payback Embrapa CIAS:** [`docs/04-custos-bom-viabilidade.md`](04-custos-bom-viabilidade.md) | [`dados/bom_custos.csv`](../dados/bom_custos.csv)
-- **Calibração, Compensação e Pipeline Python:** [`docs/05-metodologia-calibracao-validacao.md`](05-metodologia-calibracao-validacao.md) | [`calibracao/calibracao_sensores.py`](../calibracao/calibracao_sensores.py) | [`calibracao/relatorio_calibracao_exemplo.json`](../calibracao/relatorio_calibracao_exemplo.json)
-- **Estudo Regional Oeste do Paraná e Mapa SVG:** [`docs/06-regioes-oeste-parana.md`](06-regioes-oeste-parana.md) | [`docs/img/mapa-oeste-parana-avicultura.svg`](img/mapa-oeste-parana-avicultura.svg)
-- **Firmware ESP32 e Simulação Wokwi:** [`firmware/avisense_oestepr/avisense_oestepr.ino`](../firmware/avisense_oestepr/avisense_oestepr.ino) | [`firmware/avisense_oestepr/config_setpoints.h`](../firmware/avisense_oestepr/config_setpoints.h) | [`firmware/wokwi/README.md`](../firmware/wokwi/README.md)
-- **Dashboard IoT Interativo (v1.0):** [`docs/index.html`](index.html) | [`docs/styles.css`](styles.css) | [`docs/app.js`](app.js)
-- **Análise Crítica, FMEA, Manutenção e Segurança IoT:** [`docs/09-analise-critica-limitacoes.md`](09-analise-critica-limitacoes.md)
+- **Artigo Técnico-Científico PPGTCA (ABNT):** [`docs/15-artigo-tecnico-ppgtca.md`](15-artigo-tecnico-ppgtca.md)
+- **Dashboard IoT Interativo v2.0 (8 Abas, Zero CDN):** [`docs/index.html`](index.html) | [`docs/styles.css`](styles.css) | [`docs/app.js`](app.js)
+- **Arquitetura, Sensores e Circuitos:** [`docs/01-arquitetura-e-escopo.md`](01-arquitetura-e-escopo.md) | [`docs/02-catalogo-sensores.md`](02-catalogo-sensores.md) | [`docs/03-circuitos-e-implementacao.md`](03-circuitos-e-implementacao.md) | [`circuitos/`](../circuitos/)
+- **Custos BOM (51 Itens) e Oeste PR:** [`docs/04-custos-bom-viabilidade.md`](04-custos-bom-viabilidade.md) | [`dados/bom_custos.csv`](../dados/bom_custos.csv) | [`docs/06-regioes-oeste-parana.md`](06-regioes-oeste-parana.md) | [`mapa SVG`](img/mapa-oeste-parana-avicultura.svg)
+- **Calibração e Compensação Metrológica:** [`docs/05-metodologia-calibracao-validacao.md`](05-metodologia-calibracao-validacao.md) | [`calibracao/`](../calibracao/)
+- **Firmware ESP32, Wokwi e TinyML C++:** [`firmware/avisense_oestepr/`](../firmware/avisense_oestepr/) | [`firmware/wokwi/`](../firmware/wokwi/) | [`tinyml/`](../tinyml/) | [`docs/11-tinyml-classificacao-embarcada.md`](11-tinyml-classificacao-embarcada.md)
+- **Simulação Dinâmica 42 Dias (AC vs. ANC):** [`simulacao/`](../simulacao/) | [`docs/12-simulacao-lote-42-dias.md`](12-simulacao-lote-42-dias.md)
+- **Infraestrutura *Edge IoT* (Docker MQTT + Node-RED):** [`iot/`](../iot/) | [`docs/13-infraestrutura-iot-mqtt-nodered.md`](13-infraestrutura-iot-mqtt-nodered.md)
+- **Engenharia de Campo, IP65/ePTFE e Planta `100 m × 12 m`:** [`docs/14-instalacao-campo-enclosure-posicionamento.md`](14-instalacao-campo-enclosure-posicionamento.md) | [`circuitos/05-planta-baixa-posicionamento-galpao.svg`](../circuitos/05-planta-baixa-posicionamento-galpao.svg)
+- **Análise Crítica, FMEA e Manutenção:** [`docs/09-analise-critica-limitacoes.md`](09-analise-critica-limitacoes.md)
