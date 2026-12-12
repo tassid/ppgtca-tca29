@@ -1,0 +1,151 @@
+{
+  "version": 1,
+  "author": "AviSense-OestePR (PPGTCA / TCA29 - UTFPR Medianeira)",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "board-esp32-devkit-c-v4",
+      "id": "esp",
+      "top": 0,
+      "left": 0,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-dht22",
+      "id": "dht_ambiencia",
+      "top": -150,
+      "left": -180,
+      "attrs": {
+        "temperature": "25.5",
+        "humidity": "62.0"
+      }
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "pot_mq135",
+      "top": -10,
+      "left": -210,
+      "attrs": {
+        "label": "MQ-135 (NH3)"
+      }
+    },
+    {
+      "type": "wokwi-photoresistor-sensor",
+      "id": "ldr_lux",
+      "top": 120,
+      "left": -240,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-hc-sr04",
+      "id": "silo_ultrassom",
+      "top": -160,
+      "left": 180,
+      "attrs": {
+        "distance": "110"
+      }
+    },
+    {
+      "type": "wokwi-relay-module",
+      "id": "relay_vent_min",
+      "top": -40,
+      "left": 240,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-relay-module",
+      "id": "relay_nebuliz",
+      "top": 40,
+      "left": 240,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-relay-module",
+      "id": "relay_luz",
+      "top": 120,
+      "left": 240,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-relay-module",
+      "id": "relay_aquec",
+      "top": 200,
+      "left": 240,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_pwm",
+      "top": 235,
+      "left": -115,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_pwm_exaustor",
+      "top": 210,
+      "left": -200,
+      "attrs": {
+        "color": "cyan",
+        "label": "PWM Exaustor"
+      }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn_semana",
+      "top": 260,
+      "left": 20,
+      "attrs": {
+        "color": "green",
+        "label": "Semana 1-6"
+      }
+    }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+
+    [ "dht_ambiencia:VCC", "esp:3V3", "red", [ "v0" ] ],
+    [ "dht_ambiencia:GND", "esp:GND.1", "black", [ "v0" ] ],
+    [ "dht_ambiencia:SDA", "esp:4", "blue", [ "v0" ] ],
+
+    [ "pot_mq135:VCC", "esp:3V3", "red", [ "v0" ] ],
+    [ "pot_mq135:GND", "esp:GND.1", "black", [ "v0" ] ],
+    [ "pot_mq135:SIG", "esp:34", "orange", [ "v0" ] ],
+
+    [ "ldr_lux:VCC", "esp:3V3", "red", [ "v0" ] ],
+    [ "ldr_lux:GND", "esp:GND.1", "black", [ "v0" ] ],
+    [ "ldr_lux:AO", "esp:35", "yellow", [ "v0" ] ],
+
+    [ "silo_ultrassom:VCC", "esp:5V", "red", [ "v0" ] ],
+    [ "silo_ultrassom:GND", "esp:GND.2", "black", [ "v0" ] ],
+    [ "silo_ultrassom:TRIG", "esp:5", "green", [ "v0" ] ],
+    [ "silo_ultrassom:ECHO", "esp:32", "cyan", [ "v0" ] ],
+
+    [ "relay_vent_min:VCC", "esp:5V", "red", [ "v0" ] ],
+    [ "relay_vent_min:GND", "esp:GND.2", "black", [ "v0" ] ],
+    [ "relay_vent_min:IN", "esp:26", "purple", [ "v0" ] ],
+
+    [ "relay_nebuliz:VCC", "esp:5V", "red", [ "v0" ] ],
+    [ "relay_nebuliz:GND", "esp:GND.2", "black", [ "v0" ] ],
+    [ "relay_nebuliz:IN", "esp:27", "violet", [ "v0" ] ],
+
+    [ "relay_luz:VCC", "esp:5V", "red", [ "v0" ] ],
+    [ "relay_luz:GND", "esp:GND.2", "black", [ "v0" ] ],
+    [ "relay_luz:IN", "esp:14", "gold", [ "v0" ] ],
+
+    [ "relay_aquec:VCC", "esp:5V", "red", [ "v0" ] ],
+    [ "relay_aquec:GND", "esp:GND.2", "black", [ "v0" ] ],
+    [ "relay_aquec:IN", "esp:33", "magenta", [ "v0" ] ],
+
+    [ "esp:25", "r_pwm:1", "cyan", [ "v0" ] ],
+    [ "r_pwm:2", "led_pwm_exaustor:A", "cyan", [ "v0" ] ],
+    [ "led_pwm_exaustor:C", "esp:GND.1", "black", [ "v0" ] ],
+
+    [ "btn_semana:1.l", "esp:13", "green", [ "v0" ] ],
+    [ "btn_semana:2.r", "esp:GND.3", "black", [ "v0" ] ]
+  ],
+  "dependencies": {}
+}
