@@ -6,8 +6,8 @@
   "duracao_total_horas": 7.5,
   "intervalo_minutos": 30,
   "total_ciclos": 15,
-  "ciclo_atual": 9,
-  "proximo_ciclo": 10,
+  "ciclo_atual": 10,
+  "proximo_ciclo": 11,
   "concluido": false,
   "ciclos": [
     {
@@ -142,8 +142,8 @@
       "numero": 10,
       "titulo": "Consolidação Fase 1 e Roteiro da Apresentação TCA29",
       "branch": "ciclo-10-consolidacao-apresentacao",
-      "status": "pendente",
-      "pr": null,
+      "status": "concluido",
+      "pr": 11,
       "entregas": [
         "docs/apresentacao-tca29.md",
         "README.md",

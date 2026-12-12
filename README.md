@@ -3,7 +3,8 @@
 > **Projeto de Pesquisa Aplicada e Engenharia Instrumental**  
 > **Disciplina:** TCA29 – Métodos Analíticos Instrumentais e Sensores Aplicados ao Monitoramento Agroambiental  
 > **Programa:** PPGTCA – Programa de Pós-Graduação em Tecnologias Computacionais para o Agronegócio (UTFPR – Câmpus Medianeira)  
-> **Aplicação:** Monitoramento IoT, Calibração Instrumental e Controle Automático de Baixo Custo para Aviários no Oeste do Paraná
+> **Aplicação:** Monitoramento IoT, Calibração Instrumental e Controle Automático de Baixo Custo para Aviários no Oeste do Paraná  
+> **Marco Atual:** **Fase 1 concluída (10/10 ciclos — 66,7% do plano total de 15 ciclos / 7h30)** • Avançando para a Fase 2 (Ciclos 11–15)
 
 ---
 
@@ -13,11 +14,11 @@ O **AviSense-OestePR** é um estudo técnico-científico completo e um protótip
 
 O diferencial deste projeto frente a protótipos genéricos é unir, de forma documentada e replicável:
 1. **Sensores de baixo custo** devidamente catalogados (princípio físico, faixa, precisão, resolução ADC, custo e limitações);
-2. **Circuitos elétricos desenhados** (diagramas vetoriais SVG pino a pino, condicionamento de sinal, proteção e acionamento de atuadores);
-3. **Metodologia de calibração e compensação instrumental** (curvas de calibração, regressão linear, $R^2$, compensação de temperatura/umidade e validação em campo);
-4. **Controle automático em malha fechada + TinyML** (ventilação mínima, exaustão gradual PWM, nebulização, fotoperíodo por semana de vida e classificador neural 4–8–3 embarcado);
-5. **Monitoramento IoT, infraestrutura MQTT/Node-RED e Dashboard Web interativo** (`docs/index.html`) com telemetria em tempo real, cálculo do ITU, simulação de 42 dias e alertas;
-6. **Estudo de implantação no Oeste do Paraná e engenharia de campo** (municípios prioritários, clima Cfa, cooperativas, planta baixa de galpão 100 m × 12 m, enclosure IP65 e viabilidade financeira).
+2. **Circuitos elétricos desenhados** (diagramas vetoriais SVG pino a pino, condicionamento de sinal, proteção EMI/surtos e acionamento isolado de atuadores);
+3. **Metodologia de calibração e compensação instrumental** (ASTM E104, curvas de regressão linear e multivariada, $R^2$/RMSE, compensação de temperatura/umidade e validação reproduzível em Python);
+4. **Controle automático em malha fechada + TinyML** (ventilação mínima, exaustão gradual PWM 25 kHz, nebulização pulsada, fotoperíodo por semana de vida, *fail-safe* em camadas e classificador neural 4–8–3 embarcado na Fase 2);
+5. **Monitoramento IoT, infraestrutura MQTT/Node-RED e Dashboard Web interativo** ([`docs/index.html`](docs/index.html)) 100% nativo (zero CDN externa) com telemetria simulada, cálculo do ITU, calculadoras de calibração/payback e alertas;
+6. **Estudo de implantação no Oeste do Paraná, FMEA de campo e roteiro de apresentação TCA29** (11 municípios prioritários, clima Köppen *Cfa*, cooperativas, análise crítica das 11 obras e plano de manutenção sincronizado ao vazio sanitário).
 
 ---
 
@@ -25,15 +26,33 @@ O diferencial deste projeto frente a protótipos genéricos é unir, de forma do
 
 ```mermaid
 flowchart LR
-    S["1. Sensoriamento (BME280, MQ-135/137, MH-Z19B, BH1750, HX711, HC-SR04, YF-S201)"] --> C["2. Processamento e Controle (ESP32: ADC/I2C, Filtro, Compensação T/UR, TinyML, Histerese/PWM)"]
-    C --> A["3. Atuadores de Galpão (Relés, Ventilação Mínima, Exaustores PWM, Nebulização, Luz)"]
-    C --> N["4. Comunicação Rural (ESP-NOW / Wi-Fi / LoRa / MQTT)"]
-    N --> D["5. Nuvem, Análise e Dashboard IoT (ThingSpeak / Node-RED / Dashboard Web + Calibração Python)"]
+    S["1. Sensoriamento (BME280, MQ-135/137, MH-Z19B, BH1750, HX711, HC-SR04/JSN-SR04T, YF-S201)"] --> C["2. Processamento e Controle (ESP32: ADC1/I2C, Filtro, Compensação T/UR, TinyML, Histerese/PWM)"]
+    C --> A["3. Atuadores e Fail-Safe (Relés JD-VCC, Vent. Mínima, Exaustores PWM/VFD, Nebulização, Termostato 38 °C)"]
+    C --> N["4. Comunicação Rural (ESP-NOW intra-galpão + LoRa 915 MHz AU915 + MQTT/Wi-Fi + MicroSD)"]
+    N --> D["5. Nuvem, Análise e Dashboard IoT (Node-RED / ThingSpeak / Dashboard Web Zero-CDN + Calibração Python)"]
 ```
 
 ---
 
-## 3. Estrutura do Repositório
+## 3. Resumo Executivo da Fase 1 (Principais Indicadores Consolidados)
+
+| Dimensão Técnica | Resultado Consolidado na Fase 1 (Ciclos 01–10) | Referência no Repositório |
+| :--- | :--- | :--- |
+| **Base Científica** | **11 obras brasileiras verificadas** (USP, UNESP, 3× UTFPR, UFSC, IFMG, UFMT, SciELO) e **10 famílias de sensores** catalogadas | [`docs/01`](docs/01-arquitetura-e-escopo.md) • [`docs/02`](docs/02-catalogo-sensores.md) |
+| **Engenharia Elétrica** | **4 circuitos vetoriais SVG** pino a pino (`ADC1`, divisor $5\text{ V}\to 3{,}3\text{ V}$, isolação `JD-VCC`, Snubber RC/MOV, TVS, `LoRa 915 MHz`) | [`docs/03`](docs/03-circuitos-e-implementacao.md) • [`circuitos/`](circuitos/) |
+| **Custos (BOM 51 Itens)** | **R$ 271** (Nível 1 Didático) • **R$ 575** (Nível 2 Piloto IP65) • **R$ 3.198** (Nível 3 Galpão 100 m — **63% em confiabilidade rural**) | [`docs/04`](docs/04-custos-bom-viabilidade.md) • [`dados/bom_custos.csv`](dados/bom_custos.csv) |
+| **Viabilidade (Embrapa CIAS PR)** | OPEX **R$ 439,15/ano** • TCO **1,23 centavo/ave** (3 anos) • Economia **−51% a −87%** vs. comerciais • *Payback* simulado: **14,3 meses** (C1 produtor) a **2,0 meses / 1,1 lote** (C3 cooperativa) | [`docs/04`](docs/04-custos-bom-viabilidade.md) |
+| **Calibração Python *(bancada sintética)*** | Redução de RMSE: `BME280` **−78,0%** ($T$) / **−89,7%** ($UR$), `MQ-135` **−80,5%** (comp. $T$/$UR$, $R^2 = 0{,}9859$), `HC-SR04` **−88,9%** ($v_{\text{som}}(T)$), `YF-S201` **−83,7%** | [`docs/05`](docs/05-metodologia-calibracao-validacao.md) • [`calibracao/`](calibracao/) |
+| **Oeste do Paraná (Köppen *Cfa*)** | **11 municípios** (desnível `258–781 m`), ecossistema cooperativo (Lar, C.Vale, Copacol, Frimesa, Coopavel, Copagril, BRF), **mapa SVG georreferenciado** e plano em **3 ondas** a partir da UTFPR Medianeira | [`docs/06`](docs/06-regioes-oeste-parana.md) • [`mapa SVG`](docs/img/mapa-oeste-parana-avicultura.svg) |
+| **Firmware ESP32 & Wokwi** | Controle completo em malha fechada (semanas 1–6), PWM 25 kHz, nebulização pulsada, Watchdog 15 s, `ESTADO_FAIL_SAFE` e **6 ensaios interativos Wokwi** | [`firmware/avisense_oestepr/`](firmware/avisense_oestepr/) • [`firmware/wokwi/`](firmware/wokwi/) |
+| **Dashboard IoT v1.0** | Interface web **zero-CDN** em 6 abas, 9 KPIs, gráficos SVG 24h, injetor de 5 cenários/falhas, 2 calculadoras metrológicas e simulador de *payback* | [`docs/index.html`](docs/index.html) |
+| **FMEA, Manutenção & Defesa** | **16 modos de falha**: RPN médio reduzido de **`227,1` → `32,2` (−85,8%)** (0 críticos residuais); manutenção no vazio sanitário; **18 slides + demo + 12 Q&As** para TCA29 | [`docs/09`](docs/09-analise-critica-limitacoes.md) • [`docs/apresentacao-tca29.md`](docs/apresentacao-tca29.md) |
+
+> **Transparência científica:** os ensaios numéricos de calibração (Ciclo 05), os cenários de sensibilidade financeira (Ciclo 04), a telemetria do dashboard (Ciclo 08) e os RPNs da FMEA de projeto (Ciclo 09) estão explicitamente rotulados como **dados sintéticos/simulados ou estimativas de engenharia**, aguardando a validação física em laboratório e em aviários reais na **Onda 1 (Medianeira/Matelândia)**.
+
+---
+
+## 4. Estrutura do Repositório
 
 | Diretório / Arquivo | Descrição |
 | :--- | :--- |
@@ -49,9 +68,9 @@ flowchart LR
 | [`docs/img/mapa-oeste-parana-avicultura.svg`](docs/img/mapa-oeste-parana-avicultura.svg) | Mapa esquemático vetorial georreferenciado da Mesorregião Oeste Paranaense (50 municípios, 3 microrregiões, BR-277/BR-163 e ondas piloto a partir da UTFPR Medianeira) |
 | [`firmware/avisense_oestepr/`](firmware/avisense_oestepr/) | Firmware ESP32 completo ([`avisense_oestepr.ino`](firmware/avisense_oestepr/avisense_oestepr.ino) + [`config_setpoints.h`](firmware/avisense_oestepr/config_setpoints.h)): calibração/compensação $T$/$UR$, ITU, máquina de estados (semanas 1–6), PWM 25 kHz, *fail-safe*, JSON/MQTT/ESP-NOW e *(Ciclo 11)* header TinyML |
 | [`firmware/wokwi/`](firmware/wokwi/) | Projeto pronto para simulação online no Wokwi ([`diagram.json`](firmware/wokwi/diagram.json) e [`README.md`](firmware/wokwi/README.md)) com roteiro de 6 ensaios interativos |
-| [`docs/index.html`](docs/index.html) (+ [`styles.css`](docs/styles.css), [`app.js`](docs/app.js)) | **Dashboard IoT Avícola Interativo (v1.0 — zero CDN):** telemetria 24h simulada (semanas 1–6 e clima *Cfa* Oeste PR), 9 KPIs, gráficos SVG nativos, injetor de falhas/onda de calor, controle de atuadores, calculadoras de calibração/payback e galerias SVG (circuitos, calibração e mapa Oeste PR; evoluído para v2.0 no Ciclo 15) |
+| [`docs/index.html`](docs/index.html) (+ [`styles.css`](docs/styles.css), [`app.js`](docs/app.js)) | **Dashboard IoT Avícola Interativo (v1.0 — zero CDN):** telemetria 24h simulada (semanas 1–6 e clima *Cfa* Oeste PR), 9 KPIs, gráficos SVG nativos, injetor de falhas/onda de calor, controle de atuadores, calculadoras de calibração/payback e galerias SVG (evoluído para v2.0 no Ciclo 15) |
 | [`docs/09-analise-critica-limitacoes.md`](docs/09-analise-critica-limitacoes.md) | Análise crítica comparativa das 11 obras, limitações analíticas/eletrônicas, **Matriz FMEA** de 16 modos de falha (RPN antes/depois), plano de manutenção no vazio sanitário e segurança cibernética IoT/*fail-safe* |
-| `docs/apresentacao-tca29.md` | *(Ciclos 10 e 15)* Roteiro completo da apresentação para a disciplina TCA29 |
+| [`docs/apresentacao-tca29.md`](docs/apresentacao-tca29.md) | **Roteiro completo de apresentação TCA29 (18 slides estruturados):** falas sugeridas, demonstração passo a passo do Dashboard IoT/Wokwi, 12 respostas a perguntas prováveis da banca e adaptação 15 min / 22 min *(atualizado no Ciclo 15 com resultados da Fase 2)* |
 | `tinyml/` / `docs/11-tinyml-classificacao-embarcada.md` | *(Ciclo 11)* Pipeline TinyML MLP 4–8–3, matriz de confusão SVG e pesos C++ para ESP32 |
 | `simulacao/` / `docs/12-simulacao-lote-42-dias.md` | *(Ciclo 12)* Simulador de lote completo (42 dias) comparando AC vs. ANC + consumo elétrico/hídrico |
 | `iot/` / `docs/13-infraestrutura-iot-mqtt-nodered.md` | *(Ciclo 13)* Stack Docker (Mosquitto MQTT + Node-RED), fluxo JSON, contrato de telemetria e simulador de nós |
@@ -61,9 +80,9 @@ flowchart LR
 
 ---
 
-## 4. Acompanhamento da Execução Contínua (7h30 — 15 Ciclos de 30 min)
+## 5. Acompanhamento da Execução Contínua (7h30 — 15 Ciclos de 30 min)
 
-### Fase 1 — Núcleo Técnico (Ciclos 01 a 10)
+### Fase 1 — Núcleo Técnico (Ciclos 01 a 10) — **10/10 Concluídos (100%)**
 
 | Ciclo | Módulo / Entregável | Status | Pull Request |
 | :---: | :--- | :---: | :---: |
@@ -76,7 +95,7 @@ flowchart LR
 | **07** | Firmware ESP32 Completo + Controle Malha Fechada + Simulação Wokwi | Concluído | [#8](https://github.com/tassid/ppgtca-tca29/pull/8) |
 | **08** | Dashboard IoT Interativo Completo (Séries 24h, ITU, Atuadores, Alertas e Calibração) | Concluído | [#9](https://github.com/tassid/ppgtca-tca29/pull/9) |
 | **09** | Análise Crítica, Limitações, FMEA de Campo e Plano de Manutenção | Concluído | [#10](https://github.com/tassid/ppgtca-tca29/pull/10) |
-| **10** | Consolidação Fase 1 e Roteiro da Apresentação TCA29 | Pendente | — |
+| **10** | Consolidação Fase 1 e Roteiro da Apresentação TCA29 | Concluído | [#11](https://github.com/tassid/ppgtca-tca29/pull/11) |
 
 ### Fase 2 — 5 Rodadas Extras de Aprofundamento (Ciclos 11 a 15)
 
@@ -90,7 +109,17 @@ flowchart LR
 
 ---
 
-## 5. Como Visualizar o Dashboard IoT
+## 6. Guia Rápido de Uso e Reprodução (Quickstart)
 
-1. **Localmente:** abra `docs/index.html` diretamente no navegador (não requer servidor ou build externo).
-2. **Via GitHub Pages:** nas configurações do repositório (`Settings → Pages`), selecione a branch `main` e a pasta `/docs` para publicar automaticamente em `https://tassid.github.io/ppgtca-tca29/`.
+1. **Visualizar o Dashboard IoT (`docs/index.html`):**
+   - **Localmente (offline):** clone o repositório e abra `docs/index.html` diretamente em qualquer navegador moderno (não requer servidor, Node.js ou conexão à internet).
+   - **Via GitHub Pages:** em `Settings → Pages`, selecione a branch `main` e a pasta `/docs` para publicar em `https://tassid.github.io/ppgtca-tca29/`.
+2. **Reexecutar o Pipeline de Calibração (Python 3 padrão, sem pacotes externos):**
+   ```bash
+   python calibracao/calibracao_sensores.py
+   ```
+   Gera `calibracao/relatorio_calibracao_exemplo.json` e os 4 gráficos vetoriais em `calibracao/graficos/`.
+3. **Simular o Firmware ESP32 no Wokwi (sem placa física):**
+   - Siga o guia em [`firmware/wokwi/README.md`](firmware/wokwi/README.md) ativando `#define AVISENSE_WOKWI_MODE 1` em `config_setpoints.h` e testando os 6 ensaios interativos via Serial Monitor (`115200 bps`).
+4. **Preparar a Apresentação para a Disciplina TCA29:**
+   - Utilize [`docs/apresentacao-tca29.md`](docs/apresentacao-tca29.md) (18 slides com falas, roteiro cronometrado de demo ao vivo e 12 respostas técnicas para arguição).
