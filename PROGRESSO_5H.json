@@ -6,8 +6,8 @@
   "duracao_total_horas": 7.5,
   "intervalo_minutos": 30,
   "total_ciclos": 15,
-  "ciclo_atual": 11,
-  "proximo_ciclo": 12,
+  "ciclo_atual": 12,
+  "proximo_ciclo": 13,
   "concluido": false,
   "ciclos": [
     {
@@ -170,14 +170,16 @@
       "numero": 12,
       "titulo": "Simulação Dinâmica de Lote Completo (42 Dias) — AC vs. ANC e Impacto Energético/Hídrico",
       "branch": "ciclo-12-simulacao-lote-42-dias",
-      "status": "pendente",
-      "pr": null,
+      "status": "concluido",
+      "pr": 13,
       "entregas": [
         "docs/12-simulacao-lote-42-dias.md",
         "simulacao/simular_lote_42dias.py",
         "simulacao/resultados_lote_42d_exemplo.csv",
         "simulacao/resumo_simulacao_exemplo.json",
-        "simulacao/graficos/comparativo-ac-vs-anc-42d.svg"
+        "simulacao/graficos/comparativo-ac-vs-anc-42d.svg",
+        "README.md",
+        "PROGRESSO_5H.json"
       ]
     },
     {
